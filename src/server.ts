@@ -15,6 +15,7 @@ const SearchInput = {
   query: z
     .string()
     .min(1)
+    .optional()
     .describe(
       "Search keywords. KP does AND-matching across every word, so every " +
       "keyword must appear in the listing — extra words almost always shrink " +
@@ -35,7 +36,31 @@ const SearchInput = {
       "• **Diacritics don't matter** — 'frižider' and 'frizider' return the " +
       "  same results.\n" +
       "• **2–3 words is the sweet spot.** If a search returns 0, *remove* " +
-      "  words rather than add them.",
+      "  words rather than add them.\n" +
+      "\n" +
+      "**Mutually exclusive with `queries`** — set exactly one of `query` " +
+      "(single search) or `queries` (parallel batch).",
+    ),
+  queries: z
+    .array(z.string().min(1))
+    .min(1)
+    .max(8)
+    .optional()
+    .describe(
+      "Run multiple searches in parallel and return a merged, deduplicated " +
+      "result set. Use this when the user asks to compare across siblings " +
+      "(e.g. 'RTX 3090 vs 3080 vs 4070', 'iPhone 13 14 15', 'BMW Audi Mercedes'). " +
+      "All other filters (price, groupId, currency, orderBy, condition…) apply " +
+      "to EVERY query in the list. Each returned product carries a " +
+      "`matchedQuery` field so you can tell which query found it. Max 8 queries. " +
+      "Each query still follows the same rules as `query` — keep it 1–3 " +
+      "distinctive words, model code beats category noun.\n" +
+      "\n" +
+      "Example:\n" +
+      "  queries: ['RTX 3090', 'RTX 4070 Ti', 'RTX 4080']\n" +
+      "  groupId: 102, orderBy: 'price', priceFrom: 400, currency: 'eur'\n" +
+      "→ runs three GPU searches in parallel and returns the union, sorted " +
+      "  per-query then merged.",
     ),
   priceFrom: z.number().int().nonnegative().optional()
     .describe(
@@ -140,8 +165,14 @@ export function createServer(): McpServer {
         "Search and inspect listings on kupujemprodajem.com (KP), Serbia's largest classifieds.\n" +
         "\n" +
         "## Tools\n" +
-        "- `list_kp_categories` — taxonomy lookup for `categoryId`/`groupId`.\n" +
+        "- `list_kp_categories` — taxonomy lookup. Three modes:\n" +
+        "    • no args → full list of all 88 categories with their group counts.\n" +
+        "    • `categoryId: N` → all groups inside that category.\n" +
+        "    • `search: '<word>'` → fuzzy match across categories AND groups\n" +
+        "      (diacritic-insensitive, Serbian or English).\n" +
         "- `search_kp` — keyword + filter search, returns up to ~30 listings.\n" +
+        "    Supports `query` (single) or `queries: [...]` (parallel batch up to 8,\n" +
+        "    merged + deduped) for cross-model comparisons in one tool call.\n" +
         "- `fetch_listing` — full detail for one ad (specs, photos, seller).\n" +
         "\n" +
         "## ⚠️ MANDATORY FIRST STEP for any product search\n" +
@@ -241,8 +272,16 @@ export function createServer(): McpServer {
         "list_kp_categories({ search: 'graphics' })\n" +
         "// → groupId 102 = 'Grafičke kartice'\n" +
         "\n" +
-        "// 2. Then search:\n" +
+        "// 2a. Single search:\n" +
         "search_kp({ query: 'RTX 3090', groupId: 102, orderBy: 'price', limit: 10 })\n" +
+        "\n" +
+        "// 2b. Multi-search (compare across siblings in ONE tool call):\n" +
+        "search_kp({\n" +
+        "  queries: ['RTX 3090', 'RTX 4070 Ti', 'RTX 4080'],\n" +
+        "  groupId: 102, priceFrom: 400, currency: 'eur', orderBy: 'price', limit: 15\n" +
+        "})\n" +
+        "// → runs 3 searches in parallel, merges + deduplicates by ad URL,\n" +
+        "//   each product carries a `matchedQuery` field. Up to 8 queries.\n" +
         "```\n" +
         "\n" +
         "## Query rules\n" +
@@ -285,32 +324,84 @@ export function createServer(): McpServer {
     },
     async (args) => {
       const limit = args.limit ?? 10;
-      const { query, priceFrom, priceTo, currency, condition, categoryId, groupId, orderBy, page, keywordsScope } = args;
-      const { products, searchUrl } = await searchProducts({
-        query,
-        priceFrom,
-        priceTo,
-        currency,
-        condition,
-        categoryId,
-        groupId,
-        orderBy,
-        page,
-        keywordsScope,
-      });
-      const sliced = products.slice(0, limit);
-      const payload = {
-        searchUrl,
-        totalReturned: sliced.length,
-        truncated: products.length > sliced.length,
-        products: sliced,
-      };
-      // Only the human-readable text in `content`; the widget reads
-      // `structuredContent` directly. Avoiding a duplicate JSON dump keeps the
-      // tool result well under claude.ai's per-call size cap.
+      const { query, queries, priceFrom, priceTo, currency, condition, categoryId, groupId, orderBy, page, keywordsScope } = args;
+
+      // Resolve the query list (single or multi).
+      const qs = queries && queries.length > 0
+        ? queries
+        : (query ? [query] : []);
+      if (qs.length === 0) {
+        const msg = "search_kp: must provide either `query` (single) or `queries` (array).";
+        return {
+          content: [{ type: "text", text: msg }],
+          structuredContent: { error: msg, products: [], totalReturned: 0 },
+        };
+      }
+
+      const baseParams = { priceFrom, priceTo, currency, condition, categoryId, groupId, orderBy, page, keywordsScope };
+
+      // ---- single-query path: unchanged shape ----
+      if (qs.length === 1) {
+        const { products, searchUrl } = await searchProducts({ ...baseParams, query: qs[0]! });
+        const sliced = products.slice(0, limit);
+        return {
+          content: [{ type: "text", text: summarizeSearch(sliced, searchUrl) }],
+          structuredContent: {
+            searchUrl,
+            totalReturned: sliced.length,
+            truncated: products.length > sliced.length,
+            products: sliced,
+          },
+        };
+      }
+
+      // ---- multi-query path: fan out, dedupe by adUrl, tag with matchedQuery ----
+      const perQueryCap = Math.max(3, Math.ceil(limit / qs.length) + 2);
+      const results = await Promise.all(
+        qs.map(async (q) => {
+          const r = await searchProducts({ ...baseParams, query: q });
+          return { query: q, products: r.products.slice(0, perQueryCap), searchUrl: r.searchUrl };
+        }),
+      );
+
+      const seen = new Set<string>();
+      const merged: (KpProduct & { matchedQuery: string })[] = [];
+      // Interleave round-robin so each query gets fair share before any one fills the cap.
+      const maxLen = Math.max(...results.map((r) => r.products.length));
+      outer: for (let i = 0; i < maxLen; i++) {
+        for (const r of results) {
+          const p = r.products[i];
+          if (!p) continue;
+          if (seen.has(p.adUrl)) continue;
+          seen.add(p.adUrl);
+          merged.push({ ...p, matchedQuery: r.query });
+          if (merged.length >= limit) break outer;
+        }
+      }
+
+      const searchUrls = results.map((r) => ({ query: r.query, url: r.searchUrl, returned: r.products.length }));
+      const textLines = [
+        `${merged.length} result(s) merged from ${qs.length} parallel searches:`,
+        "",
+        ...merged.map((p, i) => `${i + 1}. [${p.matchedQuery}] ${p.name} — ${p.priceText || "(no price)"} — ${p.location}\n   ${p.adUrl}`),
+        "",
+        "Search URLs:",
+        ...searchUrls.map((u) => `  • "${u.query}" → ${u.url}`),
+      ];
+
       return {
-        content: [{ type: "text", text: summarizeSearch(sliced, searchUrl) }],
-        structuredContent: payload,
+        content: [{ type: "text", text: textLines.join("\n") }],
+        structuredContent: {
+          // Keep the widget happy: first searchUrl as `searchUrl`,
+          // plus the full per-query map for richer hosts.
+          searchUrl: results[0]!.searchUrl,
+          searchUrls,
+          queries: qs,
+          multi: true,
+          totalReturned: merged.length,
+          truncated: results.some((r) => r.products.length >= perQueryCap),
+          products: merged,
+        },
       };
     },
   );
