@@ -6,7 +6,12 @@ import {
 } from "@modelcontextprotocol/ext-apps/server";
 import { z } from "zod";
 
-import { fetchListing, searchProducts, KP_CONDITIONS } from "./kp.js";
+import {
+  fetchListing,
+  inlineProductImages,
+  searchProducts,
+  KP_CONDITIONS,
+} from "./kp.js";
 import type { KpProduct } from "./types.js";
 import { WIDGET_URIS, widgets } from "./widgets.js";
 import { CATEGORY_TREE, categoryById } from "./categories.js";
@@ -327,9 +332,17 @@ export function createServer(): McpServer {
       const { query, queries, priceFrom, priceTo, currency, condition, categoryId, groupId, orderBy, page, keywordsScope } = args;
 
       // Resolve the query list (single or multi).
-      const qs = queries && queries.length > 0
+      const rawQueries = queries && queries.length > 0
         ? queries
         : (query ? [query] : []);
+      const qs = Array.from(
+        new Map(
+          rawQueries
+            .map((q) => q.trim())
+            .filter(Boolean)
+            .map((q) => [q.toLocaleLowerCase("sr-Latn"), q]),
+        ).values(),
+      );
       if (qs.length === 0) {
         const msg = "search_kp: must provide either `query` (single) or `queries` (array).";
         return {
@@ -342,15 +355,17 @@ export function createServer(): McpServer {
 
       // ---- single-query path: unchanged shape ----
       if (qs.length === 1) {
-        const { products, searchUrl } = await searchProducts({ ...baseParams, query: qs[0]! });
-        const sliced = products.slice(0, limit);
+        const { products, searchUrl, truncated } = await searchProducts(
+          { ...baseParams, query: qs[0]! },
+          { limit },
+        );
         return {
-          content: [{ type: "text", text: summarizeSearch(sliced, searchUrl) }],
+          content: [{ type: "text", text: summarizeSearch(products, searchUrl) }],
           structuredContent: {
             searchUrl,
-            totalReturned: sliced.length,
-            truncated: products.length > sliced.length,
-            products: sliced,
+            totalReturned: products.length,
+            truncated,
+            products,
           },
         };
       }
@@ -359,8 +374,11 @@ export function createServer(): McpServer {
       const perQueryCap = Math.max(3, Math.ceil(limit / qs.length) + 2);
       const results = await Promise.all(
         qs.map(async (q) => {
-          const r = await searchProducts({ ...baseParams, query: q });
-          return { query: q, products: r.products.slice(0, perQueryCap), searchUrl: r.searchUrl };
+          const r = await searchProducts(
+            { ...baseParams, query: q },
+            { limit: perQueryCap, inlineImages: false },
+          );
+          return { query: q, ...r };
         }),
       );
 
@@ -378,6 +396,7 @@ export function createServer(): McpServer {
           if (merged.length >= limit) break outer;
         }
       }
+      await inlineProductImages(merged);
 
       const searchUrls = results.map((r) => ({ query: r.query, url: r.searchUrl, returned: r.products.length }));
       const textLines = [
@@ -399,7 +418,7 @@ export function createServer(): McpServer {
           queries: qs,
           multi: true,
           totalReturned: merged.length,
-          truncated: results.some((r) => r.products.length >= perQueryCap),
+          truncated: merged.length >= limit || results.some((r) => r.truncated),
           products: merged,
         },
       };

@@ -71,6 +71,7 @@ export function buildSearchUrl(params: KpSearchParams): string {
  *   2. The retry below only kicks in for the very first cold call.
  */
 const cookieJar = new Map<string, string>();
+let cookieGeneration = 0;
 
 function cookieHeader(): string {
   return Array.from(cookieJar.entries()).map(([k, v]) => `${k}=${v}`).join("; ");
@@ -78,23 +79,33 @@ function cookieHeader(): string {
 
 function ingestSetCookie(headers: Headers): void {
   const getter = (headers as Headers & { getSetCookie?: () => string[] }).getSetCookie;
-  const all = typeof getter === "function" ? getter.call(headers) : [];
+  const combined = headers.get("set-cookie");
+  const all = typeof getter === "function"
+    ? getter.call(headers)
+    : combined
+      ? combined.split(/,(?=\s*[^;,\s]+=)/)
+      : [];
   for (const raw of all) {
     const [pair] = raw.split(";");
     if (!pair) continue;
     const eq = pair.indexOf("=");
     if (eq <= 0) continue;
-    cookieJar.set(pair.slice(0, eq).trim(), pair.slice(eq + 1).trim());
+    const name = pair.slice(0, eq).trim();
+    const value = pair.slice(eq + 1).trim();
+    if (value) cookieJar.set(name, value);
+    else cookieJar.delete(name);
   }
 }
 
 /** Fetch HTML using browser-like headers + a shared KP cookie jar. */
 export async function fetchHtml(url: string): Promise<string> {
+  const generation = cookieGeneration;
   const headers: Record<string, string> = { ...BROWSER_HEADERS };
   const cookie = cookieHeader();
   if (cookie) headers["Cookie"] = cookie;
   const res = await fetch(url, { headers, redirect: "follow" });
-  ingestSetCookie(res.headers);
+  // Ignore cookies from requests that started before a session refresh.
+  if (generation === cookieGeneration) ingestSetCookie(res.headers);
   if (!res.ok) {
     throw new Error(`KP fetch failed: ${res.status} ${res.statusText} for ${url}`);
   }
@@ -251,11 +262,20 @@ function thumbnailUrl(fullUrl: string): string {
  * repeated fetches when the same listing shows up across queries.
  */
 const dataUrlCache = new Map<string, string>();
+const MAX_DATA_URL_CACHE_ENTRIES = 600;
 // Per-thumbnail cap. 25 KB raw → ~33 KB base64. With default limit=10 a search
 // response stays under ~340 KB total; at limit=20 it stays under ~700 KB.
 // claude.ai web's tool-result cap is ~1 MB-ish, so this leaves headroom.
 const MAX_INLINE_BYTES = 25_000;
 const INLINE_TIMEOUT_MS = 4_000;
+
+function cacheDataUrl(url: string, value: string): void {
+  if (!dataUrlCache.has(url) && dataUrlCache.size >= MAX_DATA_URL_CACHE_ENTRIES) {
+    const oldest = dataUrlCache.keys().next().value;
+    if (oldest !== undefined) dataUrlCache.delete(oldest);
+  }
+  dataUrlCache.set(url, value);
+}
 
 async function inlineImage(url: string): Promise<string> {
   if (!url) return "";
@@ -270,17 +290,17 @@ async function inlineImage(url: string): Promise<string> {
       signal: ctrl.signal,
     });
     if (!res.ok) {
-      dataUrlCache.set(url, "");
+      cacheDataUrl(url, "");
       return "";
     }
     const buf = Buffer.from(await res.arrayBuffer());
     if (buf.length > MAX_INLINE_BYTES) {
-      dataUrlCache.set(url, "");
+      cacheDataUrl(url, "");
       return "";
     }
     const mime = res.headers.get("content-type") || "image/jpeg";
     const dataUrl = `data:${mime};base64,${buf.toString("base64")}`;
-    dataUrlCache.set(url, dataUrl);
+    cacheDataUrl(url, dataUrl);
     return dataUrl;
   } catch {
     return "";
@@ -297,7 +317,7 @@ async function inlineImage(url: string): Promise<string> {
  * the only way images render there. Claude Desktop honors the allowlist and
  * doesn't strictly need this, but inlining everywhere keeps behavior uniform.
  */
-async function inlineProductImages<T extends { image: string }>(
+export async function inlineProductImages<T extends { image: string }>(
   products: T[],
 ): Promise<void> {
   await Promise.all(
@@ -311,8 +331,15 @@ async function inlineProductImages<T extends { image: string }>(
 }
 
 async function inlineListingPhotos(listing: KpListing): Promise<void> {
-  // Inline only the first 6 to cap payload — Claude rarely needs more on first read.
-  const photoUrls = listing.photos.slice(0, 6);
+  // Sample across the whole gallery so seller-taken photos at the end are not
+  // hidden behind stock images, while keeping the MCP payload bounded.
+  const maxPhotos = 10;
+  const source = listing.photoUrls;
+  const photoUrls = source.length <= maxPhotos
+    ? source
+    : Array.from({ length: maxPhotos }, (_, i) =>
+      source[Math.round(i * (source.length - 1) / (maxPhotos - 1))]!,
+    );
   const inlined = await Promise.all(photoUrls.map((url) => inlineImage(thumbnailUrl(url))));
   listing.photos = inlined.filter((u) => u.length > 0);
   if (listing.image) {
@@ -354,9 +381,12 @@ function pickProduct(raw: unknown, fallbackId?: string): KpProduct {
 function pickListing(raw: unknown): KpListing {
   const base = pickProduct(raw);
   const p: UnknownRecord = isRecord(raw) ? raw : {};
+  const photoUrls = photoArray(p.photos);
   return {
     ...base,
-    photos: photoArray(p.photos),
+    photos: photoUrls,
+    photoUrls,
+    photoCount: photoUrls.length,
     carInformation: str(p.carInformation),
     carOptions: str(p.carOptions),
     carNotes: str(p.carNotes),
@@ -398,25 +428,24 @@ function getReduxState(nextData: UnknownRecord): UnknownRecord {
   return {};
 }
 
-/** Search results live in `state.search.byId` (id → product). */
-function getSearchById(nextData: UnknownRecord): UnknownRecord {
+/** Read search data while distinguishing a valid empty result from a stripped page. */
+function getSearchPayload(nextData: UnknownRecord): {
+  byId: UnknownRecord;
+  adsIds: string[];
+  complete: boolean;
+} {
   const state = getReduxState(nextData);
   const search = isRecord(state.search) ? state.search : {};
-  return isRecord(search.byId) ? search.byId : {};
-}
-
-/**
- * Return ad IDs in the order KP applied (`adsIds` array). Iterating `byId`
- * directly loses ordering: JS sorts integer-string keys numerically by
- * insertion-order semantics, so a price-sorted response would come back as
- * id-sorted. Walking `adsIds` preserves whatever sort the user asked for.
- */
-function getAdsIds(nextData: UnknownRecord): string[] {
-  const state = getReduxState(nextData);
-  const search = isRecord(state.search) ? state.search : {};
-  const ids = search.adsIds;
-  if (!Array.isArray(ids)) return [];
-  return ids.map((v) => String(v));
+  const byId = isRecord(search.byId) ? search.byId : {};
+  const adsIds = Array.isArray(search.adsIds)
+    ? search.adsIds.map((v) => String(v))
+    : [];
+  return {
+    byId,
+    adsIds,
+    // Empty byId is a real zero-result search. Missing byId is KP's shell.
+    complete: isRecord(search.byId),
+  };
 }
 
 /** Single-ad pages put the ad in `state.ad.byId` keyed by its numeric id. */
@@ -448,10 +477,11 @@ function getAdDetail(nextData: UnknownRecord, url: string): unknown {
 async function fetchSearchOnce(searchUrl: string): Promise<{
   byId: UnknownRecord;
   adsIds: string[];
+  complete: boolean;
 }> {
   const html = await fetchHtml(searchUrl);
   const nextData = parseNextData(html);
-  return { byId: getSearchById(nextData), adsIds: getAdsIds(nextData) };
+  return getSearchPayload(nextData);
 }
 
 /**
@@ -479,44 +509,117 @@ async function ensureWarmedUp(): Promise<void> {
 
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
-export async function searchProducts(params: KpSearchParams): Promise<{
+let refreshPromise: Promise<void> | null = null;
+async function refreshSession(): Promise<void> {
+  if (refreshPromise) return refreshPromise;
+  refreshPromise = (async () => {
+    cookieGeneration += 1;
+    cookieJar.clear();
+    await fetchHtml(KP_ORIGIN + "/");
+  })().finally(() => {
+    refreshPromise = null;
+  });
+  return refreshPromise;
+}
+
+type SearchPayload = Awaited<ReturnType<typeof fetchSearchOnce>>;
+const SEARCH_CACHE_TTL_MS = 20_000;
+const MAX_SEARCH_CACHE_ENTRIES = 100;
+const searchCache = new Map<string, { expiresAt: number; payload: SearchPayload }>();
+const searchInFlight = new Map<string, Promise<SearchPayload>>();
+
+async function fetchSearch(searchUrl: string): Promise<SearchPayload> {
+  const cached = searchCache.get(searchUrl);
+  if (cached && cached.expiresAt > Date.now()) return cached.payload;
+  if (cached) searchCache.delete(searchUrl);
+
+  const existing = searchInFlight.get(searchUrl);
+  if (existing) return existing;
+
+  const request = (async () => {
+    await ensureWarmedUp();
+    let payload = await fetchSearchOnce(searchUrl);
+    if (!payload.complete) {
+      // A stripped response usually sets the cookie needed by the next call.
+      await sleep(100);
+      payload = await fetchSearchOnce(searchUrl);
+    }
+    if (!payload.complete) {
+      // Refresh once, and only after two confirmed stripped responses.
+      await refreshSession();
+      payload = await fetchSearchOnce(searchUrl);
+    }
+    if (!payload.complete) {
+      throw new Error("KP returned a stripped search page after session refresh");
+    }
+    const now = Date.now();
+    for (const [url, entry] of searchCache) {
+      if (entry.expiresAt <= now) searchCache.delete(url);
+    }
+    if (searchCache.size >= MAX_SEARCH_CACHE_ENTRIES) {
+      const oldest = searchCache.keys().next().value;
+      if (oldest !== undefined) searchCache.delete(oldest);
+    }
+    searchCache.set(searchUrl, {
+      expiresAt: now + SEARCH_CACHE_TTL_MS,
+      payload,
+    });
+    return payload;
+  })().finally(() => {
+    searchInFlight.delete(searchUrl);
+  });
+  searchInFlight.set(searchUrl, request);
+  return request;
+}
+
+export interface SearchProductsOptions {
+  limit?: number;
+  inlineImages?: boolean;
+}
+
+export async function searchProducts(
+  params: KpSearchParams,
+  options: SearchProductsOptions = {},
+): Promise<{
   products: KpProduct[];
   searchUrl: string;
+  truncated: boolean;
 }> {
   const searchUrl = buildSearchUrl(params);
-  await ensureWarmedUp();
-
-  // Up to 4 attempts with backoff. KP's anti-bot lets some calls through
-  // immediately and stripes others; clearing the cookie jar between retries
-  // forces a fresh session.
-  let byId: UnknownRecord = {};
-  let adsIds: string[] = [];
-  const delays = [0, 400, 900, 1500];
-  for (let attempt = 0; attempt < delays.length; attempt++) {
-    if (delays[attempt]! > 0) {
-      cookieJar.clear();
-      await sleep(delays[attempt]!);
-    }
-    ({ byId, adsIds } = await fetchSearchOnce(searchUrl));
-    if (Object.keys(byId).length > 0) break;
-  }
+  const { byId, adsIds } = await fetchSearch(searchUrl);
 
   // Walk adsIds for ordering; fall back to byId iteration only if KP omitted
   // the array (shouldn't happen but keep robust).
   const orderIds = adsIds.length > 0 ? adsIds : Object.keys(byId);
-  const products: KpProduct[] = [];
+  const allProducts: KpProduct[] = [];
   for (const id of orderIds) {
     const raw = byId[id];
-    if (raw !== undefined) products.push(pickProduct(raw, id));
+    if (raw !== undefined) allProducts.push(pickProduct(raw, id));
   }
-  await inlineProductImages(products);
-  return { products, searchUrl };
+  const products = options.limit === undefined
+    ? allProducts
+    : allProducts.slice(0, options.limit);
+  if (options.inlineImages !== false) await inlineProductImages(products);
+  return {
+    products,
+    searchUrl,
+    truncated: products.length < allProducts.length,
+  };
 }
 
-async function fetchAdNodeOnce(url: string): Promise<unknown> {
+async function fetchAdNodeOnce(url: string): Promise<{
+  adNode: unknown;
+  complete: boolean;
+}> {
   const html = await fetchHtml(url);
   const nextData = parseNextData(html);
-  return getAdDetail(nextData, url);
+  const state = getReduxState(nextData);
+  const ad = isRecord(state.ad) ? state.ad : {};
+  const adNode = getAdDetail(nextData, url);
+  return {
+    adNode,
+    complete: adNode !== undefined || isRecord(ad.byId),
+  };
 }
 
 export async function fetchListing(url: string): Promise<KpListing> {
@@ -526,13 +629,19 @@ export async function fetchListing(url: string): Promise<KpListing> {
     );
   }
   await ensureWarmedUp();
-  let adNode = await fetchAdNodeOnce(url);
-  const delays = [400, 900, 1500];
-  for (let attempt = 0; attempt < delays.length && adNode === undefined; attempt++) {
-    cookieJar.clear();
-    await sleep(delays[attempt]!);
-    adNode = await fetchAdNodeOnce(url);
+  let payload = await fetchAdNodeOnce(url);
+  if (!payload.complete) {
+    await sleep(100);
+    payload = await fetchAdNodeOnce(url);
   }
+  if (!payload.complete) {
+    await refreshSession();
+    payload = await fetchAdNodeOnce(url);
+  }
+  if (!payload.complete) {
+    throw new Error("KP returned a stripped listing page after session refresh");
+  }
+  const { adNode } = payload;
   if (adNode === undefined) {
     throw new Error("Could not locate ad detail in __NEXT_DATA__");
   }

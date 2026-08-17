@@ -51,7 +51,12 @@ export interface KpProduct {
 
 /** Richer detail shape returned by `fetch_listing`. */
 export interface KpListing extends KpProduct {
+  /** Representative photos inlined for MCP App rendering. */
   photos: string[];
+  /** Original KP image URLs for the complete gallery. */
+  photoUrls: string[];
+  /** Total number of photos before payload-size sampling. */
+  photoCount: number;
   carInformation: string;
   carOptions: string;
   carNotes: string;
