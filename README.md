@@ -78,8 +78,6 @@ PORT=3000 pnpm start:http
 
 Endpoint: `POST/GET/DELETE http://localhost:3000/mcp` (streamable HTTP). Health check na `/health`.
 
-Za javnu izloženost koristi bilo koji reverse proxy ili tunel.
-
 ## Saveti za korišćenje
 
 KP-ova pretraga ima nekoliko specifičnosti — alati su podešeni da modeli prave dobre zahteve, ali evo šta treba znati:
