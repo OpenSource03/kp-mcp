@@ -2,7 +2,9 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { getFilterDefinitions, getRealEstateCities, resolveAttributes } from "../../src/kp/filters-service.js";
 import { getKeywordFacets, searchListings } from "../../src/kp/search-service.js";
-import { handleSearch, SEARCH_DESCRIPTION, type SearchArgs } from "../../src/tools/search.js";
+import { z } from "zod";
+
+import { handleSearch, SEARCH_DESCRIPTION, SearchInput, type SearchArgs } from "../../src/tools/search.js";
 import type { SearchRequest } from "../../src/types.js";
 import { FUEL_DEF, resultSet, searchListing } from "./samples.js";
 
@@ -61,6 +63,12 @@ describe("search_kp validation", () => {
     expect(text(r)).toMatch(message);
     expect(text(r).split("\n")).toHaveLength(1);
     expect(search).not.toHaveBeenCalled();
+  });
+
+  it("rejects an oversized location in the schema, before the fuzzy matcher runs", () => {
+    const schema = z.object(SearchInput);
+    expect(schema.safeParse({ query: "a", location: "Novi Sad" }).success).toBe(true);
+    expect(schema.safeParse({ query: "a", location: "q".repeat(81) }).success).toBe(false);
   });
 });
 

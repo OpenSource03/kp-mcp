@@ -21,6 +21,8 @@ const AttrValue = z.union([
 ]);
 
 const SearchWord = z.string().trim().min(1).max(120);
+/** Place names are under 30 characters; the cap keeps the fuzzy fallback cheap on a public server. */
+const LOCATION_MAX_CHARS = 80;
 
 export const SearchInput = {
   query: SearchWord.optional().describe("1 to 3 distinctive words, for example a model code."),
@@ -35,7 +37,7 @@ export const SearchInput = {
   currency: z.enum(["eur", "rsd"]).optional().describe("Unit of priceFrom/priceTo. Defaults to eur."),
   condition: z.array(z.enum(["new", "as-new", "used", "damaged"])).min(1).optional()
     .describe("Allowed conditions, any of them."),
-  location: z.union([z.string().trim().min(2), z.number().int().positive()]).optional()
+  location: z.union([z.string().trim().min(2).max(LOCATION_MAX_CHARS), z.number().int().positive()]).optional()
     .describe("City or municipality name (Beograd, Novi Sad, Voždovac) or a KP location id."),
   radiusKm: z.number().int().positive().max(250).optional().describe("Radius around location in km."),
   attributes: z.record(AttrValue).optional().describe(
