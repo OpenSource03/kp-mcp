@@ -7,7 +7,7 @@ import { getKeywordFacets } from "../kp/search-service.js";
 import { getLiveCategories } from "../kp/nextdata.js";
 import { getCategory, listCategories, searchTaxonomy, validateScope, type TaxonomySearchHit } from "../taxonomy/categories.js";
 import type { CategoryEntry, GroupFacet } from "../types.js";
-import { DATA_TOOL_ANNOTATIONS, dataResult, errorMessage, errorResult } from "./result.js";
+import { DATA_TOOL_ANNOTATIONS, dataResult, errorResult, kpErrorResult } from "./result.js";
 
 export const CategoriesInput = {
   search: z.string().trim().min(2).max(60).optional().describe("Category or group name in Serbian or English."),
@@ -73,7 +73,7 @@ export async function handleCategories(args: CategoriesArgs): Promise<CallToolRe
     try {
       groups = await getKeywordFacets(args.keywords);
     } catch (err) {
-      return errorResult("KP request failed: " + errorMessage(err));
+      return kpErrorResult("KP request failed: ", err);
     }
     out.keywordGroups = { keywords: args.keywords, groups };
     sections.push(groups.length > 0

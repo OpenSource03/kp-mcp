@@ -1,3 +1,4 @@
+import { envPositiveInt, WindowBudget } from "../rate-limit.js";
 import { onKpReset } from "./cache.js";
 import { captureSideData, getReduxState, parseNextData, type UnknownRecord } from "./nextdata.js";
 import { KP_ORIGIN } from "./urls.js";
@@ -28,6 +29,16 @@ export class KpFetchError extends Error {
   }
 }
 
+export const KP_BUSY_MESSAGE = "The server is busy (its KP request budget is used up); try again in a minute.";
+
+/** The global page budget or the request queue is full; the call fails now instead of waiting. */
+export class KpBusyError extends KpFetchError {
+  constructor() {
+    super(KP_BUSY_MESSAGE, null);
+    this.name = "KpBusyError";
+  }
+}
+
 export const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
 
 function envInt(name: string, fallback: number): number {
@@ -35,16 +46,24 @@ function envInt(name: string, fallback: number): number {
   return Number.isInteger(value) && value >= 0 ? value : fallback;
 }
 
-/** Caps requests in flight and spaces their starts. Limits are read per use so tests can change them. */
+/**
+ * Caps requests in flight, spaces their starts and bounds the waiting queue (KpBusyError when full).
+ * Limits are read per use so tests can change them.
+ */
 export class Limiter {
   private active = 0;
   private lastStart = 0;
   private readonly queue: (() => void)[] = [];
   private timer: ReturnType<typeof setTimeout> | null = null;
 
-  constructor(private readonly maxActive: () => number, private readonly minIntervalMs: () => number) {}
+  constructor(
+    private readonly maxActive: () => number,
+    private readonly minIntervalMs: () => number,
+    private readonly maxQueued: number = Number.POSITIVE_INFINITY,
+  ) {}
 
   async run<T>(task: () => Promise<T>): Promise<T> {
+    if (this.queue.length >= this.maxQueued) throw new KpBusyError();
     await new Promise<void>((resolve) => {
       this.queue.push(resolve);
       this.pump();
@@ -77,10 +96,16 @@ export class Limiter {
   }
 }
 
+const MAX_QUEUED_PAGES = 30;
+
 export const pageLimiter = new Limiter(
   () => envInt("KP_MAX_CONCURRENCY", 3),
   () => envInt("KP_MIN_INTERVAL_MS", 150),
+  MAX_QUEUED_PAGES,
 );
+
+/** Global cap on KP page requests per minute, shared by every client of a public server. */
+export const pageBudget = new WindowBudget(() => envPositiveInt("KP_MAX_PAGES_PER_MINUTE", 60));
 
 /** Separate limiter for image downloads (images.kupujemprodajem.com). */
 export const imageLimiter = new Limiter(() => 8, () => 0);
@@ -100,6 +125,7 @@ onKpReset(() => {
   cookieGeneration = 0;
   warmupPromise = null;
   refreshPromise = null;
+  pageBudget.reset();
 });
 
 function cookieHeader(): string {
@@ -149,17 +175,20 @@ async function fetchOnce(url: string): Promise<FetchedPage> {
 /**
  * GET a KP page through the limiter. A 404 is returned as a value (removed listings);
  * a network error or 5xx is retried once after 400 ms; other statuses throw KpFetchError.
+ * Every attempt spends the page budget; KpBusyError when it is spent or the queue is full.
  */
 export async function fetchPage(url: string): Promise<FetchedPage> {
   let page: FetchedPage | null = null;
   let failure: unknown = null;
   for (let attempt = 0; attempt < 2; attempt += 1) {
     if (attempt > 0) await sleep(RETRY_DELAY_MS);
+    if (!pageBudget.tryTake()) throw new KpBusyError();
     try {
       page = await pageLimiter.run(() => fetchOnce(url));
       failure = null;
       if (page.status < 500) break;
     } catch (error) {
+      if (error instanceof KpBusyError) throw error;
       failure = error;
       page = null;
     }

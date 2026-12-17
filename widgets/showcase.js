@@ -220,7 +220,7 @@
     var direct = false;
     var tool = false;
 
-    function allowed(u) { return typeof u === "string" && u.indexOf(IMG_PREFIX) === 0 && u.length < 512; }
+    function allowed(u) { return typeof u === "string" && u.indexOf(IMG_PREFIX) === 0 && u.length < 512 && !/[?#]/.test(u); }
     function notify(url, src) {
       var set = subs.get(url);
       if (set) set.forEach(function (cb) { cb(src); });
@@ -407,18 +407,24 @@
     if (!canMessage()) return;
     app.sendMessage({ role: "user", content: [{ type: "text", text: text }] }).catch(function () {});
   }
+  // Messages carry only numeric ids and fixed wording: listing titles and seller names are seller-written text.
+  function idOf(v) { var n = Number(v); return Number.isSafeInteger(n) && n > 0 ? n : null; }
   function askSeller(l) {
-    say("Show me other KP listings from seller " + l.seller.username + " (sellerId " + l.seller.id + ").");
+    var sid = idOf(l.seller && l.seller.id);
+    if (sid !== null) say("Show me other KP listings from the seller with sellerId " + sid + ".");
   }
   function askSimilar(l) {
-    say("Find KP listings similar to #" + l.id + " " + l.title + " (around " + l.priceText + ").");
+    var id = idOf(l.id);
+    if (id !== null) say("Find KP listings similar to listing #" + id + ".");
   }
   var ctxTimer = 0;
   function tellViewing(l) {
     if (!caps().updateModelContext) return;
+    var id = idOf(l.id);
+    if (id === null) return;
     clearTimeout(ctxTimer);
     ctxTimer = setTimeout(function () {
-      app.updateModelContext({ content: [{ type: "text", text: "User is viewing KP listing #" + l.id + " " + l.title + " in the view." }] }).catch(function () {});
+      app.updateModelContext({ content: [{ type: "text", text: "User is viewing KP listing #" + id + " in the view." }] }).catch(function () {});
     }, 800);
   }
   function toggleFullscreen() {

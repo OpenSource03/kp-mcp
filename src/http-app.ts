@@ -4,21 +4,48 @@ import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/
 import { isInitializeRequest } from "@modelcontextprotocol/sdk/types.js";
 
 import type { SessionStore } from "./http-sessions.js";
+import type { KeyedRateLimiter } from "./rate-limit.js";
 import { createServer } from "./server.js";
 
 export interface HttpAppOptions {
   sessions: SessionStore<StreamableHTTPServerTransport>;
   corsOrigin: string;
+  /** Per-client cap on tool calls; keyed by Cloudflare's client address, else the socket address. */
+  toolCallLimiter: KeyedRateLimiter;
 }
+
+// Real tool calls are a few KB; show_kp_listings with 12 annotated listings stays under 50 KB.
+const BODY_LIMIT = "256kb";
 
 function rpcError(res: Response, status: number, code: number, message: string): void {
   res.status(status).json({ jsonrpc: "2.0", error: { code, message }, id: null });
 }
 
+/** The view's image loader has its own global image budget, so gallery browsing does not eat the client's tool-call quota. */
+const UNMETERED_TOOLS = new Set(["kp_load_images"]);
+
+function isToolCall(message: unknown): boolean {
+  if (typeof message !== "object" || message === null || !("method" in message) || message.method !== "tools/call") {
+    return false;
+  }
+  const params = "params" in message ? message.params : undefined;
+  const name = typeof params === "object" && params !== null && "name" in params ? params.name : undefined;
+  return !(typeof name === "string" && UNMETERED_TOOLS.has(name));
+}
+
+/** True when the POST body (one JSON-RPC message or a batch) contains a tool call. */
+export function containsToolCall(body: unknown): boolean {
+  return Array.isArray(body) ? body.some(isToolCall) : isToolCall(body);
+}
+
+export function clientKey(req: Request): string {
+  return req.header("cf-connecting-ip") ?? req.ip ?? "unknown";
+}
+
 /** Express app for the streamable-HTTP transport: one MCP server per session, sessions bounded by the store. */
-export function createHttpApp({ sessions, corsOrigin }: HttpAppOptions): Express {
+export function createHttpApp({ sessions, corsOrigin, toolCallLimiter }: HttpAppOptions): Express {
   const app = express();
-  app.use(express.json({ limit: "4mb" }));
+  app.use(express.json({ limit: BODY_LIMIT }));
 
   // Minimal CORS: needed when Claude.ai (or another web host) calls this server.
   app.use((req, res, next) => {
@@ -52,6 +79,14 @@ export function createHttpApp({ sessions, corsOrigin }: HttpAppOptions): Express
   }
 
   async function handlePost(req: Request, res: Response): Promise<void> {
+    if (containsToolCall(req.body)) {
+      const taken = toolCallLimiter.take(clientKey(req));
+      if (!taken.ok) {
+        res.setHeader("Retry-After", String(taken.retryAfterSeconds));
+        rpcError(res, 429, -32000, `Too many tool calls from this address; try again in ${taken.retryAfterSeconds} s.`);
+        return;
+      }
+    }
     const sessionId = req.header("mcp-session-id");
     if (sessionId) return onSession(req, res, sessionId, req.body);
     if (!isInitializeRequest(req.body)) {

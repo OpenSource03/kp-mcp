@@ -7,10 +7,14 @@ import { loadImages } from "../kp/images.js";
 import { getListings } from "../kp/listing-service.js";
 import { renderListings } from "../format/listing-text.js";
 import type { ListingDetail, ListingForModel, ListingResult, ListingsOutput } from "../types.js";
-import { DATA_TOOL_ANNOTATIONS, dataResult, errorMessage, errorResult } from "./result.js";
+import { KP_BUSY_MESSAGE } from "../kp/http.js";
+import { allBusy, DATA_TOOL_ANNOTATIONS, dataResult, errorMessage, errorResult, kpErrorResult } from "./result.js";
+
+/** A listing id or KP listing URL; KP URLs are well under 300 characters. */
+export const ListingRef = z.union([z.number().int().positive(), z.string().trim().min(1).max(300)]);
 
 export const GetListingsInput = {
-  listings: z.array(z.union([z.number().int().positive(), z.string().trim().min(1)])).min(1).max(10)
+  listings: z.array(ListingRef).min(1).max(10)
     .describe("Listing ids (197386995 or \"197386995\") or KP listing URLs."),
   descriptionMaxChars: z.number().int().min(0).max(8000).optional()
     .describe("Cut each description to this many characters, default 1200; 0 omits it."),
@@ -93,7 +97,7 @@ export async function handleGetListings(args: GetListingsArgs): Promise<CallTool
   try {
     results = await getListings(args.listings);
   } catch (err) {
-    return errorResult("KP request failed: " + errorMessage(err));
+    return kpErrorResult("KP request failed: ", err);
   }
   const maxChars = args.descriptionMaxChars ?? DEFAULT_DESCRIPTION_CHARS;
   const ok: ListingDetail[] = [];
@@ -103,6 +107,7 @@ export async function handleGetListings(args: GetListingsArgs): Promise<CallTool
     else failed.push({ ref: r.ref, reason: r.reason, message: r.message });
   }
   if (ok.length === 0) {
+    if (allBusy(failed.map((f) => f.message))) return errorResult(KP_BUSY_MESSAGE);
     return errorResult("No listing could be fetched: " + failed.map((f) => `${f.ref} (${f.reason}): ${f.message}`).join("; "));
   }
 

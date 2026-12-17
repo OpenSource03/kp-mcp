@@ -43,6 +43,12 @@ export function stripYearDot(value: string): string {
 
 const ENTITIES: Record<string, string> = { nbsp: " ", amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'", apos: "'" };
 
+/** The character for a numeric entity, or "" for anything that is not a valid Unicode scalar value. */
+function codePointText(code: number): string {
+  const valid = Number.isInteger(code) && code > 0 && code <= 0x10ffff && (code < 0xd800 || code > 0xdfff);
+  return valid ? String.fromCodePoint(code) : "";
+}
+
 /** KP descriptions are fragmentary HTML; keep paragraphs and line breaks, drop every tag. */
 export function htmlToText(html: string): string {
   if (!html) return "";
@@ -53,8 +59,8 @@ export function htmlToText(html: string): string {
   s = s.replace(/<li[^>]*>/gi, "• ");
   s = s.replace(/<\/?[a-zA-Z][^>]*>/g, "");
   s = s.replace(/&(nbsp|amp|lt|gt|quot|#39|apos);/g, (_, name: string) => ENTITIES[name] ?? "");
-  s = s.replace(/&#(\d+);/g, (_, code: string) => String.fromCodePoint(Number(code)));
-  s = s.replace(/&#x([0-9a-fA-F]+);/g, (_, code: string) => String.fromCodePoint(parseInt(code, 16)));
+  s = s.replace(/&#(\d+);/g, (_, code: string) => codePointText(Number(code)));
+  s = s.replace(/&#x([0-9a-fA-F]+);/g, (_, code: string) => codePointText(parseInt(code, 16)));
   s = s.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
   return s;
 }

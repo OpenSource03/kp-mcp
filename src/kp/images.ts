@@ -1,4 +1,5 @@
 /** Image fetching for the showcase view: allowlisted KP photo URLs in, data URLs out. */
+import { envPositiveInt, WindowBudget } from "../rate-limit.js";
 import { onKpReset } from "./cache.js";
 import { BROWSER_HEADERS, imageLimiter } from "./http.js";
 
@@ -16,12 +17,15 @@ const CACHE_MAX_BYTES = 48 * 1024 * 1024;
 const FAILURE_TTL_MS = 5 * 60_000;
 const ALLOWED_TYPES = new Set(["image/webp", "image/jpeg", "image/png", "image/gif", "image/avif"]);
 
+/** Global cap on image downloads per minute; cache hits are free. */
+const imageBudget = new WindowBudget(() => envPositiveInt("KP_MAX_IMAGES_PER_MINUTE", 240));
+
 /**
- * True only for https://images.kupujemprodajem.com/photos/... with no credentials, port or
- * traversal. This is what stops kp_load_images from being an open proxy.
+ * True only for https://images.kupujemprodajem.com/photos/... with no credentials, port, traversal,
+ * query or fragment (which would bypass the cache). This is what stops kp_load_images from being an open proxy.
  */
 export function isAllowedImageUrl(url: string): boolean {
-  if (typeof url !== "string" || url.length > MAX_URL_LENGTH) return false;
+  if (typeof url !== "string" || url.length > MAX_URL_LENGTH || url.includes("?") || url.includes("#")) return false;
   let u: URL;
   try {
     u = new URL(url);
@@ -43,7 +47,8 @@ export function isAllowedImageUrl(url: string): boolean {
   );
 }
 
-type FetchOutcome = { ok: true; dataUrl: string } | { ok: false };
+// `busy`: the image budget was spent; reported as failed but not remembered as a broken URL.
+type FetchOutcome = { ok: true; dataUrl: string } | { ok: false; busy?: true };
 
 // LRU by insertion order: a hit is re-inserted at the end.
 const cache = new Map<string, string>();
@@ -85,6 +90,7 @@ export function resetImageCache(): void {
   cacheBytes = 0;
   failures.clear();
   inFlight.clear();
+  imageBudget.reset();
 }
 onKpReset(resetImageCache);
 
@@ -145,6 +151,7 @@ function getImage(url: string): Promise<FetchOutcome> {
   if (cached !== undefined) return Promise.resolve({ ok: true, dataUrl: cached });
   const pending = inFlight.get(url);
   if (pending) return pending;
+  if (!imageBudget.tryTake()) return Promise.resolve({ ok: false, busy: true });
   const task = imageLimiter.run(() => fetchImage(url)).then((outcome) => {
     inFlight.delete(url);
     if (outcome.ok) cachePut(url, outcome.dataUrl);

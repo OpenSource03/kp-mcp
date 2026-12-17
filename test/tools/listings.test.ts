@@ -1,8 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { z } from "zod";
 
+import { KP_BUSY_MESSAGE } from "../../src/kp/http.js";
 import { loadImages } from "../../src/kp/images.js";
 import { getListings } from "../../src/kp/listing-service.js";
-import { handleGetListings, LISTINGS_DESCRIPTION, PHOTO_BUDGET_CHARS } from "../../src/tools/listings.js";
+import { GetListingsInput, handleGetListings, LISTINGS_DESCRIPTION, PHOTO_BUDGET_CHARS } from "../../src/tools/listings.js";
 import { detail } from "./samples.js";
 
 vi.mock("../../src/kp/listing-service.js", () => ({ getListings: vi.fn() }));
@@ -107,6 +109,22 @@ describe("get_kp_listings", () => {
   it("does not load photos by default", async () => {
     await handleGetListings({ listings: [194881944] });
     expect(images).not.toHaveBeenCalled();
+  });
+
+  it("answers with the plain busy message when every listing hit the KP budget", async () => {
+    listings.mockResolvedValue([
+      { ok: false, ref: "1", id: 11111, reason: "fetch_failed", message: KP_BUSY_MESSAGE },
+      { ok: false, ref: "2", id: 22222, reason: "fetch_failed", message: KP_BUSY_MESSAGE },
+    ]);
+    const r = await handleGetListings({ listings: [11111, 22222] });
+    expect(r.isError).toBe(true);
+    expect(text(r)).toBe(KP_BUSY_MESSAGE);
+  });
+
+  it("caps the length of a listing reference", () => {
+    const schema = z.object(GetListingsInput);
+    expect(schema.safeParse({ listings: ["https://www.kupujemprodajem.com/a/b/oglas/194881944"] }).success).toBe(true);
+    expect(schema.safeParse({ listings: ["x".repeat(301)] }).success).toBe(false);
   });
 
   it("keeps the description under 1.200 characters", () => {

@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it } from "vitest";
 
 import { createHttpApp } from "../../src/http-app.js";
 import { SessionStore, type ClosableSession } from "../../src/http-sessions.js";
+import { KeyedRateLimiter } from "../../src/rate-limit.js";
 
 class FakeSession implements ClosableSession {
   closed = false;
@@ -74,8 +75,11 @@ describe("HTTP transport sessions", () => {
     server = undefined;
   });
 
-  async function start(sessions: SessionStore<StreamableHTTPServerTransport>): Promise<string> {
-    const app = createHttpApp({ sessions, corsOrigin: "*" });
+  async function start(
+    sessions: SessionStore<StreamableHTTPServerTransport>,
+    toolCallLimiter: KeyedRateLimiter = new KeyedRateLimiter(1000),
+  ): Promise<string> {
+    const app = createHttpApp({ sessions, corsOrigin: "*", toolCallLimiter });
     server = await new Promise<Server>((resolve) => {
       const s = app.listen(0, "127.0.0.1", () => resolve(s));
     });
@@ -97,10 +101,14 @@ describe("HTTP transport sessions", () => {
   }
 
   async function ping(url: string, sessionId: string): Promise<Response> {
+    return post(url, sessionId, { jsonrpc: "2.0", id: 2, method: "ping" });
+  }
+
+  async function post(url: string, sessionId: string, body: unknown, extra: Record<string, string> = {}): Promise<Response> {
     const res = await fetch(url, {
       method: "POST",
-      headers: { ...HEADERS, "mcp-session-id": sessionId, "mcp-protocol-version": "2025-06-18" },
-      body: JSON.stringify({ jsonrpc: "2.0", id: 2, method: "ping" }),
+      headers: { ...HEADERS, "mcp-session-id": sessionId, "mcp-protocol-version": "2025-06-18", ...extra },
+      body: typeof body === "string" ? body : JSON.stringify(body),
     });
     await res.text();
     return res;
@@ -146,5 +154,37 @@ describe("HTTP transport sessions", () => {
     const res = await fetch(url, { method: "POST", headers: HEADERS, body: JSON.stringify({ jsonrpc: "2.0", id: 2, method: "ping" }) });
     expect(res.status).toBe(400);
     expect(sessions.size).toBe(0);
+  });
+
+  it("limits tool calls per client address with 429 and Retry-After, and does not count pings", async () => {
+    const sessions = new SessionStore<StreamableHTTPServerTransport>({ maxSessions: 10, idleMs: 60_000 });
+    const url = await start(sessions, new KeyedRateLimiter(1));
+    const id = (await initialize(url)).headers.get("mcp-session-id") ?? "";
+    const call = { jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "list_kp_categories", arguments: { categoryId: 2919 } } };
+
+    expect((await ping(url, id)).status).toBe(200);
+    expect((await ping(url, id)).status).toBe(200);
+    expect((await post(url, id, call, { "cf-connecting-ip": "203.0.113.1" })).status).toBe(200);
+    const limited = await post(url, id, call, { "cf-connecting-ip": "203.0.113.1" });
+    expect(limited.status).toBe(429);
+    expect(Number(limited.headers.get("retry-after"))).toBeGreaterThan(0);
+    expect((await post(url, id, call, { "cf-connecting-ip": "203.0.113.2" })).status).toBe(200);
+  });
+
+  it("refuses request bodies over 256 KB", async () => {
+    const sessions = new SessionStore<StreamableHTTPServerTransport>({ maxSessions: 10, idleMs: 60_000 });
+    const url = await start(sessions);
+    const id = (await initialize(url)).headers.get("mcp-session-id") ?? "";
+    const big = JSON.stringify({ jsonrpc: "2.0", id: 4, method: "ping", params: { pad: "x".repeat(300 * 1024) } });
+    expect((await post(url, id, big)).status).toBe(413);
+  });
+});
+
+describe("containsToolCall", () => {
+  it("meters model tool calls but not the view's image loader", async () => {
+    const { containsToolCall } = await import("../../src/http-app.js");
+    expect(containsToolCall({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "search_kp", arguments: {} } })).toBe(true);
+    expect(containsToolCall({ jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "kp_load_images", arguments: { urls: [] } } })).toBe(false);
+    expect(containsToolCall({ jsonrpc: "2.0", id: 3, method: "ping" })).toBe(false);
   });
 });

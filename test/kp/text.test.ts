@@ -36,6 +36,10 @@ describe("htmlToText", () => {
       .toBe("Prvi\ndrugi & treći\n\nNovi pasus €");
   });
 
+  it("drops numeric entities that are not valid code points instead of throwing", () => {
+    expect(htmlToText("a&#99999999;b&#xD800;c&#x110000;d&#0;e&#65;")).toBe("abcdeA");
+  });
+
   it("strips the year dot only on bare years", () => {
     expect(stripYearDot("2015.")).toBe("2015");
     expect(stripYearDot("do 09. 2027.")).toBe("do 09. 2027.");

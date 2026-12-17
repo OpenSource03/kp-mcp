@@ -109,4 +109,11 @@ describe("widget HTML", () => {
       expect(js).not.toContain(sink);
     }
   });
+
+  it("sends only ids and fixed wording to the chat and the model context", () => {
+    const js = readFileSync(join(WIDGETS_DIR, "showcase.js"), "utf8");
+    const outbound = js.split("\n").filter((line) => /\bsay\(|updateModelContext\(\{/.test(line));
+    expect(outbound.length).toBeGreaterThanOrEqual(3);
+    for (const line of outbound) expect(line).not.toMatch(/title|username|priceText|description|note|verdict/);
+  });
 });

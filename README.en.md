@@ -68,6 +68,24 @@ PORT=3000 npx -y -p @opensource03/kp-mcp kp-mcp-http     # HTTP on :3000/mcp, he
 
 KP serves a stripped page to some data-center IPs; if you get empty results locally or on your own server, use the hosted endpoint.
 
+### Self-hosting settings
+
+Environment variables; all are optional.
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `PORT` | `3000` | HTTP server port. |
+| `CORS_ORIGIN` | `*` | Value of `Access-Control-Allow-Origin`. |
+| `KP_MAX_CONCURRENCY` | `3` | Most KP requests in flight at once. |
+| `KP_MIN_INTERVAL_MS` | `150` | Least time between two KP request starts. |
+| `KP_MAX_PAGES_PER_MINUTE` | `60` | KP pages per minute across all users; beyond it a tool answers at once that the server is busy. |
+| `KP_MAX_IMAGES_PER_MINUTE` | `240` | Image downloads per minute (cached images are free). |
+| `KP_MAX_REQUESTS_PER_MINUTE_PER_IP` | `60` | Tool calls per minute per client; beyond it HTTP 429 with `Retry-After`. |
+| `KP_MAX_SESSIONS` | `1000` | Most open MCP sessions; when full, the least recently used one is closed. |
+| `KP_SESSION_IDLE_MINUTES` | `720` | An idle session is closed after this many minutes. |
+
+A client is identified by the `cf-connecting-ip` header, else by the connection address. Without Cloudflare in front, strip that header at your proxy, since a client can forge it.
+
 ## What's new in 2.0
 
 - **`fetch_listing` is removed**; `get_kp_listings` replaces it (up to 10 listings per call, with seller data).

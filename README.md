@@ -68,6 +68,24 @@ PORT=3000 npx -y -p @opensource03/kp-mcp kp-mcp-http     # HTTP na :3000/mcp, he
 
 KP nekim data-centar IP adresama vraća okrnjenu stranicu; ako lokalno ili na svom serveru dobijaš prazne rezultate, koristi hostovani endpoint.
 
+### Podešavanja za sopstveni server
+
+Promenljive okruženja; sve su opcione.
+
+| Promenljiva | Podrazumevano | Značenje |
+|---|---|---|
+| `PORT` | `3000` | Port HTTP servera. |
+| `CORS_ORIGIN` | `*` | Vrednost `Access-Control-Allow-Origin`. |
+| `KP_MAX_CONCURRENCY` | `3` | Najviše istovremenih zahteva ka KP-u. |
+| `KP_MIN_INTERVAL_MS` | `150` | Najmanji razmak između dva zahteva ka KP-u. |
+| `KP_MAX_PAGES_PER_MINUTE` | `60` | Ukupno KP stranica u minuti za sve korisnike; preko toga alat odmah javlja da je server zauzet. |
+| `KP_MAX_IMAGES_PER_MINUTE` | `240` | Ukupno preuzetih slika u minuti (slike iz keša se ne broje). |
+| `KP_MAX_REQUESTS_PER_MINUTE_PER_IP` | `60` | Pozivi alata u minuti po klijentu; preko toga HTTP 429 sa `Retry-After`. |
+| `KP_MAX_SESSIONS` | `1000` | Najviše otvorenih MCP sesija; pri popunjenosti se zatvara najduže neaktivna. |
+| `KP_SESSION_IDLE_MINUTES` | `720` | Neaktivna sesija se zatvara posle ovoliko minuta. |
+
+Klijent se prepoznaje po zaglavlju `cf-connecting-ip`, a bez njega po adresi konekcije. Server bez Cloudflare-a ispred sebe treba da to zaglavlje ukloni na proxy-ju, jer ga klijent može lažirati.
+
 ## Šta je novo u 2.0
 
 - **`fetch_listing` je uklonjen**; zamenjuje ga `get_kp_listings` (do 10 oglasa po pozivu, sa podacima o prodavcu).

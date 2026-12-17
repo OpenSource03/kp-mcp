@@ -1,5 +1,7 @@
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 
+import { KP_BUSY_MESSAGE, KpBusyError } from "../kp/http.js";
+
 /** Read-only, open-world annotations shared by every data tool. */
 export const DATA_TOOL_ANNOTATIONS = { readOnlyHint: true, openWorldHint: true } as const;
 
@@ -15,6 +17,16 @@ export function dataResult(text: string, data: object): CallToolResult {
 
 export function errorMessage(err: unknown): string {
   return err instanceof Error ? err.message : String(err);
+}
+
+/** Error for a failed KP request: the plain busy message when the server's KP budget is spent. */
+export function kpErrorResult(prefix: string, err: unknown): CallToolResult {
+  return errorResult(err instanceof KpBusyError ? KP_BUSY_MESSAGE : prefix + errorMessage(err));
+}
+
+/** True when every message is the busy message (per-item failures carry messages, not errors). */
+export function allBusy(messages: string[]): boolean {
+  return messages.length > 0 && messages.every((m) => m === KP_BUSY_MESSAGE);
 }
 
 /** Drops null, undefined, false, empty strings, empty arrays and empty objects, recursively. */

@@ -27,6 +27,9 @@ describe("isAllowedImageUrl", () => {
     ["data URL", "data:image/webp;base64,AAAA"],
     ["garbage", "not a url"],
     ["too long", "https://images.kupujemprodajem.com/photos/" + "a".repeat(600)],
+    ["query string (cache bypass)", OK + "?cb=1"],
+    ["empty query", OK + "?"],
+    ["fragment", OK + "#x"],
   ])("rejects %s", (_name, url) => {
     expect(isAllowedImageUrl(url)).toBe(false);
   });
@@ -36,7 +39,25 @@ describe("loadImages", () => {
   beforeEach(() => resetImageCache());
   afterEach(() => {
     vi.unstubAllGlobals();
+    delete process.env.KP_MAX_IMAGES_PER_MINUTE;
     resetImageCache();
+  });
+
+  it("stops downloading at the per-minute image budget without marking the rest as broken", async () => {
+    process.env.KP_MAX_IMAGES_PER_MINUTE = "1";
+    const second = OK.replace(".webp", "-b.webp");
+    const calls = stubImageFetch(() => ({ bytes: 100 }));
+    const first = await loadImages([OK, second], { budgetChars: 1e6, deadlineMs: 2000 });
+    expect(calls).toEqual([OK]);
+    expect(first.failed).toEqual([second]);
+
+    const cached = await loadImages([OK], { budgetChars: 1e6, deadlineMs: 2000 });
+    expect(cached.images[OK]).toBeDefined();          // cache hits cost no budget
+
+    process.env.KP_MAX_IMAGES_PER_MINUTE = "5";
+    const later = await loadImages([second], { budgetChars: 1e6, deadlineMs: 2000 });
+    expect(later.images[second]).toBeDefined();
+    expect(calls).toEqual([OK, second]);
   });
 
   it("never requests a disallowed URL and reports it as failed", async () => {

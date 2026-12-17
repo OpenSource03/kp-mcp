@@ -6,7 +6,7 @@ import { getFilterDefinitions } from "../kp/filters-service.js";
 import { getLiveCategories } from "../kp/nextdata.js";
 import { categoryIdForGroup, getCategory, validateScope } from "../taxonomy/categories.js";
 import type { FilterDefinition } from "../types.js";
-import { DATA_TOOL_ANNOTATIONS, dataResult, errorMessage, errorResult } from "./result.js";
+import { DATA_TOOL_ANNOTATIONS, dataResult, errorResult, kpErrorResult } from "./result.js";
 
 export const FiltersInput = {
   groupId: z.number().int().positive().optional().describe("KP group id (for car models, the make's group)."),
@@ -57,7 +57,7 @@ export async function handleFilters(args: FiltersArgs): Promise<CallToolResult> 
   try {
     defs = await getFilterDefinitions({ categoryId, groupId: args.groupId });
   } catch (err) {
-    return errorResult("KP request failed: " + errorMessage(err));
+    return kpErrorResult("KP request failed: ", err);
   }
 
   if (args.attribute !== undefined) {

@@ -11,9 +11,10 @@ import { renderSearch, type SearchTextContext } from "../format/search-text.js";
 import { categoryIdForGroup, getCategory, validateScope } from "../taxonomy/categories.js";
 import { resolveLocation } from "../taxonomy/locations.js";
 import type { FilterDefinition, GroupFacet, SearchOutput, SearchRequest, SearchResultSet, SortOrder } from "../types.js";
-import { DATA_TOOL_ANNOTATIONS, dataResult, errorMessage, errorResult } from "./result.js";
+import { KP_BUSY_MESSAGE } from "../kp/http.js";
+import { allBusy, DATA_TOOL_ANNOTATIONS, dataResult, errorMessage, errorResult, kpErrorResult } from "./result.js";
 
-const AttrScalar = z.union([z.string().min(1), z.number()]);
+const AttrScalar = z.union([z.string().min(1).max(100), z.number()]);
 const AttrValue = z.union([
   AttrScalar,
   z.array(AttrScalar).min(1).max(10),
@@ -21,6 +22,7 @@ const AttrValue = z.union([
 ]);
 
 const SearchWord = z.string().trim().min(1).max(120);
+const MAX_ATTRIBUTES = 20;
 /** Place names are under 30 characters; the cap keeps the fuzzy fallback cheap on a public server. */
 const LOCATION_MAX_CHARS = 80;
 
@@ -40,7 +42,9 @@ export const SearchInput = {
   location: z.union([z.string().trim().min(2).max(LOCATION_MAX_CHARS), z.number().int().positive()]).optional()
     .describe("City or municipality name (Beograd, Novi Sad, Voždovac) or a KP location id."),
   radiusKm: z.number().int().positive().max(250).optional().describe("Radius around location in km."),
-  attributes: z.record(AttrValue).optional().describe(
+  attributes: z.record(z.string().max(60), AttrValue)
+    .refine((value) => Object.keys(value).length <= MAX_ATTRIBUTES, { message: "At most 20 attributes." })
+    .optional().describe(
     "Structured filters for the chosen group, keyed by attribute code: a label or option id, a list of them, or {from, to}. " +
     "Example for cars: {carManufactureYear: {from: 2015}, carKm: {to: 150000}, carFuelType: 'dizel'}. " +
     "Codes come from the Filters line or get_kp_filters.",
@@ -255,7 +259,7 @@ export async function handleSearch(args: SearchArgs): Promise<CallToolResult> {
   try {
     p = await plan(args);
   } catch (err) {
-    return errorResult("KP request failed while resolving filters: " + errorMessage(err));
+    return kpErrorResult("KP request failed while resolving filters: ", err);
   }
   if (typeof p === "string") return errorResult(p);
   const resolved = p;
@@ -277,15 +281,19 @@ export async function handleSearch(args: SearchArgs): Promise<CallToolResult> {
   const results: SearchResultSet[] = [];
   const facetLists: GroupFacet[][] = [];
   const warnings = [...resolved.warnings];
+  const failures: string[] = [];
   for (const run of runs) {
     if (run.ok) {
       results.push(run.set);
       facetLists.push(run.facets);
     } else {
+      failures.push(run.message);
       warnings.push(`search "${run.query ?? ""}" failed: ${run.message}`);
     }
   }
-  if (results.length === 0) return errorResult(`KP search failed: ${warnings.join("; ")}`);
+  if (results.length === 0) {
+    return errorResult(allBusy(failures) ? KP_BUSY_MESSAGE : `KP search failed: ${warnings.join("; ")}`);
+  }
 
   const facets = mergeFacets(facetLists);
   const filters = await availableFilters(resolved);

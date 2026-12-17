@@ -7,6 +7,7 @@ import { renderShowConfirmation, renderShowMarkdown, unavailableLine } from "../
 import { eurRate } from "../kp/currency.js";
 import { isAllowedImageUrl, loadImages, type LoadedImages } from "../kp/images.js";
 import { getListings } from "../kp/listing-service.js";
+import { ListingRef } from "./listings.js";
 import type { Annotation, ListingDetail, ListingResult, ShowItem, ShowListing, ShowPayload } from "../types.js";
 import { getWidgets, WIDGET_URIS } from "../widgets.js";
 
@@ -26,8 +27,7 @@ const BIG = "big-";
 const KP_IMAGE_ORIGIN = "https://images.kupujemprodajem.com";
 
 const Annotated = z.object({
-  id: z.union([z.number().int().positive(), z.string().trim().min(1)])
-    .describe("Listing id or KP listing URL."),
+  id: ListingRef.describe("Listing id or KP listing URL."),
   verdict: z.string().trim().max(90).optional().describe("One-line headline of your opinion."),
   note: z.string().trim().max(500).optional().describe("1 to 3 sentences of commentary."),
   pros: z.array(z.string().trim().max(90)).max(5).optional(),

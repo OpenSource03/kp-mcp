@@ -51,12 +51,18 @@ function scrubUser(value: unknown): UnknownRecord {
   return user;
 }
 
+// Seller-written contact fields: websites and shop URLs often embed a phone number or a name.
+const AD_CONTACT_FIELDS = ["ownerName", "ownerPhone", "kpizlogUrl", "website", "preparedWebsite", "video", "jobApplicationPhone", "jobApplicationEmail"];
+const ROW_CONTACT_FIELDS = ["kpizlog_url", "website", "prepared_website", "video", "job_application_phone", "job_application_email"];
+
+function clearFields(target: UnknownRecord, keys: string[]): void {
+  for (const key of keys) if (key in target) target[key] = "";
+}
+
 function scrubAd(value: unknown, keepDescription: boolean): UnknownRecord {
   const ad = { ...rec(value) };
   ad.user = scrubUser(ad.user);
-  ad.ownerName = "";
-  ad.ownerPhone = "";
-  ad.kpizlogUrl = "";
+  clearFields(ad, AD_CONTACT_FIELDS);
   ad.latitude = null;
   ad.longitude = null;
   ad.contactForm = null;
@@ -72,7 +78,7 @@ function scrubRow(value: unknown): UnknownRecord {
   for (const key of ["description_snippet", "description_snippet_decoded", "description_decoded"]) {
     if (row[key]) row[key] = PLACEHOLDER_SNIPPET;
   }
-  row.kpizlog_url = "";
+  clearFields(row, ROW_CONTACT_FIELDS);
   return row;
 }
 

@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { getFilterDefinitions, getRealEstateCities, resolveAttributes } from "../../src/kp/filters-service.js";
 import { getKeywordFacets, searchListings } from "../../src/kp/search-service.js";
+import { KP_BUSY_MESSAGE, KpBusyError } from "../../src/kp/http.js";
 import { z } from "zod";
 
 import { handleSearch, SEARCH_DESCRIPTION, SearchInput, type SearchArgs } from "../../src/tools/search.js";
@@ -69,6 +70,22 @@ describe("search_kp validation", () => {
     const schema = z.object(SearchInput);
     expect(schema.safeParse({ query: "a", location: "Novi Sad" }).success).toBe(true);
     expect(schema.safeParse({ query: "a", location: "q".repeat(81) }).success).toBe(false);
+  });
+
+  it("caps attribute count, attribute codes and attribute strings in the schema", () => {
+    const schema = z.object(SearchInput);
+    const many = Object.fromEntries(Array.from({ length: 21 }, (_, i) => [`code${i}`, "x"]));
+    expect(schema.safeParse({ groupId: 2985, attributes: { carFuelType: "dizel" } }).success).toBe(true);
+    expect(schema.safeParse({ groupId: 2985, attributes: many }).success).toBe(false);
+    expect(schema.safeParse({ groupId: 2985, attributes: { ["c".repeat(61)]: "x" } }).success).toBe(false);
+    expect(schema.safeParse({ groupId: 2985, attributes: { carFuelType: "d".repeat(101) } }).success).toBe(false);
+  });
+
+  it("answers with the plain busy message when the KP budget is spent", async () => {
+    search.mockRejectedValue(new KpBusyError());
+    const r = await handleSearch({ queries: ["rtx 3090", "rtx 3080"] });
+    expect(r.isError).toBe(true);
+    expect(text(r)).toBe(KP_BUSY_MESSAGE);
   });
 });
 
