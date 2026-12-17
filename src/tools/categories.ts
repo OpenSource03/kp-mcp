@@ -5,8 +5,8 @@ import { z } from "zod";
 import { fmtNum } from "../format/listing-text.js";
 import { getKeywordFacets } from "../kp/search-service.js";
 import { getLiveCategories } from "../kp/nextdata.js";
-import { getCategory, listCategories, searchTaxonomy, validateScope } from "../taxonomy/categories.js";
-import type { CategoryEntry, GroupFacet, TaxonomyHit } from "../types.js";
+import { getCategory, listCategories, searchTaxonomy, validateScope, type TaxonomySearchHit } from "../taxonomy/categories.js";
+import type { CategoryEntry, GroupFacet } from "../types.js";
 import { DATA_TOOL_ANNOTATIONS, dataResult, errorMessage, errorResult } from "./result.js";
 
 export const CategoriesInput = {
@@ -26,7 +26,7 @@ export const CATEGORIES_DESCRIPTION =
 
 const SEARCH_LIMIT = 12;
 
-type Match = Omit<TaxonomyHit, "score">;
+type Match = Omit<TaxonomySearchHit, "score">;
 interface CategoriesOutput {
   matches?: Match[];
   keywordGroups?: { keywords: string; groups: GroupFacet[] };
@@ -39,9 +39,12 @@ function groupsOf(c: CategoryEntry): { id: number; name: string }[] {
 }
 
 function matchLine(m: Match): string {
-  return m.groupId !== undefined
+  const line = m.groupId !== undefined
     ? `groupId ${m.groupId} ${m.groupName ?? ""} (${m.en}) in category ${m.categoryId} ${m.categoryName}`
     : `categoryId ${m.categoryId} ${m.categoryName} (${m.en})`;
+  if (!m.moreCategories) return line;
+  const ids = m.moreGroupIds && m.moreGroupIds.length > 0 ? ` (groupIds ${m.moreGroupIds.join(", ")})` : "";
+  return `${line} +${m.moreCategories} more categories${ids}`;
 }
 
 export async function handleCategories(args: CategoriesArgs): Promise<CallToolResult> {

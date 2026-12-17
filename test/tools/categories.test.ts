@@ -34,6 +34,15 @@ describe("list_kp_categories", () => {
     expect(JSON.stringify(r.structuredContent)).not.toContain("score");
   });
 
+  it("shows groups of the same name folded from other categories", async () => {
+    taxonomy.mockReturnValue([{ categoryId: 10, categoryName: "Kompjuteri | Desktop", groupId: 643, groupName: "Zvučne kartice", en: "sound cards", score: 100, moreCategories: 2, moreGroupIds: [1227, 1610] }]);
+    const r = await handleCategories({ search: "sound card" });
+    expect(text(r)).toContain("groupId 643 Zvučne kartice (sound cards) in category 10 Kompjuteri | Desktop +2 more categories (groupIds 1227, 1610)");
+    expect(r.structuredContent?.matches).toEqual([
+      { categoryId: 10, categoryName: "Kompjuteri | Desktop", groupId: 643, groupName: "Zvučne kartice", en: "sound cards", moreCategories: 2, moreGroupIds: [1227, 1610] },
+    ]);
+  });
+
   it("returns live keyword groups", async () => {
     facets.mockResolvedValue([{ categoryId: 10, categoryName: "Kompjuteri | Desktop", groupId: 102, groupName: "Grafičke kartice", adCount: 1031 }]);
     const r = await handleCategories({ keywords: "rtx 3090" });
