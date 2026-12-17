@@ -64,6 +64,14 @@ describe("get_kp_listings", () => {
     expect((r.structuredContent?.listings as Record<string, unknown>[])[0]).not.toHaveProperty("attributes");
   });
 
+  it("puts the seller's about text on one line, capped at 300 characters", async () => {
+    const base = detail();
+    listings.mockResolvedValue([{ ok: true, ref: "1", listing: detail({ seller: { ...base.seller, about: "Prodavnica\n\n  delova   " + "x".repeat(400) } }) }]);
+    const line = text(await handleGetListings({ listings: [1] })).split("\n").find((l) => l.startsWith("Seller about: "));
+    expect(line?.startsWith("Seller about: Prodavnica delova xxx")).toBe(true);
+    expect(line?.length).toBeLessThanOrEqual("Seller about: ".length + 303);
+  });
+
   it("reports per-item failures and fails only when every item failed", async () => {
     listings.mockResolvedValue([
       { ok: true, ref: "194881944", listing: detail() },

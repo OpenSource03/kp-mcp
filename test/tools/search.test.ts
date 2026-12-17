@@ -144,7 +144,23 @@ describe("search_kp defaults and mapping", () => {
     defs.mockResolvedValue([{ code: "realEstateApartmentNumberOfRooms", label: "Broj soba", kind: "multiselect", rangeUsesOptions: false, unit: null, options: [] }]);
     search.mockResolvedValue(resultSet({ listings: [searchListing({ attributes: { realEstateArea: "59 m²", realEstateApartmentNumberOfRooms: "3.0", realEstateFloorInfo: "1/2" } })] }));
     const r = await handleSearch({ groupId: 2822 });
-    expect(text(r)).toContain("| 59 m² | Broj soba 3.0 | realEstateFloorInfo 1/2");
+    expect(text(r)).toContain("| 59 m² | Broj soba 3.0 | Sprat 1/2");
+  });
+
+  it("never prints a raw attribute code", async () => {
+    search.mockResolvedValue(resultSet({ listings: [searchListing({ attributes: { carManufactureYear: "2015", realEstateHeatingType: "2" } })] }));
+    const r = await handleSearch({ query: "x" });
+    expect(text(r)).toContain("| Godište 2015 | heating type 2");
+  });
+
+  it("labels price statistics that cover only part of the result set", async () => {
+    const priceSorted = await handleSearch({ query: "rtx 3080", sort: "price_asc" });
+    expect(text(priceSorted)).toContain("Prices in EUR of the 27 fetched ads (cheapest first, not the whole market): min 130,");
+    const descending = await handleSearch({ query: "x", sort: "price_desc" });
+    expect(text(descending)).toContain("(most expensive first, not the whole market)");
+    search.mockResolvedValue(resultSet({ kpPages: 1, nextPage: null }));
+    const complete = await handleSearch({ query: "x" });
+    expect(text(complete)).toContain("Prices in EUR (n=27): min 130,");
   });
 
   it("fails with the resolver's error list", async () => {
@@ -185,7 +201,7 @@ describe("search_kp output", () => {
     expect(text(r)).toBe([
       'KP search "rtx 3090" | sell ads | sort relevance',
       "31 total | KP page 1 of 2 | showing 3 | dropped: 2 duplicates, 1 excluded | next page: 2",
-      "Prices in EUR (n=27): min 130, p25 870, median 990, p75 1.200, max 3.200 | 1 EUR = 117.78 RSD",
+      "Prices in EUR of the 27 fetched ads (KP page 1 of 2, a sample, not the whole market): min 130, p25 870, median 990, p75 1.200, max 3.200 | 1 EUR = 117.78 RSD",
       "",
       "1. #197386995 Rtx 3090 24gb Evga Ftw3 Ultra",
       "   1.200 EUR fixed | used | Beograd, Voždovac | 2026-12-03 | 586 views, 16 saved | seller 2798666",
@@ -195,7 +211,7 @@ describe("search_kp output", () => {
       "   470 EUR, swap possible | used | Kovin | renewed 2026-12-17 | 146.660 views, 937 saved | seller 348661 | shop | +3 similar from this seller",
       "   https://www.kupujemprodajem.com/kompjuteri-desktop/graficke-kartice/rtx-3090/oglas/197386995",
       "3. #3 Rtx 3090 24gb Evga Ftw3 Ultra",
-      "   1.900 RSD (≈16 EUR) | used | Beograd, Voždovac | 2026-12-03 | 586 views, 16 saved | seller 2798666 | carManufactureYear 2015 | 220.000 km | [LOW PRICE]",
+      "   1.900 RSD (≈16 EUR) | used | Beograd, Voždovac | 2026-12-03 | 586 views, 16 saved | seller 2798666 | Godište 2015 | 220.000 km | [LOW PRICE]",
       "   https://www.kupujemprodajem.com/kompjuteri-desktop/graficke-kartice/rtx-3090/oglas/197386995",
       "",
       'Groups for "rtx 3090" (all ads, no filters): Grafičke kartice 31 (groupId 102) | Kuleri 30 (767)',

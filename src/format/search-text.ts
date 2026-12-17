@@ -1,4 +1,4 @@
-import type { GroupFacet, SearchListing, SearchOutput, SearchResultSet } from "../types.js";
+import type { GroupFacet, PriceStats, SearchListing, SearchOutput, SearchResultSet, SortOrder } from "../types.js";
 import { eurRateLine, fmtLocation, fmtNum, postedLabel, priceSegment, titleTags } from "./listing-text.js";
 
 /** What the handler resolved, for the header lines. */
@@ -7,6 +7,7 @@ export interface SearchTextContext {
   scopeKind: "group" | "category" | null;
   adTypeLabel: string;           // "sell ads"
   sortLabel: string;             // "sort relevance"
+  sort: SortOrder;
   otherFilters: string[];        // everything else from appliedFilters
   attributeLabels?: Record<string, string>;  // code -> filter label, to name bare numbers
 }
@@ -52,9 +53,7 @@ function renderResultSet(set: SearchResultSet, rate: number, ctx: SearchTextCont
   lines.push(counts.join(" | "));
 
   const stats = set.priceStats;
-  const statsText = stats
-    ? `Prices in EUR (n=${stats.count}): min ${eur(stats.min)}, p25 ${eur(stats.p25)}, median ${eur(stats.median)}, p75 ${eur(stats.p75)}, max ${eur(stats.max)}`
-    : "No priced sell ads to summarise";
+  const statsText = stats ? `${statsLabel(set, stats, ctx.sort)}: ${statsValues(stats)}` : "No priced sell ads to summarise";
   lines.push(`${statsText} | ${eurRateLine(rate)}`);
 
   if (set.listings.length > 0) lines.push("", set.listings.map((l, i) => renderListingLine(l, i + 1, ctx.attributeLabels ?? {})).join("\n"));
@@ -63,6 +62,22 @@ function renderResultSet(set: SearchResultSet, rate: number, ctx: SearchTextCont
 
 function eur(n: number): string {
   return fmtNum(Math.round(n));
+}
+
+function statsValues(s: PriceStats): string {
+  return `min ${eur(s.min)}, p25 ${eur(s.p25)}, median ${eur(s.median)}, p75 ${eur(s.p75)}, max ${eur(s.max)}`;
+}
+
+/** Stats cover only the fetched ads; say so when they are not the whole result set. */
+function statsLabel(set: SearchResultSet, s: PriceStats, sort: SortOrder): string {
+  if (sort === "price_asc" || sort === "price_desc") {
+    const order = sort === "price_asc" ? "cheapest" : "most expensive";
+    return `Prices in EUR of the ${s.count} fetched ads (${order} first, not the whole market)`;
+  }
+  if (set.pagesFetched.length < set.kpPages) {
+    return `Prices in EUR of the ${s.count} fetched ads (${pagesLabel(set)}, a sample, not the whole market)`;
+  }
+  return `Prices in EUR (n=${s.count})`;
 }
 
 function pagesLabel(set: SearchResultSet): string {
@@ -81,9 +96,22 @@ function droppedLabel(d: SearchResultSet["dropped"]): string {
   return parts.join(", ");
 }
 
-/** "56.000 km" and "Dizel" explain themselves; "2021" or "3.0" get their label. */
+/** Labels for attribute codes KP puts on search results, used when the scope's filters do not name them. */
+const ATTRIBUTE_LABELS: Record<string, string> = {
+  carManufactureYear: "Godište", carKm: "Kilometraža", carPowerHp: "Snaga", carCc: "Kubikaža",
+  carBodyType: "Karoserija", carFuelType: "Gorivo", carGearbox: "Menjač",
+  realEstateArea: "Površina", realEstateApartmentNumberOfRooms: "Broj soba", realEstateFloorInfo: "Sprat",
+};
+
+/** Unknown code: drop the domain prefix and split camelCase ("realEstateHeatingType" -> "heating type"). */
+function humanizeCode(code: string): string {
+  return code.replace(/^(car|realEstate)(?=[A-Z])/, "").replace(/([a-z0-9])([A-Z])/g, "$1 $2").toLowerCase();
+}
+
+/** "56.000 km" and "Dizel" explain themselves; "2021" or "3.0" get a label, never a raw code. */
 function attributeText(code: string, value: string, labels: Record<string, string>): string {
-  return /\p{L}/u.test(value) ? value : `${labels[code] ?? code} ${value}`;
+  if (/\p{L}/u.test(value)) return value;
+  return `${labels[code] ?? ATTRIBUTE_LABELS[code] ?? humanizeCode(code)} ${value}`;
 }
 
 function renderListingLine(l: SearchListing, n: number, labels: Record<string, string>): string {

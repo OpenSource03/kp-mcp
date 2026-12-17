@@ -214,7 +214,7 @@ async function plan(a: SearchArgs): Promise<Plan | string> {
     only: a.only, searchDescriptions: a.searchDescriptions, excludePromoted: a.excludePromoted,
     sort, page: a.page ?? 1, pages: a.pages ?? 1, limit: perQuery,
   };
-  const ctx: SearchTextContext = { scope, scopeKind, adTypeLabel, sortLabel: "sort " + SORT_LABEL[sort], otherFilters: other };
+  const ctx: SearchTextContext = { scope, scopeKind, adTypeLabel, sortLabel: "sort " + SORT_LABEL[sort], sort, otherFilters: other };
   return { base, queries, ctx, applied, warnings, defs };
 }
 

@@ -84,7 +84,8 @@ function renderListing(l: ListingForModel): string {
   if (s.location && s.location !== l.location) seller.push(fmtLocation(s.location));
   if (s.responseInfo) seller.push(s.responseInfo);
   lines.push(seller.join(" | "));
-  if (s.about) lines.push(`Seller about: ${truncate(s.about, ABOUT_MAX)}`);
+  const about = s.about.replace(/\s+/g, " ").trim();
+  if (about) lines.push(`Seller about: ${truncate(about, ABOUT_MAX)}`);
 
   if (l.description) {
     const cut = l.descriptionTruncated ? " ... (cut; raise descriptionMaxChars for more)" : "";
