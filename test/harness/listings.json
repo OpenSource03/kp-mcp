@@ -1,0 +1,2957 @@
+{
+ "eurRate": 117.78,
+ "listings": [
+  {
+   "id": 194881944,
+   "url": "https://www.kupujemprodajem.com/automobili/volkswagen/volkswagen-golf-7-golf-7/oglas/194881944",
+   "title": "Volkswagen Golf 7 Golf 7",
+   "price": 7400,
+   "currency": "eur",
+   "priceText": "7.400 €",
+   "priceEur": 7400,
+   "priceFixed": false,
+   "exchange": false,
+   "type": "sell",
+   "kind": "goods",
+   "condition": "used",
+   "location": "Mladenovac",
+   "posted": "2026-11-04T11:38:25",
+   "renewed": true,
+   "views": 531,
+   "favorites": 7,
+   "categoryId": 2919,
+   "categoryName": "Automobili",
+   "groupId": 2985,
+   "groupName": "Volkswagen",
+   "sellerId": 1416955,
+   "promoted": false,
+   "shop": false,
+   "immediate": true,
+   "pricePerUnit": null,
+   "attributes": {
+    "carManufactureYear": "2015",
+    "carKm": "220.000 km",
+    "carFuelType": "Dizel",
+    "carModel": "Golf 7",
+    "carBodyType": "Karavan",
+    "carCc": "1.600 cm³",
+    "carPowerInfo": "110 KS (81 kW)",
+    "carDrive": "Prednji",
+    "carGearbox": "Manuelni",
+    "carNumberOfGears": "6 brzina",
+    "carNumberOfDoors": "4/5 vrata",
+    "carNumberOfSeats": "5 sedišta",
+    "carExteriorColor": "Crna",
+    "carAircondition": "Manuelna (A/C) klima",
+    "carEmissionClass": "Euro 5",
+    "carModelInfoProductionYears": "2013-2016.",
+    "carModelInfoSafety": "94% zaštite",
+    "carModelInfoSilhouetteLabel": "Vozilo iz oglasa",
+    "carModelInfoSegmentSilhouetteLabel": "Prosečno vozilo (C segment)",
+    "carModelInfoDimensions": "4,66 x 1,80 x 1,45 m",
+    "carModelInfoTrunkSize": "605 - 1.620 l",
+    "carOwnerType": "Fizičko lice",
+    "carOrigin": "Domaće tablice - vodi se na prodavca",
+    "carRegistrationEnd": "do 09. 2027.",
+    "carEquipment": "ABS, Airbagovi, Aluminijumske felne, Bluetooth/Hands free, Centralna brava, DPF filter, El. kontrola stabilnosti (ESP), Električni podizači, Grejanje sedišta, Kuka, Metalik boja, Multimedija, Putni računar, Radio/CD, Sedišta podesiva po visini, Senzori za parkiranje, Tempomat, USB"
+   },
+   "description": "Golf 7 ,2015 god. Vlasnik. Prevod obavezan na dan kupovine. 2 seta guma ( drugi set poslednja slika).  \nBez ulaganja, kuka upisana. Mali potrosac a ide lepo. Licno sam ga uvezao iz nemacke pre 3 godine. Poslednja slika je iz inostranstva.",
+   "validUntil": "2027-01-03",
+   "specs": [
+    {
+     "code": "carManufactureYear",
+     "label": "Godište",
+     "value": "2015"
+    },
+    {
+     "code": "carKm",
+     "label": "Kilometraža",
+     "value": "220.000 km"
+    },
+    {
+     "code": "carFuelType",
+     "label": "Gorivo",
+     "value": "Dizel"
+    },
+    {
+     "code": "carModel",
+     "label": "Model",
+     "value": "Golf 7"
+    },
+    {
+     "code": "carBodyType",
+     "label": "Karoserija",
+     "value": "Karavan"
+    },
+    {
+     "code": "carCc",
+     "label": "Kubikaža",
+     "value": "1.600 cm³"
+    },
+    {
+     "code": "carPowerInfo",
+     "label": "Snaga",
+     "value": "110 KS (81 kW)"
+    },
+    {
+     "code": "carDrive",
+     "label": "Pogon",
+     "value": "Prednji"
+    },
+    {
+     "code": "carGearbox",
+     "label": "Menjač",
+     "value": "Manuelni"
+    },
+    {
+     "code": "carNumberOfGears",
+     "label": "Broj brzina",
+     "value": "6 brzina"
+    },
+    {
+     "code": "carNumberOfDoors",
+     "label": "Vrata",
+     "value": "4/5 vrata"
+    },
+    {
+     "code": "carNumberOfSeats",
+     "label": "Sedišta",
+     "value": "5 sedišta"
+    },
+    {
+     "code": "carExteriorColor",
+     "label": "Boja",
+     "value": "Crna"
+    },
+    {
+     "code": "carAircondition",
+     "label": "Klima",
+     "value": "Manuelna (A/C) klima"
+    },
+    {
+     "code": "carEmissionClass",
+     "label": "Emisiona klasa",
+     "value": "Euro 5"
+    },
+    {
+     "code": "carModelInfoProductionYears",
+     "label": "Godine proizvodnje",
+     "value": "2013-2016."
+    },
+    {
+     "code": "carModelInfoSafety",
+     "label": "Bezbednost",
+     "value": "94% zaštite"
+    },
+    {
+     "code": "carModelInfoDimensions",
+     "label": "Dimenzije (D x Š x V)",
+     "value": "4,66 x 1,80 x 1,45 m"
+    },
+    {
+     "code": "carModelInfoTrunkSize",
+     "label": "Prtljažnik",
+     "value": "605 - 1.620 l"
+    },
+    {
+     "code": "carOwnerType",
+     "label": "Prodavac je",
+     "value": "Fizičko lice"
+    },
+    {
+     "code": "carOrigin",
+     "label": "Poreklo",
+     "value": "Domaće tablice - vodi se na prodavca"
+    },
+    {
+     "code": "carRegistrationEnd",
+     "label": "Registrovan",
+     "value": "do 09. 2027."
+    }
+   ],
+   "features": [
+    {
+     "label": "Oprema",
+     "items": [
+      "ABS",
+      "Airbagovi",
+      "Aluminijumske felne",
+      "Bluetooth/Hands free",
+      "Centralna brava",
+      "DPF filter",
+      "El. kontrola stabilnosti (ESP)",
+      "Električni podizači",
+      "Grejanje sedišta",
+      "Kuka",
+      "Metalik boja",
+      "Multimedija",
+      "Putni računar",
+      "Radio/CD",
+      "Sedišta podesiva po visini",
+      "Senzori za parkiranje",
+      "Tempomat",
+      "USB"
+     ]
+    }
+   ],
+   "delivery": {
+    "localPickup": false,
+    "courier": false
+   },
+   "photos": [
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/tmb-300x300-194881944_6a8db054888ff1-663627756a8dad4384d484-.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/big-194881944_6a8db054888ff1-663627756a8dad4384d484-.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/194881944_6a8db054888ff1-663627756a8dad4384d484-.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/tmb-300x300-194881944_6a8db054d57fa3-85781588e16fcfb4-e401-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/big-194881944_6a8db054d57fa3-85781588e16fcfb4-e401-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/194881944_6a8db054d57fa3-85781588e16fcfb4-e401-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/tmb-300x300-194881944_6a8db0551f2f86-3024890136c62acc-ccf1-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/big-194881944_6a8db0551f2f86-3024890136c62acc-ccf1-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/194881944_6a8db0551f2f86-3024890136c62acc-ccf1-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/tmb-300x300-194881944_6a8db055578e08-931205636a8dad427cec80-.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/big-194881944_6a8db055578e08-931205636a8dad427cec80-.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/194881944_6a8db055578e08-931205636a8dad427cec80-.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/tmb-300x300-194881944_6a8db0559b5724-8208381559e9b9bd-f5f0-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/big-194881944_6a8db0559b5724-8208381559e9b9bd-f5f0-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/194881944_6a8db0559b5724-8208381559e9b9bd-f5f0-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/tmb-300x300-194881944_6a8db055d2f4f0-03535549570170ab-3992-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/big-194881944_6a8db055d2f4f0-03535549570170ab-3992-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/194881944_6a8db055d2f4f0-03535549570170ab-3992-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/tmb-300x300-194881944_6a8db056154810-66454240db584ff5-44f7-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/big-194881944_6a8db056154810-66454240db584ff5-44f7-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/194881944_6a8db056154810-66454240db584ff5-44f7-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/tmb-300x300-194881944_6a8db0564bcbe7-9239636440d7bf94-cecc-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/big-194881944_6a8db0564bcbe7-9239636440d7bf94-cecc-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/194881944_6a8db0564bcbe7-9239636440d7bf94-cecc-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/tmb-300x300-194881944_6a8db056871c57-19720167f5887462-393b-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/big-194881944_6a8db056871c57-19720167f5887462-393b-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/194881944_6a8db056871c57-19720167f5887462-393b-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/tmb-300x300-194881944_6a8db056c82c50-24469089767594d0-c992-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/big-194881944_6a8db056c82c50-24469089767594d0-c992-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/194881944_6a8db056c82c50-24469089767594d0-c992-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/tmb-300x300-194881944_6a8db056f122a9-37546568475bd7ac-62cc-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/big-194881944_6a8db056f122a9-37546568475bd7ac-62cc-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/194881944_6a8db056f122a9-37546568475bd7ac-62cc-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/tmb-300x300-194881944_6a8db057287e95-155222246a8dad3f24d2b2-.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/big-194881944_6a8db057287e95-155222246a8dad3f24d2b2-.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/194881944_6a8db057287e95-155222246a8dad3f24d2b2-.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/tmb-300x300-194881944_6a8db0575b8133-24646153174239dc-1de1-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/big-194881944_6a8db0575b8133-24646153174239dc-1de1-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/194881944_6a8db0575b8133-24646153174239dc-1de1-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/tmb-300x300-194881944_6a8db0578990a0-320190436a8dad40dd5fb9-.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/big-194881944_6a8db0578990a0-320190436a8dad40dd5fb9-.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/194881944_6a8db0578990a0-320190436a8dad40dd5fb9-.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/tmb-300x300-194881944_6a8db057cc3327-475080892d3c41d2-94cd-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/big-194881944_6a8db057cc3327-475080892d3c41d2-94cd-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/194881944_6a8db057cc3327-475080892d3c41d2-94cd-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/tmb-300x300-194881944_6a8db0580757b7-233505535a83bf1d-d2f8-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/big-194881944_6a8db0580757b7-233505535a83bf1d-d2f8-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/194881944_6a8db0580757b7-233505535a83bf1d-d2f8-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/tmb-300x300-194881944_6a8db058407383-055249746a8dad434b99c6-.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/big-194881944_6a8db058407383-055249746a8dad434b99c6-.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/194881944_6a8db058407383-055249746a8dad434b99c6-.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/tmb-300x300-194881944_6a8db0587eb0d0-95922315d0155181-f588-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/big-194881944_6a8db0587eb0d0-95922315d0155181-f588-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/194881944_6a8db0587eb0d0-95922315d0155181-f588-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/tmb-300x300-194881944_6a8db058a94651-04130761a8f26aa0-cbcd-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/big-194881944_6a8db058a94651-04130761a8f26aa0-cbcd-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/4/94/194881944/194881944_6a8db058a94651-04130761a8f26aa0-cbcd-4.webp"
+    }
+   ],
+   "seller": {
+    "id": 1416955,
+    "username": "Prodavac 1",
+    "location": "Mladenovac",
+    "memberSince": "2017-07-07",
+    "reviewsPositive": 8,
+    "reviewsNegative": 0,
+    "phoneVerified": true,
+    "bankVerified": true,
+    "business": false,
+    "companyPib": null,
+    "responseInfo": "Odgovara na 90% poruka, uglavnom u roku od 3 sata.",
+    "about": "",
+    "adsUrl": "https://www.kupujemprodajem.com/pretraga?userId=1416955"
+   }
+  },
+  {
+   "id": 197386995,
+   "url": "https://www.kupujemprodajem.com/kompjuteri-desktop/graficke-kartice/rtx-3090-24gb-evga-ftw3-ultra-rtx3090/oglas/197386995",
+   "title": "Rtx 3090 24gb Evga Ftw3 Ultra / rtx3090",
+   "price": 1200,
+   "currency": "eur",
+   "priceText": "1.200 €",
+   "priceEur": 1200,
+   "priceFixed": true,
+   "exchange": false,
+   "type": "sell",
+   "kind": "goods",
+   "condition": "used",
+   "location": "Beograd | Voždovac",
+   "posted": "2026-12-03T16:46:47",
+   "renewed": true,
+   "views": 586,
+   "favorites": 16,
+   "categoryId": 10,
+   "categoryName": "Kompjuteri | Desktop",
+   "groupId": 102,
+   "groupName": "Grafičke kartice",
+   "sellerId": 2798666,
+   "promoted": false,
+   "shop": false,
+   "immediate": true,
+   "pricePerUnit": null,
+   "attributes": {},
+   "description": "Na prodaju neotvrena u foliji Rtx 3090 24gb Ftw3 Ultra , karta nikad nije koristena , kupac prvi otvara foliju i koristi kartu\n\nEvga je jedan od najjacih modela 30 serija karti sa najboljim hladjenjem i najkvalitetnijim cipovima",
+   "validUntil": "2027-01-02",
+   "specs": [],
+   "features": [],
+   "delivery": {
+    "localPickup": true,
+    "courier": true
+   },
+   "photos": [
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/5/99/197386995/tmb-300x300-197386995_6afdc867260bd1-53159333image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/5/99/197386995/big-197386995_6afdc867260bd1-53159333image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/5/99/197386995/197386995_6afdc867260bd1-53159333image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/5/99/197386995/tmb-300x300-197386995_6afdc868b06cd0-32361201image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/5/99/197386995/big-197386995_6afdc868b06cd0-32361201image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/5/99/197386995/197386995_6afdc868b06cd0-32361201image.webp"
+    }
+   ],
+   "seller": {
+    "id": 2798666,
+    "username": "Prodavac 2",
+    "location": "Beograd | Voždovac",
+    "memberSince": "2021-08-15",
+    "reviewsPositive": 661,
+    "reviewsNegative": 2,
+    "phoneVerified": true,
+    "bankVerified": true,
+    "business": false,
+    "companyPib": null,
+    "responseInfo": "Odgovara na 96% poruka, uglavnom u roku od 2 sata.",
+    "about": "Pogledajte i ostale oglase. Moguće lično preuzimanje ili slanje kurirskom službom, paket se dobro zaštiti.",
+    "adsUrl": "https://www.kupujemprodajem.com/pretraga?userId=2798666"
+   }
+  },
+  {
+   "id": 197240625,
+   "url": "https://www.kupujemprodajem.com/automobili/volkswagen/volkswagen-golf-7-1-4-cng/oglas/197240625",
+   "title": "Volkswagen Golf 7 1.4 CNG",
+   "price": 9700,
+   "currency": "eur",
+   "priceText": "9.700 €",
+   "priceEur": 9700,
+   "priceFixed": false,
+   "exchange": false,
+   "type": "sell",
+   "kind": "goods",
+   "condition": "used",
+   "location": "Beograd | Čukarica",
+   "posted": "2026-12-01T18:14:50",
+   "renewed": true,
+   "views": 146,
+   "favorites": 1,
+   "categoryId": 2919,
+   "categoryName": "Automobili",
+   "groupId": 2985,
+   "groupName": "Volkswagen",
+   "sellerId": 840088,
+   "promoted": true,
+   "shop": false,
+   "immediate": true,
+   "pricePerUnit": null,
+   "attributes": {
+    "carManufactureYear": "2016",
+    "carKm": "184.360 km",
+    "carPowerHp": "110 KS",
+    "carCc": "1.400 cm³",
+    "carBodyType": "Hečbek",
+    "carFuelType": "Metan",
+    "carGearbox": "Manuelni menjač"
+   },
+   "description": "Auto je u lepoj opremi, navigacija, automatska klima, tempomat, grejači ...",
+   "validUntil": null,
+   "specs": [
+    {
+     "code": "carManufactureYear",
+     "label": "Godište",
+     "value": "2016"
+    },
+    {
+     "code": "carKm",
+     "label": "Kilometraža",
+     "value": "184.360 km"
+    },
+    {
+     "code": "carPowerHp",
+     "label": "Snaga",
+     "value": "110 KS"
+    },
+    {
+     "code": "carCc",
+     "label": "Kubikaža",
+     "value": "1.400 cm³"
+    },
+    {
+     "code": "carBodyType",
+     "label": "Karoserija",
+     "value": "Hečbek"
+    },
+    {
+     "code": "carFuelType",
+     "label": "Gorivo",
+     "value": "Metan"
+    },
+    {
+     "code": "carGearbox",
+     "label": "Menjač",
+     "value": "Manuelni menjač"
+    }
+   ],
+   "features": [
+    {
+     "label": "Sažetak",
+     "items": [
+      "2016.",
+      "184.360 km",
+      "110 KS",
+      "1.400 cm³"
+     ]
+    },
+    {
+     "label": "Sažetak",
+     "items": [
+      "Hečbek",
+      "Metan",
+      "Manuelni menjač"
+     ]
+    }
+   ],
+   "delivery": {
+    "localPickup": false,
+    "courier": false
+   },
+   "photos": [
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/5/62/197240625/tmb-300x300-197240625_6b12cdc3e67cc6-08170695260f00a4-7015-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/5/62/197240625/big-197240625_6b12cdc3e67cc6-08170695260f00a4-7015-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/5/62/197240625/197240625_6b12cdc3e67cc6-08170695260f00a4-7015-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/5/62/197240625/tmb-300x300-197240625_6b12cdc4369986-08528986b18573f7-0f23-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/5/62/197240625/big-197240625_6b12cdc4369986-08528986b18573f7-0f23-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/5/62/197240625/197240625_6b12cdc4369986-08528986b18573f7-0f23-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/5/62/197240625/tmb-300x300-197240625_6b0f1be82fcdf6-17850313287f2d03-2157-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/5/62/197240625/big-197240625_6b0f1be82fcdf6-17850313287f2d03-2157-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/5/62/197240625/197240625_6b0f1be82fcdf6-17850313287f2d03-2157-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/5/62/197240625/tmb-300x300-197240625_6b0f1be8a18839-33790287a7a01aba-a76f-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/5/62/197240625/big-197240625_6b0f1be8a18839-33790287a7a01aba-a76f-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/5/62/197240625/197240625_6b0f1be8a18839-33790287a7a01aba-a76f-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/5/62/197240625/tmb-300x300-197240625_6b0f00ef63cef1-16421469f7cd73b3-7128-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/5/62/197240625/big-197240625_6b0f00ef63cef1-16421469f7cd73b3-7128-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/5/62/197240625/197240625_6b0f00ef63cef1-16421469f7cd73b3-7128-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/5/62/197240625/tmb-300x300-197240625_6b0f0077f39893-00687291606f91a1-5bc4-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/5/62/197240625/big-197240625_6b0f0077f39893-00687291606f91a1-5bc4-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/5/62/197240625/197240625_6b0f0077f39893-00687291606f91a1-5bc4-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/5/62/197240625/tmb-300x300-197240625_6b0f0078464991-61654561c1747331-7e07-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/5/62/197240625/big-197240625_6b0f0078464991-61654561c1747331-7e07-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/5/62/197240625/197240625_6b0f0078464991-61654561c1747331-7e07-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/5/62/197240625/tmb-300x300-197240625_6b0f0078961e14-21697712319f132f-f1e5-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/5/62/197240625/big-197240625_6b0f0078961e14-21697712319f132f-f1e5-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/5/62/197240625/197240625_6b0f0078961e14-21697712319f132f-f1e5-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/5/62/197240625/tmb-300x300-197240625_6b0f37901ab031-533666439cee72b2-fe22-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/5/62/197240625/big-197240625_6b0f37901ab031-533666439cee72b2-fe22-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/5/62/197240625/197240625_6b0f37901ab031-533666439cee72b2-fe22-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/5/62/197240625/tmb-300x300-197240625_6b0f0079373df4-6079911328eb3c8f-df2a-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/5/62/197240625/big-197240625_6b0f0079373df4-6079911328eb3c8f-df2a-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/5/62/197240625/197240625_6b0f0079373df4-6079911328eb3c8f-df2a-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/5/62/197240625/tmb-300x300-197240625_6b0f0079ee1b18-020204551453f51e-f558-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/5/62/197240625/big-197240625_6b0f0079ee1b18-020204551453f51e-f558-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/5/62/197240625/197240625_6b0f0079ee1b18-020204551453f51e-f558-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/5/62/197240625/tmb-300x300-197240625_6b0f007a5d69c7-28372040a94e791c-e2af-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/5/62/197240625/big-197240625_6b0f007a5d69c7-28372040a94e791c-e2af-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/5/62/197240625/197240625_6b0f007a5d69c7-28372040a94e791c-e2af-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/5/62/197240625/tmb-300x300-197240625_6b0f007ab47aa5-70040838246f7da7-e142-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/5/62/197240625/big-197240625_6b0f007ab47aa5-70040838246f7da7-e142-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/5/62/197240625/197240625_6b0f007ab47aa5-70040838246f7da7-e142-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/5/62/197240625/tmb-300x300-197240625_6b0f007b23a983-691896248be61526-8add-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/5/62/197240625/big-197240625_6b0f007b23a983-691896248be61526-8add-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/5/62/197240625/197240625_6b0f007b23a983-691896248be61526-8add-4.webp"
+    }
+   ],
+   "seller": {
+    "id": 840088,
+    "username": "Prodavac 3",
+    "location": "Beograd | Čukarica",
+    "memberSince": "2013-11-02",
+    "reviewsPositive": 3,
+    "reviewsNegative": 0,
+    "phoneVerified": false,
+    "bankVerified": true,
+    "business": false,
+    "companyPib": null,
+    "responseInfo": "Odgovara na 90% poruka, uglavnom u roku od 3 sata.",
+    "about": "",
+    "adsUrl": "https://www.kupujemprodajem.com/pretraga?userId=840088"
+   }
+  },
+  {
+   "id": 197481349,
+   "url": "https://www.kupujemprodajem.com/automobili/volkswagen/volkswagen-golf-7-2-0/oglas/197481349",
+   "title": "Volkswagen Golf 7 2.0",
+   "price": 7950,
+   "currency": "eur",
+   "priceText": "7.950 €",
+   "priceEur": 7950,
+   "priceFixed": false,
+   "exchange": false,
+   "type": "sell",
+   "kind": "goods",
+   "condition": "used",
+   "location": "Sremska Mitrovica",
+   "posted": "2026-12-16T23:09:42",
+   "renewed": true,
+   "views": 297,
+   "favorites": 1,
+   "categoryId": 2919,
+   "categoryName": "Automobili",
+   "groupId": 2985,
+   "groupName": "Volkswagen",
+   "sellerId": 2620456,
+   "promoted": true,
+   "shop": false,
+   "immediate": true,
+   "pricePerUnit": null,
+   "attributes": {
+    "carManufactureYear": "2014",
+    "carKm": "331.750 km",
+    "carPowerHp": "150 KS",
+    "carCc": "1.968 cm³",
+    "carBodyType": "Karavan",
+    "carFuelType": "Dizel",
+    "carGearbox": "Manuelni menjač"
+   },
+   "description": "Ekonomičan i pouzdan motor, mala potrošnja 3, 5 4l. ...",
+   "validUntil": null,
+   "specs": [
+    {
+     "code": "carManufactureYear",
+     "label": "Godište",
+     "value": "2014"
+    },
+    {
+     "code": "carKm",
+     "label": "Kilometraža",
+     "value": "331.750 km"
+    },
+    {
+     "code": "carPowerHp",
+     "label": "Snaga",
+     "value": "150 KS"
+    },
+    {
+     "code": "carCc",
+     "label": "Kubikaža",
+     "value": "1.968 cm³"
+    },
+    {
+     "code": "carBodyType",
+     "label": "Karoserija",
+     "value": "Karavan"
+    },
+    {
+     "code": "carFuelType",
+     "label": "Gorivo",
+     "value": "Dizel"
+    },
+    {
+     "code": "carGearbox",
+     "label": "Menjač",
+     "value": "Manuelni menjač"
+    }
+   ],
+   "features": [
+    {
+     "label": "Sažetak",
+     "items": [
+      "2014.",
+      "331.750 km",
+      "150 KS",
+      "1.968 cm³"
+     ]
+    },
+    {
+     "label": "Sažetak",
+     "items": [
+      "Karavan",
+      "Dizel",
+      "Manuelni menjač"
+     ]
+    }
+   ],
+   "delivery": {
+    "localPickup": false,
+    "courier": false
+   },
+   "photos": [
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/tmb-300x300-197481349_6b0233af8cee92-22583388Screenshot_2026.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/big-197481349_6b0233af8cee92-22583388Screenshot_2026.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/197481349_6b0233af8cee92-22583388Screenshot_2026.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/tmb-300x300-197481349_6b0233af5737f5-14080755IMG-20261122-WA.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/big-197481349_6b0233af5737f5-14080755IMG-20261122-WA.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/197481349_6b0233af5737f5-14080755IMG-20261122-WA.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/tmb-300x300-197481349_6b0233ac800743-72494350IMG-20261122-WA.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/big-197481349_6b0233ac800743-72494350IMG-20261122-WA.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/197481349_6b0233ac800743-72494350IMG-20261122-WA.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/tmb-300x300-197481349_6b0233adeaa893-61524060IMG-20261122-WA.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/big-197481349_6b0233adeaa893-61524060IMG-20261122-WA.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/197481349_6b0233adeaa893-61524060IMG-20261122-WA.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/tmb-300x300-197481349_6b02386f0a6d75-51787471Screenshot_2026.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/big-197481349_6b02386f0a6d75-51787471Screenshot_2026.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/197481349_6b02386f0a6d75-51787471Screenshot_2026.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/tmb-300x300-197481349_6b0233ae3eef64-95879585IMG-20261122-WA.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/big-197481349_6b0233ae3eef64-95879585IMG-20261122-WA.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/197481349_6b0233ae3eef64-95879585IMG-20261122-WA.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/tmb-300x300-197481349_6b0233aea86173-00856338IMG-20261122-WA.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/big-197481349_6b0233aea86173-00856338IMG-20261122-WA.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/197481349_6b0233aea86173-00856338IMG-20261122-WA.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/tmb-300x300-197481349_6b0233ab55e5d3-95964026IMG-20261122-WA.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/big-197481349_6b0233ab55e5d3-95964026IMG-20261122-WA.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/197481349_6b0233ab55e5d3-95964026IMG-20261122-WA.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/tmb-300x300-197481349_6b0233ac3c6d06-89648411IMG-20261122-WA.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/big-197481349_6b0233ac3c6d06-89648411IMG-20261122-WA.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/197481349_6b0233ac3c6d06-89648411IMG-20261122-WA.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/tmb-300x300-197481349_6b0233acc52354-29669444IMG-20261122-WA.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/big-197481349_6b0233acc52354-29669444IMG-20261122-WA.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/197481349_6b0233acc52354-29669444IMG-20261122-WA.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/tmb-300x300-197481349_6b0233abac29b2-40352247IMG-20261122-WA.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/big-197481349_6b0233abac29b2-40352247IMG-20261122-WA.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/197481349_6b0233abac29b2-40352247IMG-20261122-WA.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/tmb-300x300-197481349_6b0233abea92d4-65151708IMG-20261122-WA.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/big-197481349_6b0233abea92d4-65151708IMG-20261122-WA.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/197481349_6b0233abea92d4-65151708IMG-20261122-WA.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/tmb-300x300-197481349_6b0233ad1574d6-51729335IMG-20261122-WA.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/big-197481349_6b0233ad1574d6-51729335IMG-20261122-WA.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/197481349_6b0233ad1574d6-51729335IMG-20261122-WA.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/tmb-300x300-197481349_6b0233ad678059-80646040IMG-20261122-WA.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/big-197481349_6b0233ad678059-80646040IMG-20261122-WA.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/197481349_6b0233ad678059-80646040IMG-20261122-WA.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/tmb-300x300-197481349_6b0233ada5a669-54602546IMG-20261122-WA.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/big-197481349_6b0233ada5a669-54602546IMG-20261122-WA.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/197481349_6b0233ada5a669-54602546IMG-20261122-WA.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/tmb-300x300-197481349_6b0233ae71bd02-12066182IMG-20261122-WA.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/big-197481349_6b0233ae71bd02-12066182IMG-20261122-WA.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/197481349_6b0233ae71bd02-12066182IMG-20261122-WA.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/tmb-300x300-197481349_6b0233afac05e1-11712294Screenshot_2026.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/big-197481349_6b0233afac05e1-11712294Screenshot_2026.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/197481349_6b0233afac05e1-11712294Screenshot_2026.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/tmb-300x300-197481349_6b0233afc80257-13069002Screenshot_2026.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/big-197481349_6b0233afc80257-13069002Screenshot_2026.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/197481349_6b0233afc80257-13069002Screenshot_2026.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/tmb-300x300-197481349_6b0233af2c1b05-54537486IMG-20261122-WA.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/big-197481349_6b0233af2c1b05-54537486IMG-20261122-WA.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/197481349_6b0233af2c1b05-54537486IMG-20261122-WA.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/tmb-300x300-197481349_6b0233aee16ad6-47645363IMG-20261122-WA.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/big-197481349_6b0233aee16ad6-47645363IMG-20261122-WA.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/197481349_6b0233aee16ad6-47645363IMG-20261122-WA.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/tmb-300x300-197481349_6b0233aff14771-78244576Screenshot_2026.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/big-197481349_6b0233aff14771-78244576Screenshot_2026.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/197481349_6b0233aff14771-78244576Screenshot_2026.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/tmb-300x300-197481349_6b0233b01ab4a0-11338001IMG-20261122-WA.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/big-197481349_6b0233b01ab4a0-11338001IMG-20261122-WA.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/197481349_6b0233b01ab4a0-11338001IMG-20261122-WA.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/tmb-300x300-197481349_6b02386f2f9498-99863663Screenshot_2026.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/big-197481349_6b02386f2f9498-99863663Screenshot_2026.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/197481349_6b02386f2f9498-99863663Screenshot_2026.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/tmb-300x300-197481349_6b02386f5ef5a7-20934428Screenshot_2026.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/big-197481349_6b02386f5ef5a7-20934428Screenshot_2026.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/9/34/197481349/197481349_6b02386f5ef5a7-20934428Screenshot_2026.webp"
+    }
+   ],
+   "seller": {
+    "id": 2620456,
+    "username": "Prodavac 4",
+    "location": "Sremska Mitrovica",
+    "memberSince": "2016-03-12",
+    "reviewsPositive": 158,
+    "reviewsNegative": 2,
+    "phoneVerified": true,
+    "bankVerified": false,
+    "business": false,
+    "companyPib": null,
+    "responseInfo": "",
+    "about": "",
+    "adsUrl": "https://www.kupujemprodajem.com/pretraga?userId=2620456"
+   }
+  },
+  {
+   "id": 197305376,
+   "url": "https://www.kupujemprodajem.com/automobili/volkswagen/volkswagen-golf-7-vw-golf-7-tdi-englez/oglas/197305376",
+   "title": "Volkswagen Golf 7 Vw golf 7 tdi Englez",
+   "price": 3400,
+   "currency": "eur",
+   "priceText": "3.400 €",
+   "priceEur": 3400,
+   "priceFixed": false,
+   "exchange": false,
+   "type": "sell",
+   "kind": "goods",
+   "condition": "used",
+   "location": "Novi Sad",
+   "posted": "2026-11-15T21:29:29",
+   "renewed": false,
+   "views": 158,
+   "favorites": 1,
+   "categoryId": 2919,
+   "categoryName": "Automobili",
+   "groupId": 2985,
+   "groupName": "Volkswagen",
+   "sellerId": 2593985,
+   "promoted": false,
+   "shop": false,
+   "immediate": true,
+   "pricePerUnit": null,
+   "attributes": {
+    "carManufactureYear": "2013",
+    "carKm": "365.000 km",
+    "carPowerHp": "105 KS",
+    "carCc": "1.598 cm³",
+    "carBodyType": "Karavan",
+    "carFuelType": "Dizel",
+    "carGearbox": "Manuelni menjač"
+   },
+   "description": "Vw golf 7 1.6 tdi Englez Nalazi se u Novoj ...",
+   "validUntil": null,
+   "specs": [
+    {
+     "code": "carManufactureYear",
+     "label": "Godište",
+     "value": "2013"
+    },
+    {
+     "code": "carKm",
+     "label": "Kilometraža",
+     "value": "365.000 km"
+    },
+    {
+     "code": "carPowerHp",
+     "label": "Snaga",
+     "value": "105 KS"
+    },
+    {
+     "code": "carCc",
+     "label": "Kubikaža",
+     "value": "1.598 cm³"
+    },
+    {
+     "code": "carBodyType",
+     "label": "Karoserija",
+     "value": "Karavan"
+    },
+    {
+     "code": "carFuelType",
+     "label": "Gorivo",
+     "value": "Dizel"
+    },
+    {
+     "code": "carGearbox",
+     "label": "Menjač",
+     "value": "Manuelni menjač"
+    }
+   ],
+   "features": [
+    {
+     "label": "Sažetak",
+     "items": [
+      "2013.",
+      "365.000 km",
+      "105 KS",
+      "1.598 cm³"
+     ]
+    },
+    {
+     "label": "Sažetak",
+     "items": [
+      "Karavan",
+      "Dizel",
+      "Manuelni menjač"
+     ]
+    }
+   ],
+   "delivery": {
+    "localPickup": false,
+    "courier": false
+   },
+   "photos": [
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/6/37/197305376/tmb-300x300-197305376_6afa162955bfe0-04484833image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/6/37/197305376/big-197305376_6afa162955bfe0-04484833image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/6/37/197305376/197305376_6afa162955bfe0-04484833image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/6/37/197305376/tmb-300x300-197305376_6afa1629cca517-86411035image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/6/37/197305376/big-197305376_6afa1629cca517-86411035image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/6/37/197305376/197305376_6afa1629cca517-86411035image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/6/37/197305376/tmb-300x300-197305376_6afa162a5f2045-56326898image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/6/37/197305376/big-197305376_6afa162a5f2045-56326898image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/6/37/197305376/197305376_6afa162a5f2045-56326898image.webp"
+    }
+   ],
+   "seller": {
+    "id": 2593985,
+    "username": "Prodavac 5",
+    "location": "Novi Sad",
+    "memberSince": "2019-09-01",
+    "reviewsPositive": 25,
+    "reviewsNegative": 0,
+    "phoneVerified": false,
+    "bankVerified": false,
+    "business": true,
+    "companyPib": null,
+    "responseInfo": "Odgovara na 90% poruka, uglavnom u roku od 3 sata.",
+    "about": "",
+    "adsUrl": "https://www.kupujemprodajem.com/pretraga?userId=2593985"
+   }
+  },
+  {
+   "id": 196555848,
+   "url": "https://www.kupujemprodajem.com/automobili/volkswagen/volkswagen-golf-7-vw-golf-7-r-line-dsg/oglas/196555848",
+   "title": "Volkswagen Golf 7 VW Golf 7 R-Line Dsg",
+   "price": 10200,
+   "currency": "eur",
+   "priceText": "10.200 €",
+   "priceEur": 10200,
+   "priceFixed": false,
+   "exchange": true,
+   "type": "sell",
+   "kind": "goods",
+   "condition": "used",
+   "location": "Zrenjanin",
+   "posted": "2026-10-21T13:42:45",
+   "renewed": false,
+   "views": 333,
+   "favorites": 2,
+   "categoryId": 2919,
+   "categoryName": "Automobili",
+   "groupId": 2985,
+   "groupName": "Volkswagen",
+   "sellerId": 389212,
+   "promoted": false,
+   "shop": false,
+   "immediate": true,
+   "pricePerUnit": null,
+   "attributes": {
+    "carManufactureYear": "2016",
+    "carKm": "239.000 km",
+    "carPowerHp": "120 KS",
+    "carCc": "1.600 cm³",
+    "carBodyType": "Karavan",
+    "carFuelType": "Dizel",
+    "carGearbox": "Automatski menjač"
+   },
+   "description": "Na prodaju VW Golf 7 u R-Line opremi. Ima sve ...",
+   "validUntil": null,
+   "specs": [
+    {
+     "code": "carManufactureYear",
+     "label": "Godište",
+     "value": "2016"
+    },
+    {
+     "code": "carKm",
+     "label": "Kilometraža",
+     "value": "239.000 km"
+    },
+    {
+     "code": "carPowerHp",
+     "label": "Snaga",
+     "value": "120 KS"
+    },
+    {
+     "code": "carCc",
+     "label": "Kubikaža",
+     "value": "1.600 cm³"
+    },
+    {
+     "code": "carBodyType",
+     "label": "Karoserija",
+     "value": "Karavan"
+    },
+    {
+     "code": "carFuelType",
+     "label": "Gorivo",
+     "value": "Dizel"
+    },
+    {
+     "code": "carGearbox",
+     "label": "Menjač",
+     "value": "Automatski menjač"
+    }
+   ],
+   "features": [
+    {
+     "label": "Sažetak",
+     "items": [
+      "2016.",
+      "239.000 km",
+      "120 KS",
+      "1.600 cm³"
+     ]
+    },
+    {
+     "label": "Sažetak",
+     "items": [
+      "Karavan",
+      "Dizel",
+      "Automatski menjač"
+     ]
+    }
+   ],
+   "delivery": {
+    "localPickup": false,
+    "courier": false
+   },
+   "photos": [
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/8/84/196555848/tmb-300x300-196555848_6ad8a5364108c6-73542638image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/8/84/196555848/big-196555848_6ad8a5364108c6-73542638image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/8/84/196555848/196555848_6ad8a5364108c6-73542638image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/8/84/196555848/tmb-300x300-196555848_6ad8a536c563b4-13384607image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/8/84/196555848/big-196555848_6ad8a536c563b4-13384607image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/8/84/196555848/196555848_6ad8a536c563b4-13384607image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/8/84/196555848/tmb-300x300-196555848_6ad8a53aac83e9-89183748image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/8/84/196555848/big-196555848_6ad8a53aac83e9-89183748image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/8/84/196555848/196555848_6ad8a53aac83e9-89183748image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/8/84/196555848/tmb-300x300-196555848_6ad8a53737d665-15558089image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/8/84/196555848/big-196555848_6ad8a53737d665-15558089image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/8/84/196555848/196555848_6ad8a53737d665-15558089image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/8/84/196555848/tmb-300x300-196555848_6ad8a537b02915-14764179image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/8/84/196555848/big-196555848_6ad8a537b02915-14764179image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/8/84/196555848/196555848_6ad8a537b02915-14764179image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/8/84/196555848/tmb-300x300-196555848_6ad8a5381dd8d4-27595111image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/8/84/196555848/big-196555848_6ad8a5381dd8d4-27595111image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/8/84/196555848/196555848_6ad8a5381dd8d4-27595111image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/8/84/196555848/tmb-300x300-196555848_6ad8a538843bd6-07227861image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/8/84/196555848/big-196555848_6ad8a538843bd6-07227861image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/8/84/196555848/196555848_6ad8a538843bd6-07227861image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/8/84/196555848/tmb-300x300-196555848_6ad8a53904d024-49015616image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/8/84/196555848/big-196555848_6ad8a53904d024-49015616image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/8/84/196555848/196555848_6ad8a53904d024-49015616image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/8/84/196555848/tmb-300x300-196555848_6ad8a5397b8a31-07949505image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/8/84/196555848/big-196555848_6ad8a5397b8a31-07949505image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/8/84/196555848/196555848_6ad8a5397b8a31-07949505image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/8/84/196555848/tmb-300x300-196555848_6ad8a539e77c42-10027004image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/8/84/196555848/big-196555848_6ad8a539e77c42-10027004image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/8/84/196555848/196555848_6ad8a539e77c42-10027004image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/8/84/196555848/tmb-300x300-196555848_6ad8a53a4c4293-88913995image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/8/84/196555848/big-196555848_6ad8a53a4c4293-88913995image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/8/84/196555848/196555848_6ad8a53a4c4293-88913995image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/8/84/196555848/tmb-300x300-196555848_6ad8a53b2e2608-26991799image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/8/84/196555848/big-196555848_6ad8a53b2e2608-26991799image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/8/84/196555848/196555848_6ad8a53b2e2608-26991799image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/8/84/196555848/tmb-300x300-196555848_6ad8a53ba8c088-29424441image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/8/84/196555848/big-196555848_6ad8a53ba8c088-29424441image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/8/84/196555848/196555848_6ad8a53ba8c088-29424441image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/8/84/196555848/tmb-300x300-196555848_6ad8a53c230669-56520298image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/8/84/196555848/big-196555848_6ad8a53c230669-56520298image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/8/84/196555848/196555848_6ad8a53c230669-56520298image.webp"
+    }
+   ],
+   "seller": {
+    "id": 389212,
+    "username": "Prodavac 6",
+    "location": "Zrenjanin",
+    "memberSince": "2021-05-20",
+    "reviewsPositive": 12,
+    "reviewsNegative": 0,
+    "phoneVerified": true,
+    "bankVerified": true,
+    "business": false,
+    "companyPib": null,
+    "responseInfo": "",
+    "about": "",
+    "adsUrl": "https://www.kupujemprodajem.com/pretraga?userId=389212"
+   }
+  },
+  {
+   "id": 196976782,
+   "url": "https://www.kupujemprodajem.com/automobili/volkswagen/volkswagen-golf-7-golf-7-gte/oglas/196976782",
+   "title": "Volkswagen Golf 7 Golf 7 Gte",
+   "price": 10900,
+   "currency": "eur",
+   "priceText": "10.900 €",
+   "priceEur": 10900,
+   "priceFixed": false,
+   "exchange": false,
+   "type": "sell",
+   "kind": "goods",
+   "condition": "used",
+   "location": "Aleksinac",
+   "posted": "2026-11-04T21:10:52",
+   "renewed": false,
+   "views": 126,
+   "favorites": 7,
+   "categoryId": 2919,
+   "categoryName": "Automobili",
+   "groupId": 2985,
+   "groupName": "Volkswagen",
+   "sellerId": 2431922,
+   "promoted": false,
+   "shop": false,
+   "immediate": true,
+   "pricePerUnit": null,
+   "attributes": {
+    "carManufactureYear": "2016",
+    "carKm": "148.500 km",
+    "carPowerHp": "150 KS",
+    "carCc": "1.400 cm³",
+    "carBodyType": "Hečbek",
+    "carFuelType": "Hibridni pogon",
+    "carGearbox": "Automatski menjač"
+   },
+   "description": "Auto uvezen iz vajcarske, perfektno stanje mehanički i karoserijski, hibridni ...",
+   "validUntil": null,
+   "specs": [
+    {
+     "code": "carManufactureYear",
+     "label": "Godište",
+     "value": "2016"
+    },
+    {
+     "code": "carKm",
+     "label": "Kilometraža",
+     "value": "148.500 km"
+    },
+    {
+     "code": "carPowerHp",
+     "label": "Snaga",
+     "value": "150 KS"
+    },
+    {
+     "code": "carCc",
+     "label": "Kubikaža",
+     "value": "1.400 cm³"
+    },
+    {
+     "code": "carBodyType",
+     "label": "Karoserija",
+     "value": "Hečbek"
+    },
+    {
+     "code": "carFuelType",
+     "label": "Gorivo",
+     "value": "Hibridni pogon"
+    },
+    {
+     "code": "carGearbox",
+     "label": "Menjač",
+     "value": "Automatski menjač"
+    }
+   ],
+   "features": [
+    {
+     "label": "Sažetak",
+     "items": [
+      "2016.",
+      "148.500 km",
+      "150 KS",
+      "1.400 cm³"
+     ]
+    },
+    {
+     "label": "Sažetak",
+     "items": [
+      "Hečbek",
+      "Hibridni pogon",
+      "Automatski menjač"
+     ]
+    }
+   ],
+   "delivery": {
+    "localPickup": false,
+    "courier": false
+   },
+   "photos": [
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/tmb-300x300-196976782_6aeb914e0d6f32-023365713b390ddf-7753-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/big-196976782_6aeb914e0d6f32-023365713b390ddf-7753-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/196976782_6aeb914e0d6f32-023365713b390ddf-7753-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/tmb-300x300-196976782_6aeb91502f2fa5-006343716aeb8fe0a689a0-.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/big-196976782_6aeb91502f2fa5-006343716aeb8fe0a689a0-.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/196976782_6aeb91502f2fa5-006343716aeb8fe0a689a0-.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/tmb-300x300-196976782_6aeb9150a738d5-34475025bf2c7a73-2fec-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/big-196976782_6aeb9150a738d5-34475025bf2c7a73-2fec-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/196976782_6aeb9150a738d5-34475025bf2c7a73-2fec-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/tmb-300x300-196976782_6aeb9152a00835-57493884c503eda3-4e9e-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/big-196976782_6aeb9152a00835-57493884c503eda3-4e9e-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/196976782_6aeb9152a00835-57493884c503eda3-4e9e-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/tmb-300x300-196976782_6aeb9152eef606-411837036aeb8fe0b2ce04-.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/big-196976782_6aeb9152eef606-411837036aeb8fe0b2ce04-.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/196976782_6aeb9152eef606-411837036aeb8fe0b2ce04-.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/tmb-300x300-196976782_6aeb914fb25f23-392853376aeb8fe0af4331-.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/big-196976782_6aeb914fb25f23-392853376aeb8fe0af4331-.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/196976782_6aeb914fb25f23-392853376aeb8fe0af4331-.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/tmb-300x300-196976782_6aeb914d3eef40-869174735af3beeb-9681-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/big-196976782_6aeb914d3eef40-869174735af3beeb-9681-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/196976782_6aeb914d3eef40-869174735af3beeb-9681-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/tmb-300x300-196976782_6aeb91526076b3-504817057a7be1d4-7491-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/big-196976782_6aeb91526076b3-504817057a7be1d4-7491-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/196976782_6aeb91526076b3-504817057a7be1d4-7491-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/tmb-300x300-196976782_6aeb914dc2dd28-21386689bf66e2e7-d1de-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/big-196976782_6aeb914dc2dd28-21386689bf66e2e7-d1de-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/196976782_6aeb914dc2dd28-21386689bf66e2e7-d1de-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/tmb-300x300-196976782_6aeb914f828883-7961756227e42c24-5266-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/big-196976782_6aeb914f828883-7961756227e42c24-5266-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/196976782_6aeb914f828883-7961756227e42c24-5266-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/tmb-300x300-196976782_6aeb915187f992-86237457b8660cc8-33d1-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/big-196976782_6aeb915187f992-86237457b8660cc8-33d1-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/196976782_6aeb915187f992-86237457b8660cc8-33d1-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/tmb-300x300-196976782_6aeb914f20b910-6471467102b3221b-5d6f-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/big-196976782_6aeb914f20b910-6471467102b3221b-5d6f-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/196976782_6aeb914f20b910-6471467102b3221b-5d6f-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/tmb-300x300-196976782_6aeb91514f0d37-675784268172f2ff-d7af-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/big-196976782_6aeb91514f0d37-675784268172f2ff-d7af-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/196976782_6aeb91514f0d37-675784268172f2ff-d7af-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/tmb-300x300-196976782_6aeb914ecf5797-662908266aeb8fded77978-.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/big-196976782_6aeb914ecf5797-662908266aeb8fded77978-.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/196976782_6aeb914ecf5797-662908266aeb8fded77978-.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/tmb-300x300-196976782_6aeb9151d99a68-431752486aeb8fe0c1fb88-.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/big-196976782_6aeb9151d99a68-431752486aeb8fe0c1fb88-.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/196976782_6aeb9151d99a68-431752486aeb8fe0c1fb88-.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/tmb-300x300-196976782_6aeb914d82bfb8-298955503a64a897-fe50-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/big-196976782_6aeb914d82bfb8-298955503a64a897-fe50-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/196976782_6aeb914d82bfb8-298955503a64a897-fe50-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/tmb-300x300-196976782_6aeb914e9eb1f9-0179330602c9e15f-7c88-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/big-196976782_6aeb914e9eb1f9-0179330602c9e15f-7c88-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/196976782_6aeb914e9eb1f9-0179330602c9e15f-7c88-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/tmb-300x300-196976782_6aeb914e4f0801-62764309fc5b3197-5e67-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/big-196976782_6aeb914e4f0801-62764309fc5b3197-5e67-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/196976782_6aeb914e4f0801-62764309fc5b3197-5e67-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/tmb-300x300-196976782_6aeb9150f32702-234379817c8e97a1-7d7c-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/big-196976782_6aeb9150f32702-234379817c8e97a1-7d7c-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/196976782_6aeb9150f32702-234379817c8e97a1-7d7c-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/tmb-300x300-196976782_6aeb91538634a1-976588266aeb8fd192bd83-.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/big-196976782_6aeb91538634a1-976588266aeb8fd192bd83-.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/196976782_6aeb91538634a1-976588266aeb8fd192bd83-.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/tmb-300x300-196976782_6aeb9153de45c2-634226236aeb8fd38b7ab3-.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/big-196976782_6aeb9153de45c2-634226236aeb8fd38b7ab3-.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/196976782_6aeb9153de45c2-634226236aeb8fd38b7ab3-.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/tmb-300x300-196976782_6aeb915461ad49-013781266aeb8fd4c246a2-.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/big-196976782_6aeb915461ad49-013781266aeb8fd4c246a2-.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/196976782_6aeb915461ad49-013781266aeb8fd4c246a2-.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/tmb-300x300-196976782_6aeb9154c11a18-185624956aeb8fd4d44721-.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/big-196976782_6aeb9154c11a18-185624956aeb8fd4d44721-.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/196976782_6aeb9154c11a18-185624956aeb8fd4d44721-.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/tmb-300x300-196976782_6aeb9155424d91-387165716aeb8fd32e9642-.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/big-196976782_6aeb9155424d91-387165716aeb8fd32e9642-.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/196976782_6aeb9155424d91-387165716aeb8fd32e9642-.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/tmb-300x300-196976782_6aeb91560f9bf1-503725846aeb8fd3c49cd6-.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/big-196976782_6aeb91560f9bf1-503725846aeb8fd3c49cd6-.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/196976782_6aeb91560f9bf1-503725846aeb8fd3c49cd6-.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/tmb-300x300-196976782_6aeb9156d4ed22-581844656aeb8fd3a18a71-.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/big-196976782_6aeb9156d4ed22-581844656aeb8fd3a18a71-.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/196976782_6aeb9156d4ed22-581844656aeb8fd3a18a71-.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/tmb-300x300-196976782_6aeb915786de95-622224446aeb8fd310ee48-.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/big-196976782_6aeb915786de95-622224446aeb8fd310ee48-.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/196976782_6aeb915786de95-622224446aeb8fd310ee48-.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/tmb-300x300-196976782_6aeb915836ab67-324380423d1008c4-cb7d-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/big-196976782_6aeb915836ab67-324380423d1008c4-cb7d-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/196976782_6aeb915836ab67-324380423d1008c4-cb7d-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/tmb-300x300-196976782_6aeb91586bf142-84297835f18a0494-6bd0-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/big-196976782_6aeb91586bf142-84297835f18a0494-6bd0-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/196976782_6aeb91586bf142-84297835f18a0494-6bd0-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/tmb-300x300-196976782_6aeb9158e77e97-319120796aeb8fd514a0d2-.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/big-196976782_6aeb9158e77e97-319120796aeb8fd514a0d2-.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/78/196976782/196976782_6aeb9158e77e97-319120796aeb8fd514a0d2-.webp"
+    }
+   ],
+   "seller": {
+    "id": 2431922,
+    "username": "Prodavac 7",
+    "location": "Aleksinac",
+    "memberSince": "2013-11-02",
+    "reviewsPositive": 0,
+    "reviewsNegative": 0,
+    "phoneVerified": false,
+    "bankVerified": false,
+    "business": false,
+    "companyPib": null,
+    "responseInfo": "Odgovara na 90% poruka, uglavnom u roku od 3 sata.",
+    "about": "",
+    "adsUrl": "https://www.kupujemprodajem.com/pretraga?userId=2431922"
+   }
+  },
+  {
+   "id": 197384122,
+   "url": "https://www.kupujemprodajem.com/automobili/volkswagen/volkswagen-golf-7-golf-7-automatik/oglas/197384122",
+   "title": "Volkswagen Golf 7 Golf 7 automatik",
+   "price": 6300,
+   "currency": "eur",
+   "priceText": "6.300 €",
+   "priceEur": 6300,
+   "priceFixed": false,
+   "exchange": false,
+   "type": "sell",
+   "kind": "goods",
+   "condition": "used",
+   "location": "Beograd",
+   "posted": "2026-11-18T15:13:44",
+   "renewed": false,
+   "views": 410,
+   "favorites": 12,
+   "categoryId": 2919,
+   "categoryName": "Automobili",
+   "groupId": 2985,
+   "groupName": "Volkswagen",
+   "sellerId": 3779581,
+   "promoted": false,
+   "shop": false,
+   "immediate": true,
+   "pricePerUnit": null,
+   "attributes": {
+    "carManufactureYear": "2014",
+    "carKm": "270.000 km",
+    "carPowerHp": "105 KS",
+    "carCc": "166 cm³",
+    "carBodyType": "Hečbek",
+    "carFuelType": "Dizel",
+    "carGearbox": "Automatski menjač"
+   },
+   "description": "Volkswagen golf 7 1.6 105cv Automatik Nema nikakav ulaganje Vodi ...",
+   "validUntil": null,
+   "specs": [
+    {
+     "code": "carManufactureYear",
+     "label": "Godište",
+     "value": "2014"
+    },
+    {
+     "code": "carKm",
+     "label": "Kilometraža",
+     "value": "270.000 km"
+    },
+    {
+     "code": "carPowerHp",
+     "label": "Snaga",
+     "value": "105 KS"
+    },
+    {
+     "code": "carCc",
+     "label": "Kubikaža",
+     "value": "166 cm³"
+    },
+    {
+     "code": "carBodyType",
+     "label": "Karoserija",
+     "value": "Hečbek"
+    },
+    {
+     "code": "carFuelType",
+     "label": "Gorivo",
+     "value": "Dizel"
+    },
+    {
+     "code": "carGearbox",
+     "label": "Menjač",
+     "value": "Automatski menjač"
+    }
+   ],
+   "features": [
+    {
+     "label": "Sažetak",
+     "items": [
+      "2014.",
+      "270.000 km",
+      "105 KS",
+      "166 cm³"
+     ]
+    },
+    {
+     "label": "Sažetak",
+     "items": [
+      "Hečbek",
+      "Dizel",
+      "Automatski menjač"
+     ]
+    }
+   ],
+   "delivery": {
+    "localPickup": false,
+    "courier": false
+   },
+   "photos": [
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/12/197384122/tmb-300x300-197384122_6afdb298814164-99820178image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/12/197384122/big-197384122_6afdb298814164-99820178image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/12/197384122/197384122_6afdb298814164-99820178image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/12/197384122/tmb-300x300-197384122_6afdb29c0bf3d9-86767847image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/12/197384122/big-197384122_6afdb29c0bf3d9-86767847image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/12/197384122/197384122_6afdb29c0bf3d9-86767847image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/12/197384122/tmb-300x300-197384122_6afdb2997b5554-39676700image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/12/197384122/big-197384122_6afdb2997b5554-39676700image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/12/197384122/197384122_6afdb2997b5554-39676700image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/12/197384122/tmb-300x300-197384122_6afdb29a852765-54032668image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/12/197384122/big-197384122_6afdb29a852765-54032668image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/12/197384122/197384122_6afdb29a852765-54032668image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/12/197384122/tmb-300x300-197384122_6afdb29a07ca47-18910983image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/12/197384122/big-197384122_6afdb29a07ca47-18910983image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/12/197384122/197384122_6afdb29a07ca47-18910983image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/12/197384122/tmb-300x300-197384122_6afdb29b815bf4-13928555image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/12/197384122/big-197384122_6afdb29b815bf4-13928555image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/12/197384122/197384122_6afdb29b815bf4-13928555image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/12/197384122/tmb-300x300-197384122_6afdb29908ed21-00230492image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/12/197384122/big-197384122_6afdb29908ed21-00230492image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/12/197384122/197384122_6afdb29908ed21-00230492image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/12/197384122/tmb-300x300-197384122_6afdb29b1339a6-07709095image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/12/197384122/big-197384122_6afdb29b1339a6-07709095image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/12/197384122/197384122_6afdb29b1339a6-07709095image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/12/197384122/tmb-300x300-197384122_6afdb29c6d4500-84504004image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/12/197384122/big-197384122_6afdb29c6d4500-84504004image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/12/197384122/197384122_6afdb29c6d4500-84504004image.webp"
+    }
+   ],
+   "seller": {
+    "id": 3779581,
+    "username": "Prodavac 8",
+    "location": "Beograd",
+    "memberSince": "2016-03-12",
+    "reviewsPositive": 47,
+    "reviewsNegative": 1,
+    "phoneVerified": true,
+    "bankVerified": false,
+    "business": false,
+    "companyPib": null,
+    "responseInfo": "",
+    "about": "",
+    "adsUrl": "https://www.kupujemprodajem.com/pretraga?userId=3779581"
+   }
+  },
+  {
+   "id": 198015622,
+   "url": "https://www.kupujemprodajem.com/automobili/volkswagen/volkswagen-golf-7-golf-7-5-1-6-tdi-dsg-join/oglas/198015622",
+   "title": "Volkswagen Golf 7 Golf 7.5 1.6 TDI DSG JOIN",
+   "price": 14000,
+   "currency": "eur",
+   "priceText": "14.000 €",
+   "priceEur": 14000,
+   "priceFixed": false,
+   "exchange": false,
+   "type": "sell",
+   "kind": "goods",
+   "condition": "used",
+   "location": "Novi Pazar",
+   "posted": "2026-12-10T15:18:19",
+   "renewed": false,
+   "views": 29,
+   "favorites": 0,
+   "categoryId": 2919,
+   "categoryName": "Automobili",
+   "groupId": 2985,
+   "groupName": "Volkswagen",
+   "sellerId": 2050365,
+   "promoted": false,
+   "shop": false,
+   "immediate": true,
+   "pricePerUnit": null,
+   "attributes": {
+    "carManufactureYear": "2018",
+    "carKm": "168.000 km",
+    "carPowerHp": "116 KS",
+    "carCc": "1.598 cm³",
+    "carBodyType": "Hečbek",
+    "carFuelType": "Dizel",
+    "carGearbox": "Automatski menjač"
+   },
+   "description": "Odlicno stanje auta, bogata oprema. Tek uradjen servis, nove zimske ...",
+   "validUntil": null,
+   "specs": [
+    {
+     "code": "carManufactureYear",
+     "label": "Godište",
+     "value": "2018"
+    },
+    {
+     "code": "carKm",
+     "label": "Kilometraža",
+     "value": "168.000 km"
+    },
+    {
+     "code": "carPowerHp",
+     "label": "Snaga",
+     "value": "116 KS"
+    },
+    {
+     "code": "carCc",
+     "label": "Kubikaža",
+     "value": "1.598 cm³"
+    },
+    {
+     "code": "carBodyType",
+     "label": "Karoserija",
+     "value": "Hečbek"
+    },
+    {
+     "code": "carFuelType",
+     "label": "Gorivo",
+     "value": "Dizel"
+    },
+    {
+     "code": "carGearbox",
+     "label": "Menjač",
+     "value": "Automatski menjač"
+    }
+   ],
+   "features": [
+    {
+     "label": "Sažetak",
+     "items": [
+      "2018.",
+      "168.000 km",
+      "116 KS",
+      "1.598 cm³"
+     ]
+    },
+    {
+     "label": "Sažetak",
+     "items": [
+      "Hečbek",
+      "Dizel",
+      "Automatski menjač"
+     ]
+    }
+   ],
+   "delivery": {
+    "localPickup": false,
+    "courier": false
+   },
+   "photos": [
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/tmb-300x300-198015622_6b1ab4abeddaa6-59398025image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/big-198015622_6b1ab4abeddaa6-59398025image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/198015622_6b1ab4abeddaa6-59398025image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/tmb-300x300-198015622_6b1ab4ac5f8267-03952094image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/big-198015622_6b1ab4ac5f8267-03952094image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/198015622_6b1ab4ac5f8267-03952094image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/tmb-300x300-198015622_6b1ab4ad33adb1-93391084image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/big-198015622_6b1ab4ad33adb1-93391084image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/198015622_6b1ab4ad33adb1-93391084image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/tmb-300x300-198015622_6b1ab4acc03d34-70928179image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/big-198015622_6b1ab4acc03d34-70928179image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/198015622_6b1ab4acc03d34-70928179image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/tmb-300x300-198015622_6b1ab4ad9a9893-43838126image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/big-198015622_6b1ab4ad9a9893-43838126image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/198015622_6b1ab4ad9a9893-43838126image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/tmb-300x300-198015622_6b1ab4adebb9b1-44610979image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/big-198015622_6b1ab4adebb9b1-44610979image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/198015622_6b1ab4adebb9b1-44610979image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/tmb-300x300-198015622_6b1ab4ae485480-83500159image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/big-198015622_6b1ab4ae485480-83500159image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/198015622_6b1ab4ae485480-83500159image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/tmb-300x300-198015622_6b1ab4aec00596-18378592image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/big-198015622_6b1ab4aec00596-18378592image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/198015622_6b1ab4aec00596-18378592image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/tmb-300x300-198015622_6b1ab4af1f9207-88030383image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/big-198015622_6b1ab4af1f9207-88030383image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/198015622_6b1ab4af1f9207-88030383image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/tmb-300x300-198015622_6b1ab4af7a1c21-82023899image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/big-198015622_6b1ab4af7a1c21-82023899image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/198015622_6b1ab4af7a1c21-82023899image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/tmb-300x300-198015622_6b1ab4afcac939-62746314image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/big-198015622_6b1ab4afcac939-62746314image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/198015622_6b1ab4afcac939-62746314image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/tmb-300x300-198015622_6b1ab4b0266af6-76809614image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/big-198015622_6b1ab4b0266af6-76809614image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/198015622_6b1ab4b0266af6-76809614image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/tmb-300x300-198015622_6b1ab4b07eb1c8-40781270image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/big-198015622_6b1ab4b07eb1c8-40781270image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/198015622_6b1ab4b07eb1c8-40781270image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/tmb-300x300-198015622_6b1ab4b0d15015-35684331image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/big-198015622_6b1ab4b0d15015-35684331image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/198015622_6b1ab4b0d15015-35684331image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/tmb-300x300-198015622_6b1ab4b13f9d88-52606897image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/big-198015622_6b1ab4b13f9d88-52606897image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/198015622_6b1ab4b13f9d88-52606897image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/tmb-300x300-198015622_6b1ab4b1be4109-93209611image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/big-198015622_6b1ab4b1be4109-93209611image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/62/198015622/198015622_6b1ab4b1be4109-93209611image.webp"
+    }
+   ],
+   "seller": {
+    "id": 2050365,
+    "username": "Prodavac 9",
+    "location": "Novi Pazar",
+    "memberSince": "2019-09-01",
+    "reviewsPositive": 3,
+    "reviewsNegative": 0,
+    "phoneVerified": false,
+    "bankVerified": true,
+    "business": false,
+    "companyPib": null,
+    "responseInfo": "Odgovara na 90% poruka, uglavnom u roku od 3 sata.",
+    "about": "",
+    "adsUrl": "https://www.kupujemprodajem.com/pretraga?userId=2050365"
+   }
+  },
+  {
+   "id": 198105796,
+   "url": "https://www.kupujemprodajem.com/automobili/volkswagen/volkswagen-golf-7-1-6-tdi-golf-7-5/oglas/198105796",
+   "title": "Volkswagen Golf 7 1.6 TDI Golf 7.5",
+   "price": 10500,
+   "currency": "eur",
+   "priceText": "10.500 €",
+   "priceEur": 10500,
+   "priceFixed": false,
+   "exchange": true,
+   "type": "sell",
+   "kind": "goods",
+   "condition": "used",
+   "location": "Zrenjanin",
+   "posted": "2026-12-14T02:53:53",
+   "renewed": false,
+   "views": 38,
+   "favorites": 0,
+   "categoryId": 2919,
+   "categoryName": "Automobili",
+   "groupId": 2985,
+   "groupName": "Volkswagen",
+   "sellerId": 88961,
+   "promoted": false,
+   "shop": false,
+   "immediate": true,
+   "pricePerUnit": null,
+   "attributes": {
+    "carManufactureYear": "2017",
+    "carKm": "225.000 km",
+    "carPowerHp": "90 KS",
+    "carCc": "1.598 cm³",
+    "carBodyType": "Hečbek",
+    "carFuelType": "Dizel",
+    "carGearbox": "Manuelni menjač"
+   },
+   "description": "Vozilo kupljeno novo u Srbiji. Redovno održavano. Savršeno stanje. Veliki ...",
+   "validUntil": null,
+   "specs": [
+    {
+     "code": "carManufactureYear",
+     "label": "Godište",
+     "value": "2017"
+    },
+    {
+     "code": "carKm",
+     "label": "Kilometraža",
+     "value": "225.000 km"
+    },
+    {
+     "code": "carPowerHp",
+     "label": "Snaga",
+     "value": "90 KS"
+    },
+    {
+     "code": "carCc",
+     "label": "Kubikaža",
+     "value": "1.598 cm³"
+    },
+    {
+     "code": "carBodyType",
+     "label": "Karoserija",
+     "value": "Hečbek"
+    },
+    {
+     "code": "carFuelType",
+     "label": "Gorivo",
+     "value": "Dizel"
+    },
+    {
+     "code": "carGearbox",
+     "label": "Menjač",
+     "value": "Manuelni menjač"
+    }
+   ],
+   "features": [
+    {
+     "label": "Sažetak",
+     "items": [
+      "2017.",
+      "225.000 km",
+      "90 KS",
+      "1.598 cm³"
+     ]
+    },
+    {
+     "label": "Sažetak",
+     "items": [
+      "Hečbek",
+      "Dizel",
+      "Manuelni menjač"
+     ]
+    }
+   ],
+   "delivery": {
+    "localPickup": false,
+    "courier": false
+   },
+   "photos": [
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/6/79/198105796/tmb-300x300-198105796_6b1f4c314752d6-20828020d8235858-d83c-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/6/79/198105796/big-198105796_6b1f4c314752d6-20828020d8235858-d83c-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/6/79/198105796/198105796_6b1f4c314752d6-20828020d8235858-d83c-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/6/79/198105796/tmb-300x300-198105796_6b1f4c31929779-46553258afb6f2f3-dbc9-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/6/79/198105796/big-198105796_6b1f4c31929779-46553258afb6f2f3-dbc9-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/6/79/198105796/198105796_6b1f4c31929779-46553258afb6f2f3-dbc9-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/6/79/198105796/tmb-300x300-198105796_6b1f4c31d5e052-76867370e71f8830-833d-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/6/79/198105796/big-198105796_6b1f4c31d5e052-76867370e71f8830-833d-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/6/79/198105796/198105796_6b1f4c31d5e052-76867370e71f8830-833d-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/6/79/198105796/tmb-300x300-198105796_6b1f4c322620c3-061735176b1f4b6b3aacc5-.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/6/79/198105796/big-198105796_6b1f4c322620c3-061735176b1f4b6b3aacc5-.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/6/79/198105796/198105796_6b1f4c322620c3-061735176b1f4b6b3aacc5-.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/6/79/198105796/tmb-300x300-198105796_6b1f4c3261cab7-7261021612d5491b-ba25-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/6/79/198105796/big-198105796_6b1f4c3261cab7-7261021612d5491b-ba25-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/6/79/198105796/198105796_6b1f4c3261cab7-7261021612d5491b-ba25-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/6/79/198105796/tmb-300x300-198105796_6b1f4c32aa1794-1239476468589848-12e0-4.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/6/79/198105796/big-198105796_6b1f4c32aa1794-1239476468589848-12e0-4.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/6/79/198105796/198105796_6b1f4c32aa1794-1239476468589848-12e0-4.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/6/79/198105796/tmb-300x300-198105796_6b1f4c330302f1-062955036b1f4b6ad68a56-.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/6/79/198105796/big-198105796_6b1f4c330302f1-062955036b1f4b6ad68a56-.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/6/79/198105796/198105796_6b1f4c330302f1-062955036b1f4b6ad68a56-.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/6/79/198105796/tmb-300x300-198105796_6b1f4c3339e268-752150966b1f4b6b211a59-.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/6/79/198105796/big-198105796_6b1f4c3339e268-752150966b1f4b6b211a59-.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/6/79/198105796/198105796_6b1f4c3339e268-752150966b1f4b6b211a59-.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/6/79/198105796/tmb-300x300-198105796_6b1f4c336a69a7-661280526b1f4b6ab23124-.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/6/79/198105796/big-198105796_6b1f4c336a69a7-661280526b1f4b6ab23124-.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/6/79/198105796/198105796_6b1f4c336a69a7-661280526b1f4b6ab23124-.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/6/79/198105796/tmb-300x300-198105796_6b1f4c3398eed3-049168286b1f4b69bed9b9-.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/6/79/198105796/big-198105796_6b1f4c3398eed3-049168286b1f4b69bed9b9-.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/6/79/198105796/198105796_6b1f4c3398eed3-049168286b1f4b69bed9b9-.webp"
+    }
+   ],
+   "seller": {
+    "id": 88961,
+    "username": "Prodavac 10",
+    "location": "Zrenjanin",
+    "memberSince": "2021-05-20",
+    "reviewsPositive": 158,
+    "reviewsNegative": 2,
+    "phoneVerified": true,
+    "bankVerified": false,
+    "business": true,
+    "companyPib": null,
+    "responseInfo": "",
+    "about": "",
+    "adsUrl": "https://www.kupujemprodajem.com/pretraga?userId=88961"
+   }
+  },
+  {
+   "id": 194548202,
+   "url": "https://www.kupujemprodajem.com/automobili/volkswagen/volkswagen-golf-7-golf-vii-1-6-tdi/oglas/194548202",
+   "title": "Volkswagen Golf 7 Golf VII 1.6 TDI",
+   "price": 9000,
+   "currency": "eur",
+   "priceText": "9.000 €",
+   "priceEur": 9000,
+   "priceFixed": false,
+   "exchange": false,
+   "type": "sell",
+   "kind": "goods",
+   "condition": "used",
+   "location": "Čačak",
+   "posted": "2026-11-25T13:25:25",
+   "renewed": false,
+   "views": 208,
+   "favorites": 1,
+   "categoryId": 2919,
+   "categoryName": "Automobili",
+   "groupId": 2985,
+   "groupName": "Volkswagen",
+   "sellerId": 4551437,
+   "promoted": false,
+   "shop": false,
+   "immediate": false,
+   "pricePerUnit": null,
+   "attributes": {
+    "carManufactureYear": "2015",
+    "carKm": "191.000 km",
+    "carPowerHp": "110 KS",
+    "carCc": "1.598 cm³",
+    "carBodyType": "Hečbek",
+    "carFuelType": "Dizel",
+    "carGearbox": "Manuelni menjač"
+   },
+   "description": "Volkswagen Golf VII 1.6 TDI",
+   "validUntil": null,
+   "specs": [
+    {
+     "code": "carManufactureYear",
+     "label": "Godište",
+     "value": "2015"
+    },
+    {
+     "code": "carKm",
+     "label": "Kilometraža",
+     "value": "191.000 km"
+    },
+    {
+     "code": "carPowerHp",
+     "label": "Snaga",
+     "value": "110 KS"
+    },
+    {
+     "code": "carCc",
+     "label": "Kubikaža",
+     "value": "1.598 cm³"
+    },
+    {
+     "code": "carBodyType",
+     "label": "Karoserija",
+     "value": "Hečbek"
+    },
+    {
+     "code": "carFuelType",
+     "label": "Gorivo",
+     "value": "Dizel"
+    },
+    {
+     "code": "carGearbox",
+     "label": "Menjač",
+     "value": "Manuelni menjač"
+    }
+   ],
+   "features": [
+    {
+     "label": "Sažetak",
+     "items": [
+      "2015.",
+      "191.000 km",
+      "110 KS",
+      "1.598 cm³"
+     ]
+    },
+    {
+     "label": "Sažetak",
+     "items": [
+      "Hečbek",
+      "Dizel",
+      "Manuelni menjač"
+     ]
+    }
+   ],
+   "delivery": {
+    "localPickup": false,
+    "courier": false
+   },
+   "photos": [
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/tmb-300x300-194548202_6a7db27b315110-44317409image_001.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/big-194548202_6a7db27b315110-44317409image_001.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/194548202_6a7db27b315110-44317409image_001.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/tmb-300x300-194548202_6a7db27b8bbd85-22276351image_002.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/big-194548202_6a7db27b8bbd85-22276351image_002.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/194548202_6a7db27b8bbd85-22276351image_002.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/tmb-300x300-194548202_6a7db27bcc7307-27170312image_003.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/big-194548202_6a7db27bcc7307-27170312image_003.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/194548202_6a7db27bcc7307-27170312image_003.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/tmb-300x300-194548202_6a7db27c21cad3-06005390image_004.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/big-194548202_6a7db27c21cad3-06005390image_004.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/194548202_6a7db27c21cad3-06005390image_004.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/tmb-300x300-194548202_6a7db27c7e38a1-09609163image_005.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/big-194548202_6a7db27c7e38a1-09609163image_005.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/194548202_6a7db27c7e38a1-09609163image_005.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/tmb-300x300-194548202_6a7db27cdc6a19-74680496image_006.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/big-194548202_6a7db27cdc6a19-74680496image_006.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/194548202_6a7db27cdc6a19-74680496image_006.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/tmb-300x300-194548202_6a7db27d392a55-86448010image_007.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/big-194548202_6a7db27d392a55-86448010image_007.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/194548202_6a7db27d392a55-86448010image_007.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/tmb-300x300-194548202_6a7db27d9216e7-19734955image_008.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/big-194548202_6a7db27d9216e7-19734955image_008.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/194548202_6a7db27d9216e7-19734955image_008.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/tmb-300x300-194548202_6a7db27de764a1-74413203image_009.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/big-194548202_6a7db27de764a1-74413203image_009.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/194548202_6a7db27de764a1-74413203image_009.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/tmb-300x300-194548202_6a7db27e416835-12668399image_010.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/big-194548202_6a7db27e416835-12668399image_010.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/194548202_6a7db27e416835-12668399image_010.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/tmb-300x300-194548202_6a7db27e954dd7-17771702image_011.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/big-194548202_6a7db27e954dd7-17771702image_011.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/194548202_6a7db27e954dd7-17771702image_011.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/tmb-300x300-194548202_6a7db27ee08ae1-80822112image_012.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/big-194548202_6a7db27ee08ae1-80822112image_012.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/194548202_6a7db27ee08ae1-80822112image_012.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/tmb-300x300-194548202_6a7db27f4d82e0-04765193image_013.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/big-194548202_6a7db27f4d82e0-04765193image_013.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/194548202_6a7db27f4d82e0-04765193image_013.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/tmb-300x300-194548202_6a7db27f900e47-44669259image_014.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/big-194548202_6a7db27f900e47-44669259image_014.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/194548202_6a7db27f900e47-44669259image_014.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/tmb-300x300-194548202_6a7db27fe29b28-41312761image_015.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/big-194548202_6a7db27fe29b28-41312761image_015.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/2/20/194548202/194548202_6a7db27fe29b28-41312761image_015.webp"
+    }
+   ],
+   "seller": {
+    "id": 4551437,
+    "username": "Prodavac 11",
+    "location": "Čačak",
+    "memberSince": "2013-11-02",
+    "reviewsPositive": 25,
+    "reviewsNegative": 0,
+    "phoneVerified": false,
+    "bankVerified": false,
+    "business": false,
+    "companyPib": null,
+    "responseInfo": "Odgovara na 90% poruka, uglavnom u roku od 3 sata.",
+    "about": "",
+    "adsUrl": "https://www.kupujemprodajem.com/pretraga?userId=4551437"
+   }
+  },
+  {
+   "id": 194759807,
+   "url": "https://www.kupujemprodajem.com/automobili/volkswagen/volkswagen-golf-7-vw-golf-pa-comfort-1-6-tdi/oglas/194759807",
+   "title": "Volkswagen Golf 7 VW Golf PA Comfort 1,6 TDI",
+   "price": 12250,
+   "currency": "eur",
+   "priceText": "12.250 €",
+   "priceEur": 12250,
+   "priceFixed": false,
+   "exchange": false,
+   "type": "sell",
+   "kind": "goods",
+   "condition": "used",
+   "location": "Beograd | Novi Beograd",
+   "posted": "2026-12-15T19:56:09",
+   "renewed": true,
+   "views": 570,
+   "favorites": 2,
+   "categoryId": 2919,
+   "categoryName": "Automobili",
+   "groupId": 2985,
+   "groupName": "Volkswagen",
+   "sellerId": 5384953,
+   "promoted": false,
+   "shop": false,
+   "immediate": true,
+   "pricePerUnit": null,
+   "attributes": {
+    "carManufactureYear": "2017",
+    "carKm": "155.000 km",
+    "carPowerHp": "116 KS",
+    "carCc": "1.598 cm³",
+    "carBodyType": "Hečbek",
+    "carFuelType": "Dizel",
+    "carGearbox": "Manuelni menjač"
+   },
+   "description": "На продају Golf 7 1.6 TDI, 110 KS, 2017. ...",
+   "validUntil": null,
+   "specs": [
+    {
+     "code": "carManufactureYear",
+     "label": "Godište",
+     "value": "2017"
+    },
+    {
+     "code": "carKm",
+     "label": "Kilometraža",
+     "value": "155.000 km"
+    },
+    {
+     "code": "carPowerHp",
+     "label": "Snaga",
+     "value": "116 KS"
+    },
+    {
+     "code": "carCc",
+     "label": "Kubikaža",
+     "value": "1.598 cm³"
+    },
+    {
+     "code": "carBodyType",
+     "label": "Karoserija",
+     "value": "Hečbek"
+    },
+    {
+     "code": "carFuelType",
+     "label": "Gorivo",
+     "value": "Dizel"
+    },
+    {
+     "code": "carGearbox",
+     "label": "Menjač",
+     "value": "Manuelni menjač"
+    }
+   ],
+   "features": [
+    {
+     "label": "Sažetak",
+     "items": [
+      "2017.",
+      "155.000 km",
+      "116 KS",
+      "1.598 cm³"
+     ]
+    },
+    {
+     "label": "Sažetak",
+     "items": [
+      "Hečbek",
+      "Dizel",
+      "Manuelni menjač"
+     ]
+    }
+   ],
+   "delivery": {
+    "localPickup": false,
+    "courier": false
+   },
+   "photos": [
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/tmb-300x300-194759807_6a86d0675e72c9-30045042image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/big-194759807_6a86d0675e72c9-30045042image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/194759807_6a86d0675e72c9-30045042image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/tmb-300x300-194759807_6a86d067a11d88-34490970image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/big-194759807_6a86d067a11d88-34490970image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/194759807_6a86d067a11d88-34490970image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/tmb-300x300-194759807_6a86d067d39710-75532560image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/big-194759807_6a86d067d39710-75532560image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/194759807_6a86d067d39710-75532560image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/tmb-300x300-194759807_6a86d0680fa853-26935721image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/big-194759807_6a86d0680fa853-26935721image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/194759807_6a86d0680fa853-26935721image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/tmb-300x300-194759807_6a86d0684d6957-45547364image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/big-194759807_6a86d0684d6957-45547364image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/194759807_6a86d0684d6957-45547364image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/tmb-300x300-194759807_6a86d0687b03a8-88103613image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/big-194759807_6a86d0687b03a8-88103613image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/194759807_6a86d0687b03a8-88103613image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/tmb-300x300-194759807_6a86d068b76ba0-82517127image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/big-194759807_6a86d068b76ba0-82517127image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/194759807_6a86d068b76ba0-82517127image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/tmb-300x300-194759807_6a86d068de7a40-56933908image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/big-194759807_6a86d068de7a40-56933908image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/194759807_6a86d068de7a40-56933908image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/tmb-300x300-194759807_6a86d069234417-58895569image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/big-194759807_6a86d069234417-58895569image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/194759807_6a86d069234417-58895569image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/tmb-300x300-194759807_6a86d0699492c4-51969585image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/big-194759807_6a86d0699492c4-51969585image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/194759807_6a86d0699492c4-51969585image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/tmb-300x300-194759807_6a86d06a02e947-89165826image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/big-194759807_6a86d06a02e947-89165826image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/194759807_6a86d06a02e947-89165826image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/tmb-300x300-194759807_6a86d06a646ed9-00616037image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/big-194759807_6a86d06a646ed9-00616037image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/194759807_6a86d06a646ed9-00616037image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/tmb-300x300-194759807_6a86d06aafde08-30643451image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/big-194759807_6a86d06aafde08-30643451image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/194759807_6a86d06aafde08-30643451image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/tmb-300x300-194759807_6a86d06b252b44-88523001image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/big-194759807_6a86d06b252b44-88523001image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/194759807_6a86d06b252b44-88523001image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/tmb-300x300-194759807_6a86d06b738a96-81738763image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/big-194759807_6a86d06b738a96-81738763image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/194759807_6a86d06b738a96-81738763image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/tmb-300x300-194759807_6a86d06bced3e5-58718413image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/big-194759807_6a86d06bced3e5-58718413image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/194759807_6a86d06bced3e5-58718413image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/tmb-300x300-194759807_6a86d06c024372-28453807image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/big-194759807_6a86d06c024372-28453807image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/194759807_6a86d06c024372-28453807image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/tmb-300x300-194759807_6a86d06c448741-66096477image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/big-194759807_6a86d06c448741-66096477image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/194759807_6a86d06c448741-66096477image.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/tmb-300x300-194759807_6a86d06c886ff8-90426370image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/big-194759807_6a86d06c886ff8-90426370image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/7/80/194759807/194759807_6a86d06c886ff8-90426370image.webp"
+    }
+   ],
+   "seller": {
+    "id": 5384953,
+    "username": "Prodavac 12",
+    "location": "Beograd | Novi Beograd",
+    "memberSince": "2016-03-12",
+    "reviewsPositive": 12,
+    "reviewsNegative": 0,
+    "phoneVerified": true,
+    "bankVerified": true,
+    "business": false,
+    "companyPib": null,
+    "responseInfo": "",
+    "about": "",
+    "adsUrl": "https://www.kupujemprodajem.com/pretraga?userId=5384953"
+   }
+  },
+  {
+   "id": 194548127,
+   "url": "https://www.kupujemprodajem.com/automobili/volkswagen/volkswagen-golf-7-golf-vii-1-6-tdi/oglas/194548127",
+   "title": "Volkswagen Golf 7 Golf VII 1.6 TDI",
+   "price": 8500,
+   "currency": "eur",
+   "priceText": "8.500 €",
+   "priceEur": 8500,
+   "priceFixed": false,
+   "exchange": false,
+   "type": "sell",
+   "kind": "goods",
+   "condition": "used",
+   "location": "Čačak",
+   "posted": "2026-11-25T13:44:11",
+   "renewed": false,
+   "views": 92,
+   "favorites": 1,
+   "categoryId": 2919,
+   "categoryName": "Automobili",
+   "groupId": 2985,
+   "groupName": "Volkswagen",
+   "sellerId": 4551437,
+   "promoted": false,
+   "shop": false,
+   "immediate": true,
+   "pricePerUnit": null,
+   "attributes": {
+    "carManufactureYear": "2013",
+    "carKm": "232.000 km",
+    "carPowerHp": "105 KS",
+    "carCc": "1.598 cm³",
+    "carBodyType": "Hečbek",
+    "carFuelType": "Dizel",
+    "carGearbox": "Manuelni menjač"
+   },
+   "description": "Auto je u odličnom stanju. Carina i PDV su ...",
+   "validUntil": null,
+   "specs": [
+    {
+     "code": "carManufactureYear",
+     "label": "Godište",
+     "value": "2013"
+    },
+    {
+     "code": "carKm",
+     "label": "Kilometraža",
+     "value": "232.000 km"
+    },
+    {
+     "code": "carPowerHp",
+     "label": "Snaga",
+     "value": "105 KS"
+    },
+    {
+     "code": "carCc",
+     "label": "Kubikaža",
+     "value": "1.598 cm³"
+    },
+    {
+     "code": "carBodyType",
+     "label": "Karoserija",
+     "value": "Hečbek"
+    },
+    {
+     "code": "carFuelType",
+     "label": "Gorivo",
+     "value": "Dizel"
+    },
+    {
+     "code": "carGearbox",
+     "label": "Menjač",
+     "value": "Manuelni menjač"
+    }
+   ],
+   "features": [
+    {
+     "label": "Sažetak",
+     "items": [
+      "2013.",
+      "232.000 km",
+      "105 KS",
+      "1.598 cm³"
+     ]
+    },
+    {
+     "label": "Sažetak",
+     "items": [
+      "Hečbek",
+      "Dizel",
+      "Manuelni menjač"
+     ]
+    }
+   ],
+   "delivery": {
+    "localPickup": false,
+    "courier": false
+   },
+   "photos": [
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/tmb-300x300-194548127_6a7db1a2c9b444-00682099image_001.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/big-194548127_6a7db1a2c9b444-00682099image_001.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/194548127_6a7db1a2c9b444-00682099image_001.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/tmb-300x300-194548127_6a7db1a31cfb97-50166207image_002.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/big-194548127_6a7db1a31cfb97-50166207image_002.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/194548127_6a7db1a31cfb97-50166207image_002.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/tmb-300x300-194548127_6a7db1a35b5ec7-18130450image_003.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/big-194548127_6a7db1a35b5ec7-18130450image_003.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/194548127_6a7db1a35b5ec7-18130450image_003.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/tmb-300x300-194548127_6a7db1a3994d33-99021133image_004.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/big-194548127_6a7db1a3994d33-99021133image_004.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/194548127_6a7db1a3994d33-99021133image_004.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/tmb-300x300-194548127_6a7db1a3e280f0-68059705image_005.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/big-194548127_6a7db1a3e280f0-68059705image_005.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/194548127_6a7db1a3e280f0-68059705image_005.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/tmb-300x300-194548127_6a7db1a43705e7-91299290image_006.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/big-194548127_6a7db1a43705e7-91299290image_006.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/194548127_6a7db1a43705e7-91299290image_006.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/tmb-300x300-194548127_6a7db1a477b423-52145640image_007.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/big-194548127_6a7db1a477b423-52145640image_007.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/194548127_6a7db1a477b423-52145640image_007.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/tmb-300x300-194548127_6a7db1a4b5c235-96836654image_008.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/big-194548127_6a7db1a4b5c235-96836654image_008.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/194548127_6a7db1a4b5c235-96836654image_008.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/tmb-300x300-194548127_6a7db1a4eb5e69-54779647image_009.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/big-194548127_6a7db1a4eb5e69-54779647image_009.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/194548127_6a7db1a4eb5e69-54779647image_009.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/tmb-300x300-194548127_6a7db1a534f8d3-33415735image_010.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/big-194548127_6a7db1a534f8d3-33415735image_010.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/194548127_6a7db1a534f8d3-33415735image_010.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/tmb-300x300-194548127_6a7db1a57910e2-25662195image_011.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/big-194548127_6a7db1a57910e2-25662195image_011.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/194548127_6a7db1a57910e2-25662195image_011.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/tmb-300x300-194548127_6a7db1a5b0e6e4-41084647image_012.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/big-194548127_6a7db1a5b0e6e4-41084647image_012.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/194548127_6a7db1a5b0e6e4-41084647image_012.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/tmb-300x300-194548127_6a7db1a5ea6c23-69295342image_013.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/big-194548127_6a7db1a5ea6c23-69295342image_013.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/194548127_6a7db1a5ea6c23-69295342image_013.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/tmb-300x300-194548127_6a7db1a62eeb76-43252872image_014.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/big-194548127_6a7db1a62eeb76-43252872image_014.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/194548127_6a7db1a62eeb76-43252872image_014.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/tmb-300x300-194548127_6a7db1a665f7c4-59830566image_015.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/big-194548127_6a7db1a665f7c4-59830566image_015.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/7/12/194548127/194548127_6a7db1a665f7c4-59830566image_015.webp"
+    }
+   ],
+   "seller": {
+    "id": 4551437,
+    "username": "Prodavac 13",
+    "location": "Čačak",
+    "memberSince": "2019-09-01",
+    "reviewsPositive": 0,
+    "reviewsNegative": 0,
+    "phoneVerified": false,
+    "bankVerified": false,
+    "business": false,
+    "companyPib": null,
+    "responseInfo": "Odgovara na 90% poruka, uglavnom u roku od 3 sata.",
+    "about": "",
+    "adsUrl": "https://www.kupujemprodajem.com/pretraga?userId=4551437"
+   }
+  },
+  {
+   "id": 194548051,
+   "url": "https://www.kupujemprodajem.com/automobili/volkswagen/volkswagen-golf-7-golf-vii-1-6-tdi/oglas/194548051",
+   "title": "Volkswagen Golf 7 Golf VII 1.6 TDI",
+   "price": 8500,
+   "currency": "eur",
+   "priceText": "8.500 €",
+   "priceEur": 8500,
+   "priceFixed": false,
+   "exchange": false,
+   "type": "sell",
+   "kind": "goods",
+   "condition": "used",
+   "location": "Čačak",
+   "posted": "2026-11-25T13:34:24",
+   "renewed": false,
+   "views": 153,
+   "favorites": 0,
+   "categoryId": 2919,
+   "categoryName": "Automobili",
+   "groupId": 2985,
+   "groupName": "Volkswagen",
+   "sellerId": 4551437,
+   "promoted": false,
+   "shop": false,
+   "immediate": true,
+   "pricePerUnit": null,
+   "attributes": {
+    "carManufactureYear": "2013",
+    "carKm": "209.000 km",
+    "carPowerHp": "105 KS",
+    "carCc": "1.598 cm³",
+    "carBodyType": "Hečbek",
+    "carFuelType": "Dizel",
+    "carGearbox": "Manuelni menjač"
+   },
+   "description": "Auto je u odličnom stanju. Carina i PDV su ...",
+   "validUntil": null,
+   "specs": [
+    {
+     "code": "carManufactureYear",
+     "label": "Godište",
+     "value": "2013"
+    },
+    {
+     "code": "carKm",
+     "label": "Kilometraža",
+     "value": "209.000 km"
+    },
+    {
+     "code": "carPowerHp",
+     "label": "Snaga",
+     "value": "105 KS"
+    },
+    {
+     "code": "carCc",
+     "label": "Kubikaža",
+     "value": "1.598 cm³"
+    },
+    {
+     "code": "carBodyType",
+     "label": "Karoserija",
+     "value": "Hečbek"
+    },
+    {
+     "code": "carFuelType",
+     "label": "Gorivo",
+     "value": "Dizel"
+    },
+    {
+     "code": "carGearbox",
+     "label": "Menjač",
+     "value": "Manuelni menjač"
+    }
+   ],
+   "features": [
+    {
+     "label": "Sažetak",
+     "items": [
+      "2013.",
+      "209.000 km",
+      "105 KS",
+      "1.598 cm³"
+     ]
+    },
+    {
+     "label": "Sažetak",
+     "items": [
+      "Hečbek",
+      "Dizel",
+      "Manuelni menjač"
+     ]
+    }
+   ],
+   "delivery": {
+    "localPickup": false,
+    "courier": false
+   },
+   "photos": [
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/tmb-300x300-194548051_6a7db0b5dd3de9-01967471image_001.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/big-194548051_6a7db0b5dd3de9-01967471image_001.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/194548051_6a7db0b5dd3de9-01967471image_001.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/tmb-300x300-194548051_6a7db0b62eef35-16282174image_002.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/big-194548051_6a7db0b62eef35-16282174image_002.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/194548051_6a7db0b62eef35-16282174image_002.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/tmb-300x300-194548051_6a7db0b65fc3e3-95179193image_003.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/big-194548051_6a7db0b65fc3e3-95179193image_003.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/194548051_6a7db0b65fc3e3-95179193image_003.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/tmb-300x300-194548051_6a7db0b69cb608-12959127image_004.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/big-194548051_6a7db0b69cb608-12959127image_004.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/194548051_6a7db0b69cb608-12959127image_004.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/tmb-300x300-194548051_6a7db0b6e58399-01009827image_005.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/big-194548051_6a7db0b6e58399-01009827image_005.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/194548051_6a7db0b6e58399-01009827image_005.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/tmb-300x300-194548051_6a7db0b732bf99-80981745image_006.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/big-194548051_6a7db0b732bf99-80981745image_006.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/194548051_6a7db0b732bf99-80981745image_006.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/tmb-300x300-194548051_6a7db0b77cb4a7-05602540image_007.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/big-194548051_6a7db0b77cb4a7-05602540image_007.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/194548051_6a7db0b77cb4a7-05602540image_007.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/tmb-300x300-194548051_6a7db0b7bcf881-26566414image_008.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/big-194548051_6a7db0b7bcf881-26566414image_008.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/194548051_6a7db0b7bcf881-26566414image_008.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/tmb-300x300-194548051_6a7db0b7f3a5a0-06540304image_009.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/big-194548051_6a7db0b7f3a5a0-06540304image_009.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/194548051_6a7db0b7f3a5a0-06540304image_009.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/tmb-300x300-194548051_6a7db0b84750c1-43726880image_010.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/big-194548051_6a7db0b84750c1-43726880image_010.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/194548051_6a7db0b84750c1-43726880image_010.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/tmb-300x300-194548051_6a7db0b878b219-99163341image_011.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/big-194548051_6a7db0b878b219-99163341image_011.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/194548051_6a7db0b878b219-99163341image_011.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/tmb-300x300-194548051_6a7db0b8be99b0-71515839image_012.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/big-194548051_6a7db0b8be99b0-71515839image_012.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/194548051_6a7db0b8be99b0-71515839image_012.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/tmb-300x300-194548051_6a7db0b911f732-33922285image_013.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/big-194548051_6a7db0b911f732-33922285image_013.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/194548051_6a7db0b911f732-33922285image_013.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/tmb-300x300-194548051_6a7db0b95842b7-57715404image_014.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/big-194548051_6a7db0b95842b7-57715404image_014.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/194548051_6a7db0b95842b7-57715404image_014.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/tmb-300x300-194548051_6a7db0b99dee55-27970929image_015.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/big-194548051_6a7db0b99dee55-27970929image_015.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/194548051_6a7db0b99dee55-27970929image_015.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/tmb-300x300-194548051_6a8d92050ecf60-8698613717.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/big-194548051_6a8d92050ecf60-8698613717.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/194548051_6a8d92050ecf60-8698613717.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/tmb-300x300-194548051_6a8d92054bdae5-3074935518.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/big-194548051_6a8d92054bdae5-3074935518.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/194548051_6a8d92054bdae5-3074935518.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/tmb-300x300-194548051_6a8d92057dffb8-7711977419.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/big-194548051_6a8d92057dffb8-7711977419.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/194548051_6a8d92057dffb8-7711977419.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/tmb-300x300-194548051_6a8d9205b66680-2642036720.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/big-194548051_6a8d9205b66680-2642036720.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/194548051_6a8d9205b66680-2642036720.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/tmb-300x300-194548051_6a8d9205e96bf4-6982502921.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/big-194548051_6a8d9205e96bf4-6982502921.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/194548051_6a8d9205e96bf4-6982502921.webp"
+    },
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/tmb-300x300-194548051_6a8d9206301472-3699873722.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/big-194548051_6a8d9206301472-3699873722.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/1/05/194548051/194548051_6a8d9206301472-3699873722.webp"
+    }
+   ],
+   "seller": {
+    "id": 4551437,
+    "username": "Prodavac 14",
+    "location": "Čačak",
+    "memberSince": "2021-05-20",
+    "reviewsPositive": 47,
+    "reviewsNegative": 1,
+    "phoneVerified": true,
+    "bankVerified": false,
+    "business": false,
+    "companyPib": null,
+    "responseInfo": "",
+    "about": "",
+    "adsUrl": "https://www.kupujemprodajem.com/pretraga?userId=4551437"
+   }
+  },
+  {
+   "id": 156148311,
+   "url": "https://www.kupujemprodajem.com/kompjuteri-desktop/graficke-kartice/rtx-3060-3070-3080-3090-amd-6600-6700xt-6800xt-6900xt/oglas/156148311",
+   "title": "RTX 3060-3070-3080-3090- AMD 6600-6700XT-6800XT-6900XT",
+   "price": 470,
+   "currency": "eur",
+   "priceText": "470 €",
+   "priceEur": 470,
+   "priceFixed": false,
+   "exchange": true,
+   "type": "sell",
+   "kind": "goods",
+   "condition": "used",
+   "location": "Kovin",
+   "posted": "2026-12-17T00:02:06",
+   "renewed": true,
+   "views": 146660,
+   "favorites": 937,
+   "categoryId": 10,
+   "categoryName": "Kompjuteri | Desktop",
+   "groupId": 102,
+   "groupName": "Grafičke kartice",
+   "sellerId": 348661,
+   "promoted": true,
+   "shop": false,
+   "immediate": true,
+   "pricePerUnit": null,
+   "attributes": {},
+   "description": "Sve kartice su u odlicnom stanju, maksimalno ocuvane i ...",
+   "validUntil": null,
+   "specs": [],
+   "features": [],
+   "delivery": {
+    "localPickup": false,
+    "courier": false
+   },
+   "photos": [
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/1/31/156148311/tmb-300x300-156148311_6b1d8f8c41fe03-2008996020230611_210925.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/1/31/156148311/big-156148311_6b1d8f8c41fe03-2008996020230611_210925.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/1/31/156148311/156148311_6b1d8f8c41fe03-2008996020230611_210925.webp"
+    }
+   ],
+   "seller": {
+    "id": 348661,
+    "username": "Prodavac 15",
+    "location": "Kovin",
+    "memberSince": "2013-11-02",
+    "reviewsPositive": 3,
+    "reviewsNegative": 0,
+    "phoneVerified": false,
+    "bankVerified": true,
+    "business": true,
+    "companyPib": null,
+    "responseInfo": "Odgovara na 90% poruka, uglavnom u roku od 3 sata.",
+    "about": "",
+    "adsUrl": "https://www.kupujemprodajem.com/pretraga?userId=348661"
+   }
+  },
+  {
+   "id": 197838851,
+   "url": "https://www.kupujemprodajem.com/kompjuteri-desktop/graficke-kartice/rtx-3090/oglas/197838851",
+   "title": "Rtx 3090",
+   "price": 900,
+   "currency": "eur",
+   "priceText": "900 €",
+   "priceEur": 900,
+   "priceFixed": false,
+   "exchange": false,
+   "type": "sell",
+   "kind": "goods",
+   "condition": "used",
+   "location": "Novi Pazar",
+   "posted": "2026-12-03T14:26:32",
+   "renewed": false,
+   "views": 301,
+   "favorites": 9,
+   "categoryId": 10,
+   "categoryName": "Kompjuteri | Desktop",
+   "groupId": 102,
+   "groupName": "Grafičke kartice",
+   "sellerId": 1006983,
+   "promoted": false,
+   "shop": false,
+   "immediate": true,
+   "pricePerUnit": null,
+   "attributes": {},
+   "description": "Rtx 3090 24GB Kartica nije otvarana ima stiker na šaf. ...",
+   "validUntil": null,
+   "specs": [],
+   "features": [],
+   "delivery": {
+    "localPickup": false,
+    "courier": false
+   },
+   "photos": [
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/1/85/197838851/tmb-300x300-197838851_6b130e96ab03a0-35336764image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/1/85/197838851/big-197838851_6b130e96ab03a0-35336764image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/1/85/197838851/197838851_6b130e96ab03a0-35336764image.webp"
+    }
+   ],
+   "seller": {
+    "id": 1006983,
+    "username": "Prodavac 16",
+    "location": "Novi Pazar",
+    "memberSince": "2016-03-12",
+    "reviewsPositive": 158,
+    "reviewsNegative": 2,
+    "phoneVerified": true,
+    "bankVerified": false,
+    "business": false,
+    "companyPib": null,
+    "responseInfo": "",
+    "about": "",
+    "adsUrl": "https://www.kupujemprodajem.com/pretraga?userId=1006983"
+   }
+  },
+  {
+   "id": 196101193,
+   "url": "https://www.kupujemprodajem.com/kompjuteri-desktop/graficke-kartice/rtx-3090-founders-edition-24gb-original-pcb-donor-delovi/oglas/196101193",
+   "title": "RTX 3090 Founders Edition 24GB Original PCB - Donor delovi",
+   "price": 130,
+   "currency": "eur",
+   "priceText": "130 €",
+   "priceEur": 130,
+   "priceFixed": false,
+   "exchange": false,
+   "type": "sell",
+   "kind": "goods",
+   "condition": "damaged",
+   "location": "Novi Pazar",
+   "posted": "2026-11-28T14:09:39",
+   "renewed": true,
+   "views": 1906,
+   "favorites": 21,
+   "categoryId": 10,
+   "categoryName": "Kompjuteri | Desktop",
+   "groupId": 102,
+   "groupName": "Grafičke kartice",
+   "sellerId": 1546905,
+   "promoted": false,
+   "shop": false,
+   "immediate": true,
+   "pricePerUnit": null,
+   "attributes": {},
+   "description": "Originalna NVIDIA GeForce RTX 3090 Founders Edition PCB ploča sa ...",
+   "validUntil": null,
+   "specs": [],
+   "features": [],
+   "delivery": {
+    "localPickup": false,
+    "courier": false
+   },
+   "photos": [
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/3/19/196101193/tmb-300x300-196101193_6ac51f505a2d72-18847584image.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/3/19/196101193/big-196101193_6ac51f505a2d72-18847584image.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/3/19/196101193/196101193_6ac51f505a2d72-18847584image.webp"
+    }
+   ],
+   "seller": {
+    "id": 1546905,
+    "username": "Prodavac 17",
+    "location": "Novi Pazar",
+    "memberSince": "2019-09-01",
+    "reviewsPositive": 25,
+    "reviewsNegative": 0,
+    "phoneVerified": false,
+    "bankVerified": false,
+    "business": false,
+    "companyPib": null,
+    "responseInfo": "Odgovara na 90% poruka, uglavnom u roku od 3 sata.",
+    "about": "",
+    "adsUrl": "https://www.kupujemprodajem.com/pretraga?userId=1546905"
+   }
+  },
+  {
+   "id": 196889686,
+   "url": "https://www.kupujemprodajem.com/kompjuteri-desktop/graficke-kartice/rtx-3090-xlr8-gaming-revel-epic-x-rgb-24gb/oglas/196889686",
+   "title": "RTX 3090 XLR8 Gaming REVEL EPIC-X RGB 24GB",
+   "price": 900,
+   "currency": "eur",
+   "priceText": "900 €",
+   "priceEur": 900,
+   "priceFixed": false,
+   "exchange": false,
+   "type": "sell",
+   "kind": "goods",
+   "condition": "used",
+   "location": "Novi Pazar",
+   "posted": "2026-11-24T00:03:08",
+   "renewed": true,
+   "views": 519,
+   "favorites": 20,
+   "categoryId": 10,
+   "categoryName": "Kompjuteri | Desktop",
+   "groupId": 102,
+   "groupName": "Grafičke kartice",
+   "sellerId": 154325,
+   "promoted": false,
+   "shop": false,
+   "immediate": true,
+   "pricePerUnit": null,
+   "attributes": {},
+   "description": "Na prodaju RTX 3090 XLR8 Gaming REVEL EPIC-X RGB ...",
+   "validUntil": null,
+   "specs": [],
+   "features": [],
+   "delivery": {
+    "localPickup": false,
+    "courier": false
+   },
+   "photos": [
+    {
+     "thumb": "https://images.kupujemprodajem.com/photos/oglasi/6/68/196889686/tmb-300x300-196889686_6af357d756a957-02729281photo_4_2026-11.webp",
+     "big": "https://images.kupujemprodajem.com/photos/oglasi/6/68/196889686/big-196889686_6af357d756a957-02729281photo_4_2026-11.webp",
+     "full": "https://images.kupujemprodajem.com/photos/oglasi/6/68/196889686/196889686_6af357d756a957-02729281photo_4_2026-11.webp"
+    }
+   ],
+   "seller": {
+    "id": 154325,
+    "username": "Prodavac 18",
+    "location": "Novi Pazar",
+    "memberSince": "2021-05-20",
+    "reviewsPositive": 12,
+    "reviewsNegative": 0,
+    "phoneVerified": true,
+    "bankVerified": true,
+    "business": false,
+    "companyPib": null,
+    "responseInfo": "",
+    "about": "",
+    "adsUrl": "https://www.kupujemprodajem.com/pretraga?userId=154325"
+   }
+  }
+ ]
+}
