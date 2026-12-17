@@ -39,13 +39,13 @@ Punjači = chargers; phone charger; usb charger; fast charger; punjac
 Slušalice za mobilne telefone = phone headphones; mobile headphones; headsets for phones; handsfree
 Štapovi za selfie = selfie sticks; selfie stick; monopod selfie
 Eksterne baterije = power banks; external batteries; portable chargers; powerbank
-Apple iPhone | Futrole, maske i folije = iphone cases and screen protectors; iphone case; iphone cover; iphone screen protector; maska za iphone
+Apple iPhone | Futrole, maske i folije = iphone cases and screen protectors; iphone case; phone case; phone cover; mobile phone case; iphone cover; iphone screen protector; maska za iphone
 Apple iPhone | Punjači i baterije = iphone chargers and batteries; iphone charger; iphone battery; lightning cable
-Samsung | Futrole, maske i folije = samsung cases and screen protectors; samsung case; samsung cover; maska za samsung
+Samsung | Futrole, maske i folije = samsung cases and screen protectors; samsung case; phone case; phone cover; mobile phone case; samsung cover; maska za samsung
 Samsung | Punjači i baterije = samsung chargers and batteries; samsung charger; samsung battery
 Apple iPhone | Ostalo = iphone other accessories; iphone accessories
 Samsung | Ostalo = samsung other accessories; samsung accessories
-Huawei | Futrole, maske i folije = huawei cases and screen protectors; huawei case; huawei cover
+Huawei | Futrole, maske i folije = huawei cases and screen protectors; huawei case; phone case; phone cover; mobile phone case; huawei cover
 Huawei | Punjači i baterije = huawei chargers and batteries; huawei charger; huawei battery
 -- Konzole i igrice (1036)
 Igrice za PC = pc games; computer games; steam games; pc game; igrice

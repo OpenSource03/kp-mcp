@@ -24,7 +24,7 @@ export const CATEGORY_ALIASES: Record<number, string[]> = {
   29: ["men's clothing", "mens clothes", "men's fashion", "muska odeca"],
   31: ["boats and watercraft", "boats", "vessels", "watercraft", "plovila"],
   34: ["sports and recreation", "sports", "sport equipment", "recreation", "leisure"],
-  37: ["industrial equipment", "industrial machinery", "machines", "industrial machines"],
+  37: ["industrial equipment", "industrial machinery", "industrial machines", "factory equipment"],
   186: ["antiques", "antique", "old items", "vintage antiques"],
   213: ["jewelry and valuables", "jewelry", "jewellery", "gold", "precious items"],
   501: ["agriculture", "farming", "farm equipment", "agricultural machinery", "tractors"],

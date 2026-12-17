@@ -68,10 +68,15 @@ const EXCUSE = /^(delov|oprem|ostal|part|accesor|equip|other|misc|spare|tool)/;
 
 function wordMatch(token: string, word: string): boolean {
   if (token === word) return true;
-  if (token.length <= 4) return word === token + "s" || word === token + "es";
+  if (word === token + "s" || word === token + "es") return true;
+  if (token.length <= 4) return false;
   if (token.endsWith("s") && word === token.slice(0, -1)) return true;
-  const keep = Math.max(4, token.length - 2);
-  if (word.startsWith(token.slice(0, keep))) return true;
+  // Same stem: at most 1 letter (2 for long words) differs; the word adds 1 (2 from 7 letters, 3 from 8).
+  const long = token.length >= 8;
+  const extra = long ? 3 : token.length === 7 ? 2 : 1;
+  let common = 0;
+  while (common < token.length && common < word.length && token[common] === word[common]) common++;
+  if (common >= 4 && common >= token.length - (long ? 2 : 1) && word.length - common <= extra) return true;
   // Serbian endings: the query word is the alias word plus up to 3 letters.
   return word.length >= 4 && token.startsWith(word) && token.length - word.length <= 3;
 }
@@ -110,7 +115,19 @@ function scoreDoc(doc: Doc, tokens: string[], phrase: string): { score: number; 
   return { score: best, length };
 }
 
-export function searchTaxonomy(q: string, limit = 12): TaxonomyHit[] {
+/** A hit; identical group names in other categories are folded into "moreCategories". */
+export interface TaxonomySearchHit extends TaxonomyHit {
+  moreCategories?: number;
+  moreGroupIds?: number[];
+}
+
+// With a strong hit (>= STRONG) weaker ones below WEAK_FLOOR are noise.
+const STRONG = 60;
+const WEAK_FLOOR = 40;
+const MIN_SCORE = 15;
+const ROWS_PER_NAME = 2;
+
+export function searchTaxonomy(q: string, limit = 12): TaxonomySearchHit[] {
   const tokens = significant(q);
   if (tokens.length === 0) return [];
   const phrase = tokens.join(" ");
@@ -119,7 +136,7 @@ export function searchTaxonomy(q: string, limit = 12): TaxonomyHit[] {
   for (const doc of index().docs) {
     const result = scoreDoc(doc, tokens, phrase);
     const score = doc.penalized && !excused ? result.score - 25 : result.score;
-    if (score >= 15) scored.push({ doc, score, length: result.length });
+    if (score >= MIN_SCORE) scored.push({ doc, score, length: result.length });
   }
   // Ties: the shorter matching name, then groups before categories, then the lower id.
   scored.sort((a, b) =>
@@ -127,15 +144,28 @@ export function searchTaxonomy(q: string, limit = 12): TaxonomyHit[] {
     a.length - b.length ||
     Number(b.doc.groupId !== undefined) - Number(a.doc.groupId !== undefined) ||
     (a.doc.groupId ?? a.doc.categoryId) - (b.doc.groupId ?? b.doc.categoryId));
-  return scored.slice(0, limit).map(({ doc, score }) => {
-    const category = CATEGORY_DATA[doc.categoryId];
-    const hit: TaxonomyHit = { categoryId: doc.categoryId, categoryName: category?.name ?? "", en: doc.en, score };
+  const floor = (scored[0]?.score ?? 0) >= STRONG ? WEAK_FLOOR : MIN_SCORE;
+  const rows: TaxonomySearchHit[] = [];
+  const perName = new Map<string, { count: number; last: TaxonomySearchHit }>();
+  for (const { doc, score } of scored) {
+    if (score < floor) break;
+    const hit: TaxonomyHit = { categoryId: doc.categoryId, categoryName: CATEGORY_DATA[doc.categoryId]?.name ?? "", en: doc.en, score };
     if (doc.groupId !== undefined) {
       hit.groupId = doc.groupId;
       hit.groupName = index().groups.get(doc.groupId)?.name;
+      // The same group name and English name in other categories is one answer, not many.
+      const key = fold(hit.groupName ?? "") + "|" + doc.en;
+      const seen = perName.get(key);
+      if (seen && seen.count >= ROWS_PER_NAME) {
+        seen.last.moreCategories = (seen.last.moreCategories ?? 0) + 1;
+        (seen.last.moreGroupIds ??= []).push(doc.groupId);
+        continue;
+      }
+      perName.set(key, { count: (seen?.count ?? 0) + 1, last: hit });
     }
-    return hit;
-  });
+    rows.push(hit);
+  }
+  return rows.slice(0, limit);
 }
 
 export function getCategory(id: number): CategoryEntry | undefined {
