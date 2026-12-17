@@ -3,108 +3,97 @@
 [🇷🇸 Srpski](README.md) · 🇬🇧 **English**
 
 [![Deploy](https://github.com/OpenSource03/kp-mcp/actions/workflows/deploy.yml/badge.svg)](https://github.com/OpenSource03/kp-mcp/actions/workflows/deploy.yml)
+[![CI](https://github.com/OpenSource03/kp-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/OpenSource03/kp-mcp/actions/workflows/ci.yml)
 [![npm version](https://img.shields.io/npm/v/@opensource03/kp-mcp?color=cb3837&logo=npm)](https://www.npmjs.com/package/@opensource03/kp-mcp)
 [![npm downloads](https://img.shields.io/npm/dm/@opensource03/kp-mcp?color=cb3837)](https://www.npmjs.com/package/@opensource03/kp-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%E2%89%A520-brightgreen)](https://nodejs.org)
 [![MCP](https://img.shields.io/badge/MCP-compatible-7c3aed)](https://modelcontextprotocol.io)
 
-MCP (Model Context Protocol) server for [kupujemprodajem.com](https://www.kupujemprodajem.com) — Serbia's largest classifieds marketplace. Lets any MCP-compatible AI assistant (Claude, ChatGPT, Cursor, Continue, Cline, Windsurf, Zed, etc.) search KP listings and read full ad details.
+MCP (Model Context Protocol) server for [kupujemprodajem.com](https://www.kupujemprodajem.com), Serbia's largest classifieds site. Any MCP-capable AI assistant (Claude, ChatGPT, Cursor, Continue, Cline, Windsurf, Zed and others) can search KP, read full listing details and show the chosen listings to the user in an interactive view.
 
-## What it provides
-
-Three tools, all behind one MCP endpoint:
+## Tools
 
 | Tool | What it does |
 |---|---|
-| `list_kp_categories` | KP taxonomy lookup — **always call first** to get the right `categoryId` / `groupId`. 88 categories, ~1170 groups, baked in. |
-| `search_kp` | Listing search with filters: price (EUR/RSD), condition, ordering, pagination, scope (title/description). |
-| `fetch_listing` | Full detail for one ad: description, all photos, seller profile (reviews, verification), category-specific fields (cars: year/km/fuel, real estate: location, etc). |
+| `search_kp` | Listing search: total count, EUR price statistics, the groups the matches fall into, filters for price, condition, location, ad type and attributes (year, km, fuel, m², rooms). |
+| `get_kp_listings` | Full details for 1 to 10 listings in one call: description, specs, delivery and the seller (reviews, verification, member since). |
+| `list_kp_categories` | Category and group ids; lookup in Serbian or English ("graphics card", "fridge") and live groups for given keywords. |
+| `get_kp_filters` | The attribute filters KP offers for a category or group (cars, real estate), with their options. |
+| `show_kp_listings` | Shows the chosen listings to the user: a detail page with a gallery, cards or a comparison table, with the AI's verdict, pros and cons. |
+| `kp_load_images` | View-only (hidden from the model): loads listing photos into the view. |
 
-All tools render interactive UI widgets in hosts that implement the MCP Apps spec (Claude Desktop, claude.ai, etc.); otherwise they degrade gracefully to plain text.
+The first four tools return data for the model only, with no UI and no images. Only `show_kp_listings` renders a view, in hosts that support MCP Apps (Claude Desktop, claude.ai); other hosts get the same content as text.
 
-## Usage — hosted endpoint (recommended)
+## How the model uses it
 
-Easiest path — use the public endpoint hosted on infrastructure with a Serbian IP (KP serves much better results to local IPs):
+1. **Search**: `search_kp` with 1 to 3 words. If the item is mixed with parts or accessories, search again with the `groupId` from the "Groups" line or with `exclude`. For cars and real estate, `attributes` instead of specs in the query.
+2. **Details**: `get_kp_listings` for the candidates, before any recommendation.
+3. **Show**: `show_kp_listings` with the final pick and commentary.
 
-**`https://kp.osrc.io/mcp`**
+## Example prompts
 
-Add as a "Custom Connector" in your AI host (claude.ai → Settings → Connectors, Cursor → MCP Servers, etc.). No auth.
+- "Find an RTX 3090 under €900 in Belgrade and recommend the best one."
+- "Diesel Golf 7, 2015 or newer, under 150,000 km. Compare the top three."
+- "Two-room apartment in Novi Sad, 50 to 60 m², under €150,000."
+- "Used iPhone 13, priced ads only, posted in the last 7 days."
 
-## Local (npx, no install)
+## Usage
 
-The easiest local option — no clone, no build, just Node 20+:
+### Hosted endpoint (recommended)
+
+**`https://kp.osrc.io/mcp`** (streamable HTTP, no auth)
+
+Add it as a "Custom Connector" (claude.ai → Settings → Connectors, Cursor → MCP Servers, etc.).
+
+### Local via npx
+
+Only needs Node 20+:
 
 ```jsonc
 // .mcp.json (Claude Code) or claude_desktop_config.json
 {
   "mcpServers": {
-    "kp": {
-      "command": "npx",
-      "args": ["-y", "@opensource03/kp-mcp"]
-    }
+    "kp": { "command": "npx", "args": ["-y", "@opensource03/kp-mcp"] }
   }
 }
 ```
 
-Same format works for Cursor / Continue / Cline / Windsurf / Zed — just in their MCP config file. First run pulls the package from npm (~5 s); subsequent runs are cached.
-
-Run directly from a terminal (for testing):
-```bash
-npx -y @opensource03/kp-mcp                  # stdio mode
-PORT=3000 npx -y -p @opensource03/kp-mcp kp-mcp-http   # HTTP mode on port 3000
-```
-
-## Local (from git source)
-
-If you want to modify the code:
+Cursor, Continue, Cline, Windsurf, Zed and others use the same shape. From a terminal:
 
 ```bash
-git clone https://github.com/OpenSource03/kp-mcp.git
-cd kp-mcp && pnpm install && pnpm build
+npx -y @opensource03/kp-mcp                              # stdio
+PORT=3000 npx -y -p @opensource03/kp-mcp kp-mcp-http     # HTTP on :3000/mcp, health on /health
 ```
 
-Register with the absolute path to `dist/stdio.js`:
+KP serves a stripped page to some data-center IPs; if you get empty results locally or on your own server, use the hosted endpoint.
 
-```jsonc
-{ "mcpServers": { "kp": { "command": "node", "args": ["/absolute/path/to/kp-mcp/dist/stdio.js"] } } }
-```
+## What's new in 2.0
 
-## Self-hosted HTTP
-
-```bash
-PORT=3000 pnpm start:http
-```
-
-Endpoint: `POST/GET/DELETE http://localhost:3000/mcp` (streamable HTTP). Health check at `/health`.
-
-For public exposure use any reverse proxy or tunnel.
-
-## Usage tips
-
-KP's search has a few quirks — tool descriptions guide the model toward good queries, but here's the gist:
-
-- **Always call `list_kp_categories` first** — dramatically improves result quality. Otherwise "RTX 3090" sorted by price returns 27€ water blocks.
-- **Don't pad queries** with "graficka karta", "telefon", "auto". Model codes are unique: 'RTX 3090' works, 'RTX 3090 graficka karta' returns 0.
-- **Pair `priceFrom` with `currency`**. KP mixes EUR and RSD in one result set.
-- **`fetch_listing` is preferred** before recommending any listing — search results don't carry seller reviews, car year/km, or full photos.
-- **Both Latin and Cyrillic work**. Diacritics are optional ('frizider' ≡ 'frižider').
+- **`fetch_listing` is removed**; `get_kp_listings` replaces it (up to 10 listings per call, with seller data).
+- **Search and details no longer render widgets** or send images to the model. The old search and listing views are replaced by one `show_kp_listings` view.
+- **Attribute filters** (`attributes`, `get_kp_filters`): year, km, fuel, gearbox, m², rooms, floor, always resolved against KP's current options.
+- **Group facets**: search reports which groups the matches fall into, so the model can see when parts or accessories dominate.
+- **Totals, multi-page fetches, EUR price statistics**, promoted-ad flags, folding of one seller's duplicates, location with radius.
+- **English category search** and a refreshed taxonomy (89 categories, 2,096 groups; cars are now `2919`).
+- **Safer listing references**: the server accepts only an id or a KP link and builds the URL itself; it never fetches an arbitrary URL.
 
 ## Development
 
 ```bash
-pnpm dev:stdio          # tsx watch, no rebuild loop
+git clone https://github.com/OpenSource03/kp-mcp.git
+cd kp-mcp && pnpm install && pnpm build
+
+pnpm dev:stdio        # tsx, no build step
 pnpm dev:http
 pnpm typecheck
-pnpm inspect            # MCP Inspector against built dist/stdio.js
+pnpm test             # vitest, offline (fixtures)
+pnpm smoke            # a few real requests to KP (not run in CI)
+pnpm widget:dev       # the view in a browser with test data
+pnpm inspect          # MCP Inspector on dist/stdio.js
 ```
 
-## Architecture
-
-- TypeScript, strict mode, no `any`, no `as` casts outside system boundaries
-- Native `fetch`, regex parsing of `__NEXT_DATA__` (no JSDOM — runs on Node, edge, Workers)
-- In-memory cookie jar for KP session stability
-- Images inlined as `data:` URLs (CSP fallback for hosts that don't honour `csp.resourceDomains`)
+Registering a local build: `{ "command": "node", "args": ["/absolute/path/to/kp-mcp/dist/stdio.js"] }`.
 
 ## License
 
