@@ -28,7 +28,7 @@
   "engines": {
     "node": ">=20"
   },
-  "packageManager": "pnpm@10.32.1",
+  "packageManager": "pnpm@10.33.0",
   "bin": {
     "kp-mcp": "dist/stdio.js",
     "kp-mcp-stdio": "dist/stdio.js",
@@ -51,11 +51,17 @@
     "dev:http": "tsx src/http.ts",
     "inspect": "npx @modelcontextprotocol/inspector node dist/stdio.js",
     "typecheck": "tsc --noEmit",
-    "prepublishOnly": "rm -rf dist && tsc"
+    "prepublishOnly": "rm -rf dist && tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "smoke": "tsx scripts/smoke.ts",
+    "fixtures": "tsx scripts/capture-fixtures.ts",
+    "crawl:taxonomy": "tsx scripts/crawl-taxonomy.ts",
+    "widget:dev": "tsx scripts/widget-dev.ts"
   },
   "dependencies": {
-    "@modelcontextprotocol/ext-apps": "^1.7.1",
-    "@modelcontextprotocol/sdk": "^1.0.4",
+    "@modelcontextprotocol/ext-apps": "^1.7.5",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "express": "^4.21.2",
     "zod": "^3.24.1"
   },
@@ -63,7 +69,8 @@
     "@types/express": "^5.0.0",
     "@types/node": "^22.10.5",
     "tsx": "^4.19.2",
-    "typescript": "^5.7.2"
+    "typescript": "^5.7.2",
+    "vitest": "^4.1.12"
   },
   "publishConfig": {
     "access": "public"
