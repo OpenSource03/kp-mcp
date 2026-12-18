@@ -27,6 +27,9 @@ jobs:
 
       - run: pnpm build
 
+      # Trusted publishing (OIDC) needs npm 11.5.1+; Node 20 bundles npm 10.
+      - run: npm install -g npm@^11.5.1
+
       # Auth handled by npm Trusted Publisher (OIDC) — no token needed.
       # The workflow's id-token:write permission proves identity to npm.
       - run: npm publish --provenance --access public
