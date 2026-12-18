@@ -23,7 +23,7 @@ export function resultSet(over: Partial<SearchResultSet> = {}): SearchResultSet 
     query: "rtx 3090",
     searchUrl: "https://www.kupujemprodajem.com/pretraga?keywords=rtx%203090",
     total: 31, totalCapped: false, kpPages: 2, pagesFetched: [1], nextPage: 2, returned: 1,
-    dropped: { promoted: 0, excluded: 1, duplicates: 2, attributeMismatch: 0 },
+    dropped: { promoted: 0, excluded: 1, duplicates: 2, attributeMismatch: 0, incomplete: 0 },
     priceStats: { count: 27, min: 130, p25: 870, median: 990, p75: 1200, max: 3200 },
     listings: [searchListing()],
     ...over,

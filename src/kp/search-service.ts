@@ -1,8 +1,8 @@
 import type { AttributePostFilter, GroupFacet, PriceStats, SearchListing, SearchRequest, SearchResultSet } from "../types.js";
 import { TtlCache } from "./cache.js";
 import { ingestDefinitions } from "./filters-service.js";
-import { fetchKpState } from "./http.js";
-import { isSearchComplete, parseSearchState, type ParsedSearchPage } from "./parse-search.js";
+import { fetchKpState, startFreshSession } from "./http.js";
+import { parseSearchState, searchPageProblem, type ParsedSearchPage } from "./parse-search.js";
 import { fold, foldedTokens, parseSrNumber } from "./text.js";
 import { buildSearchUrl } from "./urls.js";
 
@@ -11,14 +11,64 @@ export type { AttributePostFilter, SearchRequest } from "../types.js";
 const MINUTE_MS = 60 * 1000;
 const pageCache = new TtlCache<ParsedSearchPage>(MINUTE_MS, 200);
 const facetCache = new TtlCache<GroupFacet[]>(15 * MINUTE_MS, 300);
+// Page-1 URLs whose zero was already confirmed with a fresh session, so a repeat does not re-verify.
+const verifiedZeros = new TtlCache<true>(MINUTE_MS, 200);
 
 /** One KP search page, parsed. Side data and filter definitions are captured on the way. */
 export async function fetchSearchPage(url: string): Promise<ParsedSearchPage> {
-  return pageCache.getOrLoad(url, async () => {
-    const page = await fetchKpState(url, isSearchComplete);
-    ingestDefinitions(page.state);
-    return parseSearchState(page.state);
-  });
+  return pageCache.getOrLoad(url, () => loadSearchPage(url));
+}
+
+async function loadSearchPage(url: string): Promise<ParsedSearchPage> {
+  const page = await fetchKpState(url, (state) => searchPageProblem(state, requestedPage(url)));
+  ingestDefinitions(page.state);
+  return parseSearchState(page.state);
+}
+
+function requestedPage(url: string): number {
+  const page = Number(new URL(url).searchParams.get("page") ?? "1");
+  return Number.isInteger(page) && page > 0 ? page : 1;
+}
+
+/**
+ * A zero on page 1 is double-checked with a fresh session and no cache, because KP's
+ * degraded pages can look like a genuine empty result. The verified page replaces the cached one.
+ */
+async function verifyZero(url: string): Promise<ParsedSearchPage> {
+  const cached = pageCache.get(url);
+  if (cached && verifiedZeros.get(url)) return cached;
+  await startFreshSession();
+  const page = await loadSearchPage(url);
+  pageCache.set(url, page);
+  verifiedZeros.set(url, true);
+  return page;
+}
+
+/**
+ * Hint for a zero-result search, from the groups KP reports for the bare keywords: either the
+ * filters excluded every match in the requested scope, or the matches live in other groups.
+ */
+async function zeroResultHint(req: SearchRequest): Promise<string | null> {
+  if (!req.query?.trim()) return null;
+  const facets = await getKeywordFacets(req.query).catch((): GroupFacet[] => []);
+  const query = req.query;
+  const elsewhere = (): string | null => {
+    if (facets.length === 0) return null;
+    const top = [...facets].sort((x, y) => y.adCount - x.adCount).slice(0, 4)
+      .map((f) => `${f.groupName} ${f.adCount} (groupId ${f.groupId})`);
+    return `No ads for "${query}" in the requested scope, but KP finds them in: ${top.join(", ")}. Search again with one of those groupIds.`;
+  };
+  const excluded = (count: number, where: string): string =>
+    `KP has ${count} ads for "${query}"${where} without filters; the added filters exclude them all.`;
+  if (req.groupId !== undefined) {
+    const facet = facets.find((f) => f.groupId === req.groupId);
+    return facet ? excluded(facet.adCount, ` in group ${facet.groupName} (${facet.groupId})`) : elsewhere();
+  }
+  const scoped = req.categoryId === undefined ? facets : facets.filter((f) => f.categoryId === req.categoryId);
+  const count = scoped.reduce((sum, f) => sum + f.adCount, 0);
+  const where = req.categoryId === undefined ? "" : ` in category ${scoped[0]?.categoryName ?? req.categoryId} (${req.categoryId})`;
+  if (count > 0) return excluded(count, where);
+  return req.categoryId === undefined ? null : elsewhere();
 }
 
 /** Word-prefix match after folding: "kuler" excludes "Kuleri"; a phrase must appear as is. */
@@ -85,19 +135,32 @@ export async function searchListings(req: SearchRequest): Promise<SearchResultSe
   if (!firstResult || firstResult.status === "rejected") {
     throw firstResult?.status === "rejected" ? firstResult.reason : new Error("KP search failed");
   }
-  const meta = firstResult.value.meta;
+  const warnings: string[] = [];
+  if (first === 1 && firstResult.value.listings.length === 0) {
+    const verified = await verifyZero(buildSearchUrl(req, 1));
+    settled[0] = { status: "fulfilled", value: verified };
+    if (verified.listings.length === 0) {
+      const hint = await zeroResultHint(req);
+      if (hint) warnings.push(hint);
+    }
+  }
+  const firstPage = settled[0];
+  if (firstPage?.status !== "fulfilled") throw new Error("KP search failed");
+  const meta = firstPage.value.meta;
   const kpPages = meta.pages;
 
   // Keep pages in order up to the first failure or the end; a page past the end comes back clamped and empty.
   const pagesFetched: number[] = [];
   const merged: SearchListing[] = [];
   const seen = new Set<number>();
+  let incomplete = 0;
   for (let i = 0; i < settled.length; i += 1) {
     const result = settled[i];
     const requested = pageNumbers[i] ?? first;
     if (!result || result.status === "rejected") break;   // nextPage then points at the failed page
     if (requested > Math.max(kpPages, 1) || result.value.listings.length === 0) break;
     pagesFetched.push(requested);
+    incomplete += result.value.incomplete;
     for (const listing of result.value.listings) {
       if (seen.has(listing.id)) continue;   // promoted ads repeat across pages
       seen.add(listing.id);
@@ -107,7 +170,7 @@ export async function searchListings(req: SearchRequest): Promise<SearchResultSe
   const lastFetched = pagesFetched[pagesFetched.length - 1];
   const nextPage = lastFetched !== undefined && lastFetched < kpPages ? lastFetched + 1 : null;
 
-  const dropped = { promoted: 0, excluded: 0, duplicates: 0, attributeMismatch: 0 };
+  const dropped = { promoted: 0, excluded: 0, duplicates: 0, attributeMismatch: 0, incomplete };
   const exclude = req.exclude ?? [];
   const postFilters = req.postFilters ?? [];
   const kept: SearchListing[] = [];
@@ -170,6 +233,7 @@ export async function searchListings(req: SearchRequest): Promise<SearchResultSe
     dropped,
     priceStats,
     listings,
+    ...(warnings.length > 0 ? { warnings } : {}),
   };
 }
 

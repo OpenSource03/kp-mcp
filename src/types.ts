@@ -50,9 +50,10 @@ export interface SearchResultSet {
   total: number; totalCapped: boolean;      // search.total, search.hasReachedLimit
   kpPages: number; pagesFetched: number[]; nextPage: number | null;
   returned: number;
-  dropped: { promoted: number; excluded: number; duplicates: number; attributeMismatch: number };
+  dropped: { promoted: number; excluded: number; duplicates: number; attributeMismatch: number; incomplete: number };
   priceStats: PriceStats | null;
   listings: SearchListing[];
+  warnings?: string[];          // e.g. a verified zero while the keyword facets show matches
 }
 
 export interface SearchOutput {

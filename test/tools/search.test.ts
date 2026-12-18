@@ -264,3 +264,19 @@ describe("search_kp output", () => {
     expect(SEARCH_DESCRIPTION.length).toBeLessThan(1200);
   });
 });
+
+describe("search_kp degraded-page reporting", () => {
+  it("prints incomplete entries in the dropped list and lifts service warnings into the notes", async () => {
+    const warning = 'KP has 31 ads for "rtx 3090" in group Grafičke kartice (102) without filters; the added filters exclude them all.';
+    search.mockResolvedValue(resultSet({
+      dropped: { promoted: 0, excluded: 1, duplicates: 2, attributeMismatch: 0, incomplete: 2 },
+      warnings: [warning],
+    }));
+    const r = await handleSearch({ query: "rtx 3090" });
+    expect(text(r)).toContain("dropped: 2 duplicates, 1 excluded, 2 incomplete");
+    expect(text(r)).toContain(`Note: ${warning}`);
+    expect(r.structuredContent?.warnings).toContain(warning);
+    expect(JSON.stringify(r.structuredContent?.results)).not.toContain("the added filters exclude");
+  });
+});
+

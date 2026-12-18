@@ -3,7 +3,7 @@ import { onKpReset, TtlCache } from "./cache.js";
 import { fetchKpState } from "./http.js";
 import { rec, type UnknownRecord } from "./nextdata.js";
 import { parseDefinitions, parseRealEstateCities, type RealEstateCity } from "./parse-attributes.js";
-import { isSearchComplete } from "./parse-search.js";
+import { searchPageProblem } from "./parse-search.js";
 import { fold, parseSrNumber, stripYearDot } from "./text.js";
 import { buildSearchUrl } from "./urls.js";
 
@@ -48,7 +48,7 @@ export async function getFilterDefinitions(scope: { categoryId?: number; groupId
   const cached = definitionCache.get(cacheKey);
   if (cached) return cached;
   const url = buildSearchUrl({ categoryId: scope.categoryId, groupId: scope.groupId });
-  const page = await fetchKpState(url, isSearchComplete);
+  const page = await fetchKpState(url, searchPageProblem);
   ingestDefinitions(page.state);
   const stored = definitionCache.get(cacheKey);
   if (stored) return stored;
@@ -63,7 +63,7 @@ export async function getFilterDefinitions(scope: { categoryId?: number; groupId
 export async function getRealEstateCities(): Promise<{ id: number; name: string }[]> {
   if (realEstateCities) return realEstateCities;
   const url = buildSearchUrl({ categoryId: REAL_ESTATE_CATEGORY, groupId: REAL_ESTATE_APARTMENTS });
-  const page = await fetchKpState(url, isSearchComplete);
+  const page = await fetchKpState(url, searchPageProblem);
   ingestDefinitions(page.state);
   return realEstateCities ?? [];
 }

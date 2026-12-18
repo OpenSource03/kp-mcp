@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { eurRate } from "../../src/kp/currency.js";
 import { captureSideData, getLiveCategories } from "../../src/kp/nextdata.js";
-import { isSearchComplete, parseSearchState } from "../../src/kp/parse-search.js";
+import { isRecord } from "../../src/kp/nextdata.js";
+import { isSearchComplete, parseSearchState, searchPageProblem } from "../../src/kp/parse-search.js";
 import { fixtureState, resetKpState } from "./fixture-fetch.js";
 
 function parsed(name: string) {
@@ -91,3 +92,68 @@ describe("parseSearchState", () => {
     expect(getLiveCategories()).toBeNull();
   });
 });
+
+describe("degraded search pages", () => {
+  /** search-keyword with its search slice edited in place. */
+  function keywordState(edit: (search: Record<string, unknown>, byId: Record<string, unknown>) => void) {
+    const state = fixtureState("search-keyword");
+    const search = state.search;
+    if (!isRecord(search) || !isRecord(search.byId)) throw new Error("fixture shape");
+    edit(search, search.byId);
+    return state;
+  }
+
+  function breakEntries(byId: Record<string, unknown>, count: number, field: "name" | "adUrl" | "id"): void {
+    for (const key of Object.keys(byId).slice(0, count)) {
+      const ad = byId[key];
+      if (isRecord(ad)) byId[key] = { ...ad, [field]: field === "id" ? 0 : "" };
+    }
+  }
+
+  it("an empty byId with a positive total is degraded on page 1, fine past the end", () => {
+    const empty = keywordState((search) => {
+      search.byId = {};
+      search.adsIds = [];
+    });
+    expect(searchPageProblem(empty)).toBe("search.byId empty while total is 205");
+    expect(searchPageProblem(fixtureState("search-past-end"), 99)).toBeNull();
+    expect(searchPageProblem(fixtureState("search-past-end"))).toBe("search.byId empty while total is 205");
+    expect(searchPageProblem(fixtureState("search-empty"))).toBeNull();
+  });
+
+  it("isError on a page with ads and a missing byId are degraded", () => {
+    expect(searchPageProblem(keywordState((search) => { search.isError = true; }))).toBe("search.isError is true on a non-empty page");
+    expect(searchPageProblem(keywordState((search) => { delete search.byId; }))).toBe("search.byId missing");
+  });
+
+  it("isError on an empty page is KP's normal zero-result answer", () => {
+    expect(searchPageProblem(keywordState((search) => {
+      search.isError = true;
+      search.byId = {};
+      search.adsIds = [];
+      search.total = 0;
+      search.pages = 0;
+    }))).toBeNull();
+  });
+
+  it("more than half the entries without name or adUrl is degraded", () => {
+    expect(searchPageProblem(keywordState((_s, byId) => breakEntries(byId, 16, "name")))).toBe("16 of 30 entries lack id, name or adUrl");
+    expect(searchPageProblem(keywordState((_s, byId) => breakEntries(byId, 15, "adUrl")))).toBeNull();
+  });
+
+  it("skips and counts a minority of incomplete entries instead of inventing URLs", () => {
+    const state = keywordState((_s, byId) => {
+      breakEntries(byId, 1, "adUrl");
+      const keys = Object.keys(byId);
+      const second = keys[1] === undefined ? undefined : byId[keys[1]];
+      if (keys[1] !== undefined && isRecord(second)) byId[keys[1]] = { ...second, id: 0 };
+    });
+    captureSideData(state);
+    const page = parseSearchState(state);
+    expect(page.incomplete).toBe(2);
+    expect(page.listings).toHaveLength(28);
+    expect(page.listings.every((l) => l.id > 0 && new RegExp(`/oglas/${l.id}$`).test(l.url))).toBe(true);
+    expect(page.listings.some((l) => l.url.includes("/a/b/c/"))).toBe(false);
+  });
+});
+

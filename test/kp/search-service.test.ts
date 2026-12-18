@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { SearchRequest } from "../../src/types.js";
 import { fixtureState, nextDataHtml, resetKpState, stubKpFetch } from "./fixture-fetch.js";
 
@@ -8,7 +8,14 @@ vi.mock("../../src/taxonomy/categories.js", () => ({
 
 const { getKeywordFacets, searchListings, titleMatchesExclusion } = await import("../../src/kp/search-service.js");
 
-afterEach(resetKpState);
+beforeEach(() => {
+  vi.spyOn(console, "error").mockImplementation(() => undefined);
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
+  resetKpState();
+});
 
 interface AdSpec {
   id: number;
@@ -21,12 +28,13 @@ interface AdSpec {
   type?: "sell" | "buy";
   views?: number;
   attributes?: Record<string, string>;
+  missing?: "name" | "adUrl";   // a placeholder entry as KP's degraded pages carry
 }
 
 const RATE = 117.78;
 
 /** A search page in KP's shape, built from the first ad of the keyword fixture. */
-function page(ads: AdSpec[], meta: { total: number; pages: number; page: number }): string {
+function page(ads: AdSpec[], meta: { total: number; pages: number; page: number; isError?: boolean }): string {
   const keyword = fixtureState("search-keyword");
   const search = keyword.search;
   if (typeof search !== "object" || search === null || !("byId" in search)) throw new Error("fixture shape");
@@ -52,6 +60,7 @@ function page(ads: AdSpec[], meta: { total: number; pages: number; page: number 
       isPriority: false,
       type: ad.type ?? "sell",
       viewCount: String(ad.views ?? 10),
+      ...(ad.missing ? { [ad.missing]: "" } : {}),
       adAttributes: ad.attributes
         ? [{ layout: "list", attributes: Object.entries(ad.attributes).map(([code, v]) => ({ code, uiControl: "label", values: [v] })) }]
         : [],
@@ -159,7 +168,7 @@ describe("searchListings", () => {
     const result = await searchListings(request({
       exclude: ["kuler"], excludePromoted: true, postFilters: [{ code: "carKm", max: 120000 }], limit: 2,
     }));
-    expect(result.dropped).toEqual({ promoted: 1, excluded: 1, duplicates: 0, attributeMismatch: 1 });
+    expect(result.dropped).toEqual({ promoted: 1, excluded: 1, duplicates: 0, attributeMismatch: 1, incomplete: 0 });
     expect(result.listings.map((l) => l.id)).toEqual([1, 6]);
     expect(result.returned).toBe(2);
   });
@@ -201,3 +210,77 @@ describe("getKeywordFacets", () => {
     expect(calls).toHaveLength(1);
   });
 });
+
+describe("degraded and zero search pages", () => {
+  const EMPTY = { total: 0, pages: 0, page: 1 };
+
+  it("retries a page whose byId is empty while total says 80", async () => {
+    let n = 0;
+    const calls = stubKpFetch(() => ({
+      html: n++ === 0 ? page([], { total: 80, pages: 3, page: 1 }) : page([{ id: 1 }, { id: 2 }], { total: 80, pages: 3, page: 1 }),
+    }));
+    const result = await searchListings(request());
+    expect(result.listings.map((l) => l.id)).toEqual([1, 2]);
+    expect(calls).toHaveLength(2);
+  });
+
+  it("retries a page with isError and a page of placeholder entries", async () => {
+    let n = 0;
+    stubKpFetch(() => {
+      n += 1;
+      if (n === 1) return { html: page([{ id: 1 }], { total: 1, pages: 1, page: 1, isError: true }) };
+      if (n === 2) return { html: page([{ id: 1, missing: "name" }, { id: 2, missing: "adUrl" }, { id: 3 }], { total: 3, pages: 1, page: 1 }) };
+      return { html: page([{ id: 1 }, { id: 2 }, { id: 3 }], { total: 3, pages: 1, page: 1 }) };
+    });
+    expect((await searchListings(request())).returned).toBe(3);
+    expect(n).toBe(3);
+  });
+
+  it("skips a minority of incomplete entries and counts them", async () => {
+    stubKpFetch(() => ({ html: page([{ id: 1 }, { id: 2, missing: "adUrl" }, { id: 3 }], { total: 3, pages: 1, page: 1 }) }));
+    const result = await searchListings(request());
+    expect(result.listings.map((l) => l.id)).toEqual([1, 3]);
+    expect(result.dropped.incomplete).toBe(1);
+  });
+
+  it("double-checks a zero with a fresh session and uses the verified page", async () => {
+    let n = 0;
+    const calls = stubKpFetch(() => ({ html: n++ === 0 ? page([], EMPTY) : page([{ id: 7 }], { total: 1, pages: 1, page: 1 }) }));
+    const result = await searchListings(request());
+    expect(result.listings.map((l) => l.id)).toEqual([7]);
+    expect(result.total).toBe(1);
+    expect(calls).toHaveLength(2);
+    // The verified page is cached: the same search costs nothing more.
+    await searchListings(request());
+    expect(calls).toHaveLength(2);
+  });
+
+  it("verifies a zero once, then warns when the keyword facets show matches in the group", async () => {
+    const calls = stubKpFetch((url) => (url.searchParams.has("groupId") ? { html: page([], EMPTY) } : "search-keyword"));
+    const req = request({ query: "rtx 3090", categoryId: 10, groupId: 102, priceFrom: 5000 });
+    const result = await searchListings(req);
+    expect(result.total).toBe(0);
+    expect(result.warnings).toEqual([
+      'KP has 31 ads for "rtx 3090" in group Grafičke kartice (102) without filters; the added filters exclude them all.',
+    ]);
+    expect(calls.filter((c) => c.includes("groupId"))).toHaveLength(2);
+    await searchListings(req);
+    expect(calls.filter((c) => c.includes("groupId"))).toHaveLength(2);
+  });
+
+  it("no warning for a genuine zero without facet matches", async () => {
+    stubKpFetch(() => "search-empty");
+    const result = await searchListings(request({ query: "qxzvbnmplkjh", adType: "any" }));
+    expect(result.total).toBe(0);
+    expect(result.warnings).toBeUndefined();
+  });
+
+  it("points to the groups that hold the matches when the requested group has none", async () => {
+    stubKpFetch((url) => (url.searchParams.has("groupId") ? { html: page([], EMPTY) } : "search-keyword"));
+    const result = await searchListings(request({ query: "rtx 3090", groupId: 1093 }));
+    expect(result.total).toBe(0);
+    expect(result.warnings).toHaveLength(1);
+    expect(result.warnings?.[0]).toMatch(/^No ads for "rtx 3090" in the requested scope, but KP finds them in: .*\(groupId 102\).*Search again with one of those groupIds\.$/);
+  });
+});
+

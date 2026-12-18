@@ -3,7 +3,7 @@ import { toEur } from "./currency.js";
 import { arr, bool, isRecord, num, rec, str, toAdKind, type UnknownRecord } from "./nextdata.js";
 import { flattenAttributes } from "./parse-attributes.js";
 import { collapseWhitespace, parseSrNumber } from "./text.js";
-import { absoluteUrl, listingUrl } from "./urls.js";
+import { absoluteUrl } from "./urls.js";
 
 const CONDITIONS: readonly ConditionId[] = ["new", "as-new", "used", "damaged"];
 const IMAGE_ORIGIN = "https://images.kupujemprodajem.com/";
@@ -28,12 +28,28 @@ export function cleanImageUrl(value: unknown): string | null {
 }
 
 /**
- * Fields shared by search results and listing pages. `row` is the raw search row
+ * Problem with an ad record, or null when it is a real listing: numeric id (equal to
+ * `expectedId` when given), a non-empty name and an adUrl that ends in /oglas/<id>.
+ * KP's degraded pages carry records that fail this.
+ */
+export function adRecordProblem(ad: unknown, expectedId?: number): string | null {
+  if (!isRecord(ad)) return "record is not an object";
+  const id = num(ad.id);
+  if (id <= 0) return "record has no id";
+  if (expectedId !== undefined && id !== expectedId) return `record id ${id} differs from the requested ${expectedId}`;
+  if (!collapseWhitespace(str(ad.name))) return "record has no name";
+  if (!new RegExp(`/oglas/${id}(?:[/?#]|$)`).test(str(ad.adUrl))) return "record has no adUrl for its id";
+  return null;
+}
+
+/**
+ * Fields shared by search results and listing pages. Call only on records that pass
+ * `adRecordProblem`: the URL comes from KP's adUrl and is never invented. `row` is the raw search row
  * (lastSearchResult.ads[i]) when available: it has the exact numeric view count.
  * Dead fields (carMakeYear, carKm, userActiveAdCount, image on listing pages) are never read.
  */
 export function parseCore(ad: UnknownRecord, row: UnknownRecord = {}): ListingCore {
-  const id = num(ad.id) || num(row.ad_id);
+  const id = num(ad.id);
   const priceText = collapseWhitespace(str(ad.priceText));
   const currency = toCurrency(ad.currencyAcronym);
   const priceNumber = num(ad.priceNumber);
@@ -42,11 +58,10 @@ export function parseCore(ad: UnknownRecord, row: UnknownRecord = {}): ListingCo
   const views = typeof rowViews === "number" && Number.isFinite(rowViews)
     ? rowViews
     : parseSrNumber(str(ad.viewCount)) ?? 0;
-  const adUrl = absoluteUrl(str(ad.adUrl));
   const postfix = collapseWhitespace(str(ad.pricePostfix));
   return {
     id,
-    url: adUrl || listingUrl(id),
+    url: absoluteUrl(str(ad.adUrl)),
     title: collapseWhitespace(str(ad.name)),
     price,
     currency: price === null ? null : currency,
@@ -86,12 +101,31 @@ export interface SearchPageMeta {
 export interface ParsedSearchPage {
   meta: SearchPageMeta;
   listings: SearchListing[];
+  incomplete: number;            // entries skipped for a missing id, name or adUrl
   facets: GroupFacet[] | null;   // null when KP sent none (any filter besides keywords)
 }
 
-/** Present-but-empty `search.byId` is a real zero-result search; a missing one is KP's stripped shell. */
+/**
+ * Why a search page looks degraded, or null when it is usable. A missing `byId` is KP's
+ * stripped shell; an empty `byId` is a real zero only when `total` agrees or the requested
+ * page lies past the end; more than half the entries without id, name or adUrl means KP sent placeholders.
+ */
+export function searchPageProblem(state: UnknownRecord, requestedPage = 1): string | null {
+  const search = rec(state.search);
+  if (!isRecord(search.byId)) return "search.byId missing";
+  const entries = Object.values(search.byId);
+  const total = num(search.total);
+  // KP sets isError on every zero-result search, so it only signals trouble when ads came with it.
+  if (search.isError === true && (entries.length > 0 || total > 0)) return "search.isError is true on a non-empty page";
+  const pastEnd = requestedPage > 1 && requestedPage > num(search.pages);
+  if (entries.length === 0 && total > 0 && !pastEnd) return `search.byId empty while total is ${total}`;
+  const incomplete = entries.filter((ad) => adRecordProblem(ad) !== null).length;
+  if (incomplete * 2 > entries.length) return `${incomplete} of ${entries.length} entries lack id, name or adUrl`;
+  return null;
+}
+
 export function isSearchComplete(state: UnknownRecord): boolean {
-  return isRecord(rec(state.search).byId);
+  return searchPageProblem(state) === null;
 }
 
 export function parseFacets(value: unknown): GroupFacet[] | null {
@@ -123,11 +157,14 @@ export function parseSearchState(state: UnknownRecord): ParsedSearchPage {
   const order = arr(search.adsIds).map((v) => str(v)).filter((v) => v.length > 0);
   const ids = order.length > 0 ? order : Object.keys(byId);
   const listings: SearchListing[] = [];
+  let incomplete = 0;
   for (const key of ids) {
     const ad = byId[key];
-    if (!isRecord(ad)) continue;
+    if (!isRecord(ad) || adRecordProblem(ad) !== null) {
+      incomplete += 1;
+      continue;
+    }
     const core = parseCore(ad, rows.get(num(key)));
-    if (core.id <= 0) continue;
     listings.push({
       ...core,
       snippet: collapseWhitespace(str(ad.descriptionSnippetDecoded)),
@@ -144,6 +181,7 @@ export function parseSearchState(state: UnknownRecord): ParsedSearchPage {
       searchUrl: searchUrl ? absoluteUrl(searchUrl) : null,
     },
     listings,
+    incomplete,
     facets: parseFacets(search.groupAdCountByKeywords),
   };
 }

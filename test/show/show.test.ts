@@ -185,9 +185,9 @@ describe("buildShowResult", () => {
     const mixed = await buildShowResult(SCENARIOS.unavailable?.args ?? { listings: [] }, deps(true));
     expect(mixed.isError).toBeFalsy();
     const mixedText = mixed.content[0]?.type === "text" ? mixed.content[0].text : "";
-    expect(mixedText).toContain("Unavailable: #199999999 (removed or not found)");
+    expect(mixedText).toContain("NOT shown to the user: #199999999 (removed or not found)");
     const gone = await buildShowResult(SCENARIOS["all-gone"]?.args ?? { listings: [] }, deps(true));
     expect(gone.isError).toBe(true);
-    expect(gone.content[0]?.type === "text" ? gone.content[0].text : "").toContain("removed or not found");
+    expect(gone.content[0]?.type === "text" ? gone.content[0].text : "").toContain("#199999999: removed or not found");
   });
 });

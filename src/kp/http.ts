@@ -29,6 +29,14 @@ export class KpFetchError extends Error {
   }
 }
 
+/** KP kept sending a stripped or placeholder page through the whole recovery ladder. */
+export class KpDegradedError extends KpFetchError {
+  constructor(message: string, readonly problem: string, status: number) {
+    super(message, status);
+    this.name = "KpDegradedError";
+  }
+}
+
 export const KP_BUSY_MESSAGE = "The server is busy (its KP request budget is used up); try again in a minute.";
 
 /** The global page budget or the request queue is full; the call fails now instead of waiting. */
@@ -79,7 +87,9 @@ export class Limiter {
   private pump(): void {
     if (this.timer) return;
     while (this.queue.length > 0 && this.active < Math.max(1, this.maxActive())) {
-      const wait = this.lastStart + this.minIntervalMs() - Date.now();
+      const interval = this.minIntervalMs();
+      // Clamped so a clock that moves backwards cannot stall the queue for the size of the jump.
+      const wait = Math.min(interval, this.lastStart + interval - Date.now());
       if (wait > 0) {
         this.timer = setTimeout(() => {
           this.timer = null;
@@ -99,8 +109,8 @@ export class Limiter {
 const MAX_QUEUED_PAGES = 30;
 
 export const pageLimiter = new Limiter(
-  () => envInt("KP_MAX_CONCURRENCY", 3),
-  () => envInt("KP_MIN_INTERVAL_MS", 150),
+  () => envInt("KP_MAX_CONCURRENCY", 2),
+  () => envInt("KP_MIN_INTERVAL_MS", 250),
   MAX_QUEUED_PAGES,
 );
 
@@ -117,12 +127,14 @@ export const imageLimiter = new Limiter(() => 8, () => 0);
  */
 const cookieJar = new Map<string, string>();
 let cookieGeneration = 0;
+let sessionStartedAt: number | null = null;
 let warmupPromise: Promise<void> | null = null;
 let refreshPromise: Promise<void> | null = null;
 
 onKpReset(() => {
   cookieJar.clear();
   cookieGeneration = 0;
+  sessionStartedAt = null;
   warmupPromise = null;
   refreshPromise = null;
   pageBudget.reset();
@@ -146,6 +158,18 @@ function ingestSetCookie(headers: Headers): void {
     if (value) cookieJar.set(name, value);
     else cookieJar.delete(name);
   }
+  if (cookieJar.size > 0 && sessionStartedAt === null) sessionStartedAt = Date.now();
+}
+
+function clearSession(): void {
+  cookieGeneration += 1;
+  cookieJar.clear();
+  sessionStartedAt = null;
+}
+
+/** Cookie names only (never values), for logs. */
+function cookieNames(): string {
+  return cookieJar.size > 0 ? Array.from(cookieJar.keys()).join(",") : "none";
 }
 
 export interface FetchedPage {
@@ -154,17 +178,22 @@ export interface FetchedPage {
   finalUrl: string;
 }
 
-async function fetchOnce(url: string): Promise<FetchedPage> {
+export interface FetchOptions {
+  /** false: send no Cookie header and ignore Set-Cookie (a fresh, anonymous request). */
+  cookies?: boolean;
+}
+
+async function fetchOnce(url: string, withCookies: boolean): Promise<FetchedPage> {
   const generation = cookieGeneration;
   const headers: Record<string, string> = { ...BROWSER_HEADERS };
-  const cookie = cookieHeader();
+  const cookie = withCookies ? cookieHeader() : "";
   if (cookie) headers["Cookie"] = cookie;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
   try {
     const res = await fetch(url, { headers, redirect: "follow", signal: controller.signal });
     // Cookies from a request that started before a session refresh belong to the old session.
-    if (generation === cookieGeneration) ingestSetCookie(res.headers);
+    if (withCookies && generation === cookieGeneration) ingestSetCookie(res.headers);
     const html = await res.text();
     return { status: res.status, html, finalUrl: res.url || url };
   } finally {
@@ -177,14 +206,15 @@ async function fetchOnce(url: string): Promise<FetchedPage> {
  * a network error or 5xx is retried once after 400 ms; other statuses throw KpFetchError.
  * Every attempt spends the page budget; KpBusyError when it is spent or the queue is full.
  */
-export async function fetchPage(url: string): Promise<FetchedPage> {
+export async function fetchPage(url: string, options: FetchOptions = {}): Promise<FetchedPage> {
+  const withCookies = options.cookies !== false;
   let page: FetchedPage | null = null;
   let failure: unknown = null;
   for (let attempt = 0; attempt < 2; attempt += 1) {
     if (attempt > 0) await sleep(RETRY_DELAY_MS);
     if (!pageBudget.tryTake()) throw new KpBusyError();
     try {
-      page = await pageLimiter.run(() => fetchOnce(url));
+      page = await pageLimiter.run(() => fetchOnce(url, withCookies));
       failure = null;
       if (page.status < 500) break;
     } catch (error) {
@@ -201,8 +231,17 @@ export async function fetchPage(url: string): Promise<FetchedPage> {
   throw new KpFetchError(`KP answered HTTP ${page.status} for ${url}`, page.status);
 }
 
-/** Hit the home page once so the first real request carries a session cookie. */
+function sessionMaxAgeMs(): number {
+  return envInt("KP_SESSION_MAX_AGE_MINUTES", 30) * 60_000;
+}
+
+/**
+ * Hit the home page once so the first real request carries a session cookie. A session
+ * older than KP_SESSION_MAX_AGE_MINUTES is dropped first: long-lived sessions drift into
+ * KP's degraded pages on a server that runs for days.
+ */
 async function ensureWarmedUp(): Promise<void> {
+  if (cookieJar.size > 0 && sessionStartedAt !== null && Date.now() - sessionStartedAt > sessionMaxAgeMs()) clearSession();
   if (cookieJar.size > 0) return;
   if (warmupPromise) return warmupPromise;
   warmupPromise = fetchPage(`${KP_ORIGIN}/`)
@@ -216,13 +255,17 @@ async function ensureWarmedUp(): Promise<void> {
 async function refreshSession(): Promise<void> {
   if (refreshPromise) return refreshPromise;
   refreshPromise = (async () => {
-    cookieGeneration += 1;
-    cookieJar.clear();
+    clearSession();
     await fetchPage(`${KP_ORIGIN}/`).catch(() => undefined);
   })().finally(() => {
     refreshPromise = null;
   });
   return refreshPromise;
+}
+
+/** Drop the session and warm up a new one (used to double-check a zero-result search). */
+export async function startFreshSession(): Promise<void> {
+  await refreshSession();
 }
 
 export interface KpPageState {
@@ -232,30 +275,60 @@ export interface KpPageState {
   state: UnknownRecord;            // Redux state; {} when the page had none
 }
 
-async function loadState(url: string): Promise<KpPageState> {
-  const page = await fetchPage(url);
+async function loadState(url: string, options: FetchOptions = {}): Promise<KpPageState> {
+  const page = await fetchPage(url, options);
   const nextData = parseNextData(page.html);
   const state = nextData ? getReduxState(nextData) : {};
   if (nextData) captureSideData(state);
   return { status: page.status, finalUrl: page.finalUrl, nextData, state };
 }
 
+/** What is wrong with a page, or null when it is usable (validity is decided by the caller's check). */
+export type PageProblem = (state: UnknownRecord) => string | null;
+
+function pathOf(url: string): string {
+  try {
+    const u = new URL(url);
+    return u.pathname + u.search;
+  } catch {
+    return url;
+  }
+}
+
+const LADDER = ["jar", "jar retry", "refreshed session", "cookieless"] as const;
+
+/** One stderr line per degraded page, so intermittent KP behaviour leaves evidence in the logs. */
+function logDegraded(url: string, page: KpPageState, problem: string, step: number): void {
+  const cookies = LADDER[step] === "cookieless" ? "not sent" : cookieNames();
+  console.error(
+    `[kp-mcp] degraded KP page ${pathOf(url)} status ${page.status}: ${problem}; cookies: ${cookies} (attempt ${step + 1}/${LADDER.length}, ${LADDER[step]})`,
+  );
+}
+
 /**
- * Fetch a KP page and return its Redux state. `isComplete` tells a hydrated page from
- * KP's stripped shell; a stripped page is retried, then retried after a session refresh.
+ * Fetch a KP page and return its Redux state. `problemOf` names what makes a page
+ * degraded (stripped shell, placeholder records). Recovery ladder: current session, a retry
+ * after 100 ms, a refreshed session, one cookieless request, then KpDegradedError.
  * 404 pages are returned as they are.
  */
-export async function fetchKpState(url: string, isComplete: (state: UnknownRecord) => boolean): Promise<KpPageState> {
+export async function fetchKpState(url: string, problemOf: PageProblem): Promise<KpPageState> {
   await ensureWarmedUp();
-  const done = (p: KpPageState): boolean => p.status === 404 || (p.nextData !== null && isComplete(p.state));
-  let page = await loadState(url);
-  if (done(page)) return page;
-  // A stripped response usually sets the cookie the next call needs.
-  await sleep(100);
-  page = await loadState(url);
-  if (done(page)) return page;
-  await refreshSession();
-  page = await loadState(url);
-  if (done(page)) return page;
-  throw new KpFetchError("KP returned a stripped page after a session refresh", page.status);
+  const problem = (p: KpPageState): string | null => {
+    if (p.status === 404) return null;
+    if (p.nextData === null) return "no __NEXT_DATA__";
+    return problemOf(p.state);
+  };
+  let last: { page: KpPageState; problem: string } | null = null;
+  for (let step = 0; step < LADDER.length; step += 1) {
+    if (step === 1) await sleep(100);       // a stripped response usually sets the cookie the next call needs
+    if (step === 2) await refreshSession();
+    const page = await loadState(url, { cookies: LADDER[step] !== "cookieless" });
+    const found = problem(page);
+    if (found === null) return page;
+    logDegraded(url, page, found, step);
+    last = { page, problem: found };
+  }
+  const status = last?.page.status ?? 0;
+  const reason = last?.problem ?? "unknown";
+  throw new KpDegradedError(`KP returned an incomplete page for ${pathOf(url)} (${reason})`, reason, status);
 }

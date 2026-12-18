@@ -1,7 +1,7 @@
 import type { ListingDetail, Photo, Seller } from "../types.js";
 import { arr, bool, isRecord, num, rec, str, type UnknownRecord } from "./nextdata.js";
 import { parseFeatures, parseSpecs } from "./parse-attributes.js";
-import { cleanImageUrl, parseCore } from "./parse-search.js";
+import { adRecordProblem, cleanImageUrl, parseCore } from "./parse-search.js";
 import { collapseWhitespace, htmlToText, parseSrNumber } from "./text.js";
 import { sellerAdsUrl } from "./urls.js";
 
@@ -9,11 +9,56 @@ const ABOUT_MAX_CHARS = 500;
 
 export type ParsedListing =
   | { kind: "ok"; listing: ListingDetail }
-  | { kind: "not_found"; message: string };
+  | { kind: "not_found"; message: string }
+  | { kind: "degraded"; problem: string };
 
-/** A hydrated listing page has `ad.byId` (empty on 404); KP's stripped shell has none. */
-export function isListingComplete(state: UnknownRecord): boolean {
-  return isRecord(rec(state.ad).byId);
+/**
+ * Empty byId is a real "not found" only when KP says so: deletedAdInfo names the old
+ * category, carries an error code, or points at this id (bogus ids). Normal pages have {}.
+ */
+function explicitlyNotFound(state: UnknownRecord, id: number): boolean {
+  const info = rec(rec(state.ad).deletedAdInfo);
+  if (str(info.categoryName)) return true;
+  if (str(rec(arr(info.errors)[0]).error_code)) return true;
+  return str(info.ad_url).endsWith(`/oglas/${id}`);
+}
+
+/** The record for `id` (or the only record) in ad.byId. */
+function findRecord(state: UnknownRecord, id: number): { found: unknown; count: number } | null {
+  const byId = rec(state.ad).byId;
+  if (!isRecord(byId)) return null;
+  const direct = byId[String(id)];
+  const entries = Object.values(byId);
+  return { found: direct !== undefined ? direct : entries.length === 1 ? entries[0] : undefined, count: entries.length };
+}
+
+/**
+ * Listing page state + HTTP status -> a valid listing, an explicit not_found, or degraded
+ * (KP's stripped or placeholder page). Degraded results must be retried, never cached.
+ */
+export function parseListingState(state: UnknownRecord, status: number, id: number): ParsedListing {
+  if (status === 404) return { kind: "not_found", message: deletedMessage(state) };
+  const slot = findRecord(state, id);
+  if (!slot) return { kind: "degraded", problem: "ad.byId missing" };
+  if (slot.count === 0) {
+    return explicitlyNotFound(state, id)
+      ? { kind: "not_found", message: deletedMessage(state) }
+      : { kind: "degraded", problem: "ad.byId empty without deletedAdInfo" };
+  }
+  if (isRecord(slot.found) && bool(slot.found.isAdDeleted) && num(slot.found.id) === id) {
+    return { kind: "not_found", message: "The listing was deleted by its seller." };
+  }
+  const problem = slot.found === undefined ? `ad.byId has ${slot.count} records, none for ${id}` : adRecordProblem(slot.found, id);
+  if (problem !== null || !isRecord(slot.found)) return { kind: "degraded", problem: problem ?? "record is not an object" };
+  return { kind: "ok", listing: buildListing(slot.found) };
+}
+
+/** Page problem for fetchKpState's retry ladder: null when the page is a valid listing or an explicit not_found. */
+export function listingPageProblem(id: number): (state: UnknownRecord) => string | null {
+  return (state) => {
+    const result = parseListingState(state, 200, id);
+    return result.kind === "degraded" ? result.problem : null;
+  };
 }
 
 /** "15.08.2021." -> "2021-08-15". */
@@ -69,39 +114,25 @@ function deletedMessage(state: UnknownRecord): string {
   return code ? `KP reports the listing as unavailable (${code}).` : "The listing does not exist or was removed.";
 }
 
-/** Listing page state + HTTP status -> ListingDetail, or not_found. */
-export function parseListingState(state: UnknownRecord, status: number, id: number): ParsedListing {
-  if (status === 404) return { kind: "not_found", message: deletedMessage(state) };
-  const byId = rec(rec(state.ad).byId);
-  let raw = byId[String(id)];
-  if (!isRecord(raw)) {
-    const entries = Object.values(byId).filter(isRecord);
-    raw = entries.length === 1 ? entries[0] : undefined;
-  }
-  if (!isRecord(raw)) return { kind: "not_found", message: deletedMessage(state) };
-  if (bool(raw.isAdDeleted)) return { kind: "not_found", message: "The listing was deleted by its seller." };
-
+/** A record that passed adRecordProblem -> ListingDetail. */
+function buildListing(raw: UnknownRecord): ListingDetail {
   const core = parseCore(raw);
   const specs = parseSpecs(raw.adAttributes);
   const attributes: Record<string, string> = {};
   for (const spec of specs) attributes[spec.code] = spec.value;
   const validUntil = str(raw.adValidUntil).trim();
   return {
-    kind: "ok",
-    listing: {
-      ...core,
-      id: core.id || id,
-      attributes,
-      description: htmlToText(str(raw.description)),
-      validUntil: validUntil || null,
-      specs,
-      features: parseFeatures(raw.adAttributes),
-      delivery: {
-        localPickup: bool(raw.isLocalPickupAvailable),
-        courier: bool(raw.isCourierDeliveryAvailable),
-      },
-      photos: parsePhotos(raw.photos),
-      seller: parseSeller(raw, core.sellerId),
+    ...core,
+    attributes,
+    description: htmlToText(str(raw.description)),
+    validUntil: validUntil || null,
+    specs,
+    features: parseFeatures(raw.adAttributes),
+    delivery: {
+      localPickup: bool(raw.isLocalPickupAvailable),
+      courier: bool(raw.isCourierDeliveryAvailable),
     },
+    photos: parsePhotos(raw.photos),
+    seller: parseSeller(raw, core.sellerId),
   };
 }

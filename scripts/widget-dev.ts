@@ -113,6 +113,13 @@ async function resultFor(q: URLSearchParams): Promise<unknown> {
   });
   const previews = q.get("previews") ?? "meta";
   const meta = result._meta?.[PREVIEWS_META_KEY];
+  // corrupt=1: blank the second listing after the server's own check, to exercise the widget's guard.
+  const sc = result.structuredContent;
+  const items = sc && Array.isArray(sc.items) ? sc.items : [];
+  const second: unknown = items[1];
+  if (q.get("corrupt") === "1" && second && typeof second === "object" && "listing" in second && second.listing && typeof second.listing === "object") {
+    Object.assign(second.listing, { id: 0, title: "", url: "https://www.kupujemprodajem.com/a/b/c/oglas/0" });
+  }
   if (previews === "none") delete result._meta;
   if (previews === "structured" && result.structuredContent) {
     delete result._meta;
@@ -139,7 +146,7 @@ function indexPage(): string {
     "<li>" + s.label + ": " + ["light", "dark"].map((t) => '<a href="/view?s=' + key + "&theme=" + t + '">' + t + "</a>").join(" ") + "</li>");
   return "<!doctype html><meta charset=utf-8><title>KP showcase dev</title><body style='font:14px system-ui;padding:20px'>" +
     "<h1>KP showcase scenarios</h1><ul>" + rows.join("") + "</ul>" +
-    "<p>Options: host=full|direct|notools|minimal, previews=meta|structured|none, slow=ms, mode=pending|cancelled, locale=sr-RS, fs=0</p>";
+    "<p>Options: host=full|direct|notools|minimal, previews=meta|structured|none, slow=ms, mode=pending|cancelled, locale=sr-RS, fs=0, corrupt=1</p>";
 }
 
 createServer((req, res) => {

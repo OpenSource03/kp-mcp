@@ -284,7 +284,9 @@ export async function handleSearch(args: SearchArgs): Promise<CallToolResult> {
   const failures: string[] = [];
   for (const run of runs) {
     if (run.ok) {
-      results.push(run.set);
+      const { warnings: setWarnings, ...set } = run.set;
+      if (setWarnings) warnings.push(...setWarnings);
+      results.push(set);
       facetLists.push(run.facets);
     } else {
       failures.push(run.message);

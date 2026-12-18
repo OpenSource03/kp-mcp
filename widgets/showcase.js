@@ -24,6 +24,7 @@
       sellerAds: "Ostali oglasi prodavca", back: "Nazad", details: "Detalji", showMore: "Prikaži više",
       showLess: "Prikaži manje", showAll: "Prikaži sve", moreCards: "Prikaži još ", unavailable: "Oglas više nije dostupan",
       reasons: { not_found: "Oglas je uklonjen ili ne postoji.", invalid_ref: "Neispravan ID ili link oglasa.", fetch_failed: "Oglas trenutno nije moguće učitati." },
+      incomplete: "KP je vratio nepotpune podatke za ovaj oglas.",
       specs: "Karakteristike", description: "Opis", seller: "Prodavac", privateSeller: "Privatno lice", business: "Firma",
       memberSince: "Na KP od ", phoneVerified: "Verifikovan telefon", bankVerified: "Verifikovan račun", views: "pregleda",
       saves: "sačuvalo", validUntil: "Ističe ", posted: "Postavljen ", renewed: "Obnovljen ", today: "danas", yesterday: "juče",
@@ -45,6 +46,7 @@
       sellerAds: "Seller's other listings", back: "Back", details: "Details", showMore: "Show more",
       showLess: "Show less", showAll: "Show all", moreCards: "Show ", unavailable: "Listing no longer available",
       reasons: { not_found: "The listing was removed or does not exist.", invalid_ref: "Not a valid KP listing id or link.", fetch_failed: "The listing could not be loaded right now." },
+      incomplete: "KP returned incomplete data for this listing.",
       specs: "Specifications", description: "Description", seller: "Seller", privateSeller: "Private seller", business: "Business",
       memberSince: "On KP since ", phoneVerified: "Phone verified", bankVerified: "Bank account verified", views: "views",
       saves: "saved", validUntil: "Expires ", posted: "Posted ", renewed: "Renewed ", today: "today", yesterday: "yesterday",
@@ -742,7 +744,7 @@
   // ---------- cards ----------
   function goneCard(item, index) {
     var a = item.annotation;
-    var reason = T.reasons[item.reason] || "";
+    var reason = item.incomplete ? T.incomplete : T.reasons[item.reason] || "";
     return h("article", { class: "card gone" },
       h("div", { class: "gone-box" }, icon("ban"), h("span", { text: reason })),
       h("div", { class: "c-body" },
@@ -823,7 +825,7 @@
       if (it.status !== "ok") {
         head.appendChild(h("th", { scope: "col", class: pickCol[i] ? "pickcol" : null },
           h("div", { class: "gone-h" }, h("div", { class: "gone-box", style: "aspect-ratio:4/3;border-radius:6px" }, icon("ban")),
-            h("b", { text: T.unavailable }), h("span", { text: (it.id ? "ID " + it.id + " · " : "") + (T.reasons[it.reason] || "") }))));
+            h("b", { text: T.unavailable }), h("span", { text: (it.id ? "ID " + it.id + " · " : "") + (it.incomplete ? T.incomplete : T.reasons[it.reason] || "") }))));
         return;
       }
       var l = it.listing;
@@ -966,11 +968,26 @@
   }
 
   // ---------- payload intake ----------
+  // Same rule as the server: a real id, a title and the listing's own KP URL. URLs are never built from an id.
+  function completeListing(l) {
+    var id = l ? idOf(l.id) : null;
+    return id !== null && typeof l.title === "string" && l.title.trim() !== "" && isKpUrl(l.url) &&
+      new RegExp("/oglas/" + id + "(?:[/?#]|$)").test(l.url);
+  }
+  // Anything incomplete becomes the unavailable card; it never renders as a normal card.
+  function normalizeItem(it) {
+    if (!it || typeof it !== "object") return null;
+    if (it.status === "unavailable") return it;
+    var l = it.listing;
+    if (it.status === "ok" && completeListing(l)) {
+      if (!Array.isArray(l.photoFiles)) l.photoFiles = [];
+      return it;
+    }
+    var id = l && typeof l === "object" ? idOf(l.id) : null;
+    return { status: "unavailable", ref: id !== null ? String(id) : "", id: id, reason: "fetch_failed", incomplete: true, annotation: it.annotation };
+  }
   function validPayload(p) {
-    return !!(p && typeof p === "object" && Array.isArray(p.items) && p.items.length && p.items.every(function (it) {
-      return it && (it.status === "unavailable" || (it.status === "ok" && it.listing && typeof it.listing.id === "number" &&
-        typeof it.listing.title === "string" && Array.isArray(it.listing.photoFiles)));
-    }));
+    return !!(p && typeof p === "object" && Array.isArray(p.items) && p.items.length);
   }
   function firstText(result) {
     var c = result && Array.isArray(result.content) ? result.content : [];
@@ -992,6 +1009,13 @@
       render();
       return;
     }
+    p = Object.assign({}, p, { items: p.items.map(normalizeItem).filter(Boolean) });
+    if (!p.items.length) {
+      S.phase = "error";
+      S.errorText = T.badData;
+      render();
+      return;
+    }
     S.payload = p;
     var meta = result._meta && result._meta[PREVIEWS_KEY];
     Images.configure(S.caps);
@@ -1000,6 +1024,7 @@
     S.shown = CARDS_PAGE;
     S.from = null;
     var layout = p.layout === "detail" || p.layout === "compare" ? p.layout : "cards";
+    if (!okItems().length) layout = "cards";
     if (layout === "detail") {
       var first = p.items.findIndex(function (it) { return it.status === "ok"; });
       S.mode = "detail";

@@ -76,8 +76,9 @@ Promenljive okruženja; sve su opcione.
 |---|---|---|
 | `PORT` | `3000` | Port HTTP servera. |
 | `CORS_ORIGIN` | `*` | Vrednost `Access-Control-Allow-Origin`. |
-| `KP_MAX_CONCURRENCY` | `3` | Najviše istovremenih zahteva ka KP-u. |
-| `KP_MIN_INTERVAL_MS` | `150` | Najmanji razmak između dva zahteva ka KP-u. |
+| `KP_MAX_CONCURRENCY` | `2` | Najviše istovremenih zahteva ka KP-u. |
+| `KP_MIN_INTERVAL_MS` | `250` | Najmanji razmak između dva zahteva ka KP-u. |
+| `KP_SESSION_MAX_AGE_MINUTES` | `30` | KP sesija (kolačići) starija od ovoga se odbacuje i otvara se nova. |
 | `KP_MAX_PAGES_PER_MINUTE` | `60` | Ukupno KP stranica u minuti za sve korisnike; preko toga alat odmah javlja da je server zauzet. |
 | `KP_MAX_IMAGES_PER_MINUTE` | `240` | Ukupno preuzetih slika u minuti (slike iz keša se ne broje). |
 | `KP_MAX_REQUESTS_PER_MINUTE_PER_IP` | `60` | Pozivi alata u minuti po klijentu; preko toga HTTP 429 sa `Retry-After`. |

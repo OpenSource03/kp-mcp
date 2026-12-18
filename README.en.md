@@ -76,8 +76,9 @@ Environment variables; all are optional.
 |---|---|---|
 | `PORT` | `3000` | HTTP server port. |
 | `CORS_ORIGIN` | `*` | Value of `Access-Control-Allow-Origin`. |
-| `KP_MAX_CONCURRENCY` | `3` | Most KP requests in flight at once. |
-| `KP_MIN_INTERVAL_MS` | `150` | Least time between two KP request starts. |
+| `KP_MAX_CONCURRENCY` | `2` | Most KP requests in flight at once. |
+| `KP_MIN_INTERVAL_MS` | `250` | Least time between two KP request starts. |
+| `KP_SESSION_MAX_AGE_MINUTES` | `30` | A KP session (cookies) older than this is dropped and a fresh one started. |
 | `KP_MAX_PAGES_PER_MINUTE` | `60` | KP pages per minute across all users; beyond it a tool answers at once that the server is busy. |
 | `KP_MAX_IMAGES_PER_MINUTE` | `240` | Image downloads per minute (cached images are free). |
 | `KP_MAX_REQUESTS_PER_MINUTE_PER_IP` | `60` | Tool calls per minute per client; beyond it HTTP 429 with `Retry-After`. |

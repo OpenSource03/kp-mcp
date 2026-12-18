@@ -1,13 +1,13 @@
 import type { ListingDetail, ListingResult } from "../types.js";
 import { TtlCache } from "./cache.js";
-import { fetchKpState } from "./http.js";
-import { isListingComplete, parseListingState, type ParsedListing } from "./parse-listing.js";
+import { fetchKpState, KpDegradedError } from "./http.js";
+import { listingPageProblem, parseListingState, type ParsedListing } from "./parse-listing.js";
 import { listingUrl } from "./urls.js";
 
 const MINUTE_MS = 60 * 1000;
 const LISTING_TTL_MS = 10 * MINUTE_MS;
 const NOT_FOUND_TTL_MS = 5 * MINUTE_MS;
-const listingCache = new TtlCache<ParsedListing>(LISTING_TTL_MS, 400);
+const listingCache = new TtlCache<CachedListing>(LISTING_TTL_MS, 400);
 
 const KP_HOST = "kupujemprodajem.com";
 const LISTING_PATH_RE = /\/oglas\/(\d{5,})(?:[/?#]|$)/;
@@ -41,12 +41,21 @@ export function parseListingRef(ref: number | string): { id: number } | { error:
   return { id };
 }
 
-async function loadListing(id: number): Promise<ParsedListing> {
+/** Valid listings and explicit not-found pages are cached; a degraded page never is. */
+type CachedListing = Exclude<ParsedListing, { kind: "degraded" }>;
+
+function degradedMessage(id: number): string {
+  return `KP returned an incomplete page for listing ${id}; this is usually temporary, try again in a minute.`;
+}
+
+async function loadListing(id: number): Promise<CachedListing> {
   return listingCache.getOrLoad(
     String(id),
     async () => {
-      const page = await fetchKpState(listingUrl(id), isListingComplete);
-      return parseListingState(page.state, page.status, id);
+      const page = await fetchKpState(listingUrl(id), listingPageProblem(id));
+      const parsed = parseListingState(page.state, page.status, id);
+      if (parsed.kind === "degraded") throw new KpDegradedError(degradedMessage(id), parsed.problem, page.status);
+      return parsed;
     },
     (parsed) => (parsed.kind === "ok" ? LISTING_TTL_MS : NOT_FOUND_TTL_MS),
   );
@@ -69,7 +78,9 @@ export async function getListings(refs: (number | string)[]): Promise<ListingRes
       if (result.kind === "ok") return { ok: true, ref, listing: result.listing };
       return { ok: false, ref, id: parsed.id, reason: "not_found", message: result.message };
     } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
+      const message = error instanceof KpDegradedError
+        ? degradedMessage(parsed.id)
+        : error instanceof Error ? error.message : String(error);
       return { ok: false, ref, id: parsed.id, reason: "fetch_failed", message };
     }
   }));

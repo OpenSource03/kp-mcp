@@ -9,8 +9,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { fetchKpState, sleep } from "../src/kp/http.js";
 import { isRecord, rec, type UnknownRecord } from "../src/kp/nextdata.js";
-import { isListingComplete } from "../src/kp/parse-listing.js";
-import { isSearchComplete, parseSearchState } from "../src/kp/parse-search.js";
+import { listingPageProblem, parseListingState } from "../src/kp/parse-listing.js";
+import { parseSearchState, searchPageProblem } from "../src/kp/parse-search.js";
 import { KP_ORIGIN, listingUrl } from "../src/kp/urls.js";
 
 const OUT_DIR = join(dirname(fileURLToPath(import.meta.url)), "..", "test", "fixtures");
@@ -133,14 +133,17 @@ interface Target {
   name: string;
   url: string;
   kind: "search" | "listing" | "category";
+  listingId?: number;
   extra?: string[];
 }
 
 async function capture(target: Target): Promise<UnknownRecord> {
-  const isComplete = target.kind === "listing"
-    ? isListingComplete
-    : target.kind === "search" ? isSearchComplete : (s: UnknownRecord) => isRecord(rec(s.group).groups);
-  const page = await fetchKpState(target.url, isComplete);
+  const problemOf = target.kind === "listing"
+    ? listingPageProblem(target.listingId ?? 0)
+    : target.kind === "search"
+      ? (s: UnknownRecord) => searchPageProblem(s, Number(new URL(target.url).searchParams.get("page") ?? "1"))
+      : (s: UnknownRecord) => (isRecord(rec(s.group).groups) ? null : "group.groups missing");
+  const page = await fetchKpState(target.url, problemOf);
   const nextData = page.nextData ?? {};
   const fixture = {
     url: target.url,
@@ -161,15 +164,15 @@ async function capture(target: Target): Promise<UnknownRecord> {
 
 /** Prefer a known listing; fall back to the first unpromoted ad of a captured search when it is gone. */
 async function captureListing(name: string, preferredId: number, fallbackFrom: UnknownRecord): Promise<void> {
-  const probe = await fetchKpState(listingUrl(preferredId), isListingComplete);
+  const probe = await fetchKpState(listingUrl(preferredId), listingPageProblem(preferredId));
   await sleep(DELAY_MS);
   let id = preferredId;
-  if (probe.status === 404) {
+  if (parseListingState(probe.state, probe.status, preferredId).kind === "not_found") {
     const fallback = parseSearchState(fallbackFrom).listings.find((l) => !l.promoted);
     if (!fallback) throw new Error(`no fallback listing for ${name}`);
     id = fallback.id;
   }
-  await capture({ name, url: listingUrl(id), kind: "listing" });
+  await capture({ name, url: listingUrl(id), kind: "listing", listingId: id });
 }
 
 const STRIPPED_HTML = `<!DOCTYPE html><html><head><title>KupujemProdajem</title></head><body><div id="__next"></div>
@@ -198,7 +201,7 @@ async function main(): Promise<void> {
   await capture({ name: "search-past-end", url: s("keywords=rtx+3090&page=99"), kind: "search" });
   await captureListing("listing-basic", 197386995, group);
   await captureListing("listing-car", 194881944, cars);
-  await capture({ name: "listing-404", url: listingUrl(1), kind: "listing" });
+  await capture({ name: "listing-404", url: listingUrl(1), kind: "listing", listingId: 1 });
   await capture({ name: "category-page", url: `${KP_ORIGIN}/x/kategorija/10`, kind: "category", extra: ["group", "categoryBox"] });
   writeFileSync(join(OUT_DIR, "stripped.html"), STRIPPED_HTML);
   console.log("stripped.html: hand-made shell");

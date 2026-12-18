@@ -93,6 +93,7 @@ function droppedLabel(d: SearchResultSet["dropped"]): string {
   if (d.excluded) parts.push(`${d.excluded} excluded`);
   if (d.promoted) parts.push(`${d.promoted} promoted`);
   if (d.attributeMismatch) parts.push(`${d.attributeMismatch} outside the attribute range`);
+  if (d.incomplete) parts.push(`${d.incomplete} incomplete`);
   return parts.join(", ");
 }
 

@@ -3,7 +3,9 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
 
-import { renderShowConfirmation, renderShowMarkdown, unavailableLine } from "../format/show-text.js";
+import {
+  type FailureMessages, INCOMPLETE_MESSAGE, isCompleteListing, renderShowConfirmation, renderShowMarkdown, unavailableLines,
+} from "../format/show-text.js";
 import { eurRate } from "../kp/currency.js";
 import { isAllowedImageUrl, loadImages, type LoadedImages } from "../kp/images.js";
 import { getListings } from "../kp/listing-service.js";
@@ -124,7 +126,29 @@ function annotationTexts(args: ShowArgs): string[] {
   ];
 }
 
-export function buildPayload(args: ShowArgs, results: ListingResult[], rate: number): ShowPayload {
+function idFromRef(ref: string): number | null {
+  const id = Number(ref.match(/(\d{5,})/)?.[1] ?? NaN);
+  return Number.isSafeInteger(id) && id > 0 ? id : null;
+}
+
+/** Degraded KP pages can parse as "ok" with no title or a /oglas/0 URL; such a listing is never shown. */
+export function sanitizeResults(results: ListingResult[]): ListingResult[] {
+  return results.map((r) => {
+    if (!r.ok || isCompleteListing(r.listing)) return r;
+    const id = Number.isSafeInteger(r.listing.id) && r.listing.id > 0 ? r.listing.id : idFromRef(r.ref);
+    return { ok: false, ref: r.ref, id, reason: "fetch_failed", message: INCOMPLETE_MESSAGE };
+  });
+}
+
+/** Messages worth passing on: the incomplete-data case and the data layer's own fetch_failed text. */
+export function failureMessages(results: ListingResult[]): FailureMessages {
+  const out = new Map<string, string>();
+  for (const r of results) if (!r.ok && r.reason === "fetch_failed" && r.message) out.set(r.ref, r.message);
+  return out;
+}
+
+export function buildPayload(args: ShowArgs, rawResults: ListingResult[], rate: number): ShowPayload {
+  const results = sanitizeResults(rawResults);
   const items: ShowItem[] = [];
   const seen = new Set<number>();
   let pickUsed = false;
@@ -216,19 +240,18 @@ export interface ShowDeps {
 }
 
 export async function buildShowResult(args: ShowArgs, deps: ShowDeps): Promise<CallToolResult> {
-  const results = await deps.getListings(args.listings.map((l) => l.id));
+  const results = sanitizeResults(await deps.getListings(args.listings.map((l) => l.id)));
+  const messages = failureMessages(results);
   const payload = buildPayload(args, results, deps.eurRate());
   if (!payload.items.some((i) => i.status === "ok")) {
-    return {
-      isError: true,
-      content: [{ type: "text", text: "None of the listings could be shown. " + unavailableLine(payload.items) }],
-    };
+    const lines = unavailableLines(payload.items, messages);
+    return { isError: true, content: [{ type: "text", text: "None of the listings could be shown:\n" + lines.join("\n") }] };
   }
   if (!deps.rendersApps) {
-    return { content: [{ type: "text", text: renderShowMarkdown(payload) }], structuredContent: { ...payload } };
+    return { content: [{ type: "text", text: renderShowMarkdown(payload, messages) }], structuredContent: { ...payload } };
   }
   const previews = await loadPreviews(payload, deps.loadImages);
-  const content: CallToolResult["content"] = [{ type: "text", text: renderShowConfirmation(payload) }];
+  const content: CallToolResult["content"] = [{ type: "text", text: renderShowConfirmation(payload, messages) }];
   if (PREVIEW_CARRIER === "structured") return { content, structuredContent: { ...payload, previews } };
   return { content, structuredContent: { ...payload }, _meta: { [PREVIEWS_META_KEY]: previews } };
 }

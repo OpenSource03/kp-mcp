@@ -1,7 +1,23 @@
 /** Text side of show_kp_listings: a short confirmation for MCP Apps hosts, full Markdown for the rest. */
-import type { Annotation, ListingFailure, ShowItem, ShowListing, ShowPayload } from "../types.js";
+import type { Annotation, ListingCore, ListingFailure, ShowItem, ShowListing, ShowPayload } from "../types.js";
 
 type Lang = ShowPayload["language"];
+
+const KP_LISTING_PREFIX = "https://www.kupujemprodajem.com/";
+export const INCOMPLETE_MESSAGE = "KP returned incomplete data for this listing";
+
+/** A listing is shown only with a real id, a title and its own canonical KP URL; degraded pages fail this. */
+export function isCompleteListing(l: Pick<ListingCore, "id" | "title" | "url">): boolean {
+  return (
+    Number.isSafeInteger(l.id) && l.id > 0 &&
+    typeof l.title === "string" && l.title.trim() !== "" &&
+    typeof l.url === "string" && l.url.startsWith(KP_LISTING_PREFIX) &&
+    new RegExp("/oglas/" + l.id + "(?:[/?#]|$)").test(l.url)
+  );
+}
+
+/** Why an item was not shown, keyed by the reference Claude passed. */
+export type FailureMessages = ReadonlyMap<string, string>;
 
 const LABELS = {
   sr: {
@@ -25,6 +41,7 @@ const LABELS = {
     cons: "Mane",
     conditions: { new: "novo", "as-new": "kao novo", used: "polovno", damaged: "oštećeno" },
     reasons: { not_found: "uklonjen ili ne postoji", invalid_ref: "neispravan ID ili link", fetch_failed: "nije moguće učitati" },
+    incomplete: "KP je vratio nepotpune podatke",
   },
   en: {
     pick: "Top pick",
@@ -47,6 +64,7 @@ const LABELS = {
     cons: "Cons",
     conditions: { new: "new", "as-new": "as new", used: "used", damaged: "damaged" },
     reasons: { not_found: "removed or not found", invalid_ref: "not a KP listing id or URL", fetch_failed: "could not be loaded" },
+    incomplete: "KP returned incomplete data",
   },
 } as const;
 
@@ -60,20 +78,40 @@ function itemTag(item: ShowItem): string {
   return item.status === "ok" ? "#" + item.listing.id : item.id !== null ? "#" + item.id : JSON.stringify(item.ref);
 }
 
-/** Reasons for every unavailable item, for the model. */
-export function unavailableLine(items: ShowItem[]): string {
-  const bad = items.filter((i) => i.status === "unavailable");
+function reasonOf(item: ShowItem, messages?: FailureMessages): string {
+  if (item.status === "ok") return INCOMPLETE_MESSAGE;
+  return messages?.get(item.ref) ?? MODEL_REASONS[item.reason];
+}
+
+/** Items that are not shown: unavailable ones, plus any ok item that is incomplete. */
+function notShown(items: ShowItem[]): ShowItem[] {
+  return items.filter((i) => i.status === "unavailable" || !isCompleteListing(i.listing));
+}
+
+/** One line per item that is not shown, for the model. */
+export function unavailableLines(items: ShowItem[], messages?: FailureMessages): string[] {
+  return notShown(items).map((i) => itemTag(i) + ": " + reasonOf(i, messages));
+}
+
+/** Which items the user does not see and why, so the model does not claim it showed them. */
+export function unavailableLine(items: ShowItem[], messages?: FailureMessages): string {
+  const bad = notShown(items);
   if (bad.length === 0) return "";
-  return "Unavailable: " + bad.map((i) => itemTag(i) + " (" + (i.status === "unavailable" ? MODEL_REASONS[i.reason] : "") + ")").join(", ") + ".";
+  return (
+    "NOT shown to the user: " + bad.map((i) => itemTag(i) + " (" + reasonOf(i, messages) + ")").join("; ") +
+    ". Do not describe these as shown; tell the user they could not be displayed."
+  );
 }
 
 /** What the model reads when the host renders the view: enough to refer to the items, nothing to repeat. */
-export function renderShowConfirmation(payload: ShowPayload): string {
+export function renderShowConfirmation(payload: ShowPayload, messages?: FailureMessages): string {
   const shown = payload.items.flatMap((item, n) =>
-    item.status === "ok" ? [String(n + 1) + ") #" + item.listing.id + " " + item.listing.title + ", " + item.listing.priceText] : [],
+    item.status === "ok" && isCompleteListing(item.listing)
+      ? [String(n + 1) + ") #" + item.listing.id + " " + item.listing.title + ", " + item.listing.priceText]
+      : [],
   );
   const parts = ["Shown to the user in the KP view (" + payload.layout + "): " + shown.join("; ") + "."];
-  const bad = unavailableLine(payload.items);
+  const bad = unavailableLine(payload.items, messages);
   if (bad) parts.push(bad);
   parts.push("The user can already see photos, specs, seller and your notes; do not repeat them.");
   return parts.join(" ");
@@ -135,26 +173,30 @@ function listingBlock(l: ShowListing, a: Annotation | undefined, n: number, payl
     s.bankVerified ? L.bank : "",
   ].filter(Boolean);
   lines.push(L.seller + ": " + seller.join(", ") + (delivery.length ? " · " + delivery.join(", ") : ""));
-  lines.push("[" + L.open + "](" + l.url + ")");
+  // Only the canonical URL KP gave us, and only when it cannot break out of the Markdown link.
+  if (isCompleteListing(l) && /^[^\s()<>[\]]+$/.test(l.url)) lines.push("[" + L.open + "](" + l.url + ")");
   return lines.join("  \n");
 }
 
 /** Full Markdown rendering for hosts without MCP Apps: the user sees this text instead of the view. */
-export function renderShowMarkdown(payload: ShowPayload): string {
+export function renderShowMarkdown(payload: ShowPayload, messages?: FailureMessages): string {
   const lang = payload.language;
   const L = LABELS[lang];
   const out: string[] = [];
   if (payload.title) out.push("## " + md(payload.title));
   if (payload.summary) out.push(md(payload.summary));
   payload.items.forEach((item, i) => {
-    if (item.status === "ok") {
+    if (item.status === "ok" && isCompleteListing(item.listing)) {
       out.push(listingBlock(item.listing, item.annotation, i + 1, payload));
     } else {
-      const lines = ["### " + (i + 1) + ". " + L.unavailable + ": " + itemTag(item) + " (" + L.reasons[item.reason] + ")"];
+      const reason = item.status === "ok" || messages?.get(item.ref) === INCOMPLETE_MESSAGE ? L.incomplete : L.reasons[item.reason];
+      const lines = ["### " + (i + 1) + ". " + L.unavailable + ": " + itemTag(item) + " (" + reason + ")"];
       lines.push(...annotationLines(item.annotation, lang));
       out.push(lines.join("  \n"));
     }
   });
+  const bad = unavailableLine(payload.items, messages);
+  if (bad) out.push("_" + bad + "_");
   out.push("_This client cannot render the KP view, so the user has not seen these listings yet: present them in your reply._");
   return out.join("\n\n");
 }
