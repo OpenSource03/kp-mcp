@@ -49,7 +49,7 @@ describe("show tools over MCP", () => {
     const show = tools.find((t) => t.name === "show_kp_listings");
     const load = tools.find((t) => t.name === "kp_load_images");
     expect(show?._meta?.ui).toMatchObject({ resourceUri: WIDGET_URIS.showcase });
-    expect(load?._meta?.ui).toMatchObject({ resourceUri: WIDGET_URIS.showcase, visibility: ["app"] });
+    expect(load?._meta?.ui).toEqual({ visibility: ["app"] });
     expect(show?.annotations).toMatchObject({ readOnlyHint: true, openWorldHint: true });
     expect((show?.description ?? "").length).toBeLessThan(1200);
   });

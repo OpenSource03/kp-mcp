@@ -262,15 +262,15 @@ export function registerShowTools(server: McpServer): void {
     },
   );
 
-  registerAppTool(
-    server,
+  // App-only helper: no resourceUri, because it never renders a view of its own (hosts warn when it has one).
+  server.registerTool(
     "kp_load_images",
     {
       title: "Load KP images",
       description: "Loads KP listing photos for the KP view. Called by the view, not by the model.",
       inputSchema: LoadImagesInput,
       annotations: { readOnlyHint: true, openWorldHint: true },
-      _meta: { ui: { resourceUri: WIDGET_URIS.showcase, visibility: ["app"] } },
+      _meta: { ui: { visibility: ["app"] } },
     },
     async ({ urls }) => {
       const loaded = await loadImages(urls, { budgetChars: LOAD_BUDGET_CHARS, deadlineMs: LOAD_DEADLINE_MS });
